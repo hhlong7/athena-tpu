@@ -15,18 +15,20 @@ if {![string is double -strict $period] || $period <= 0} { error "bad clock peri
 set here    [file dirname [file normalize [info script]]]
 set root    [file normalize [file join $here .. .. ..]]
 set athena  [file join $root RV32IMACZ]
+set tpu     [file join $root chilliTPU]
 set run     ${build}_${period}ns
 set top     fit_$build
 set project [file join $root build $run]
 set reports [file join $here reports $run]
 
-# Source files named in a list file, in order, as absolute paths.
+# Source files named in a list file, in order, as absolute paths. Only the lines
+# that start with rtl/: chilliTPU's list also names its testbench.
 proc read_list {list_file base} {
     set out {}
     set fh [open $list_file r]
     foreach line [split [read $fh] "\n"] {
         set f [string trim $line]
-        if {$f eq "" || [string index $f 0] eq "#"} { continue }
+        if {![string match "rtl/*" $f]} { continue }
         set path [file join $base $f]
         if {![file isfile $path]} { error "missing source $path" }
         lappend out $path
@@ -63,7 +65,8 @@ proc prepare_mem {program dir} {
 
 switch -- $build {
     athena  { set sources [read_list [file join $athena rtl.f] $athena] }
-    default { error "unknown build '$build' (have: athena)" }
+    tpu     { set sources [read_list [file join $tpu tb mt_top files.f] $tpu] }
+    default { error "unknown build '$build' (have: athena, tpu)" }
 }
 lappend sources [file join $here $top.sv]
 
@@ -97,7 +100,9 @@ build_design_hierarchy
 set_root -module ${top}::work
 
 # $readmemh looks in the folder synthesis runs in.
-prepare_mem [file join $athena board zybo coremark.mem] [file join $project synthesis]
+if {$build ne "tpu"} {
+    prepare_mem [file join $athena board zybo coremark.mem] [file join $project synthesis]
+}
 
 set sdc_dir [file join $root build sdc]
 file mkdir $sdc_dir

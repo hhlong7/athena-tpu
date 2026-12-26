@@ -4,6 +4,7 @@ Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGEN
 
 **Now:** W1 (Athena) at 40 ns is running since 2026-12-25 23:11, second try. The first
 try stopped at a syntax error in synthesis. This one has compiled Athena without errors.
+W2 (chilliTPU) is ready to build and starts when W1 is done.
 
 **Blocked on:** nothing.
 
@@ -15,7 +16,7 @@ line 35, `static int i = 0;` at the start of an unnamed `initial` block:
 (`FP_REG_FILE`, `BranchPredictor`, `ReorderBuffer`) and two simulation-only checks.
 `OTTER_ASIC` and `OTTER_L2` are not defined.
 
-**Needs from Long:** permission to install `pyyaml`, which `gen_regs.py` needs (W2 only).
+**Needs from Long:** nothing.
 
 ## Environment
 
@@ -25,7 +26,7 @@ line 35, `static int i = 0;` at the start of an unnamed `initial` block:
 | Synplify version | Y-2026.03M, build 112R |
 | License accepts `MPFS250T` | yes: synthesis, place and route and timing ran on it |
 | Athena revision | `c147adb` (branch `ext-mem`) |
-| chilliTPU revision | `e7b14b5`; `gen_regs.py` not run yet, needs `pyyaml` |
+| chilliTPU revision | `e7b14b5`; `gen_regs.py` has been run |
 
 ## Results after place and route
 
@@ -42,6 +43,9 @@ line 35, `static int i = 0;` at the start of an unnamed `initial` block:
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-25 23:15: Installed `pyyaml`, ran `gen_regs.py`, wrote `fit_tpu.sv` and added `tpu` to
+  `build_fit.tcl`. Not run in Libero yet. In Vivado's simulator the wrapper compiles and
+  runs 20,000 cycles of random input with no unknown output.
 - 2026-12-25 23:11: Started W1 at 40 ns again, with `OTTER_ASIC_SYNTH` defined. Compiling
   passed; still running at 23:13.
 - 2026-12-25 23:10: W1 at 40 ns **failed** in synthesis, before any area or timing:
