@@ -2,8 +2,8 @@
 
 Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGENT.md).
 
-**Now:** W1 (Athena) met 17.677 ns (56.6 MHz), the fastest target met so far. The third
-of at most four runs, at 16.726 ns (17.677 - 0.951), is running since 2026-12-26 00:53.
+**Now:** W1 (Athena) met 16.726 ns (59.8 MHz), the fastest target met so far. The fourth
+and last allowed run, at 16.523 ns (16.726 - 0.203), is running since 2026-12-26 02:08.
 W2 (chilliTPU) is ready to build and starts when W1 is done.
 
 **Blocked on:** nothing.
@@ -30,6 +30,7 @@ synthesis then.
 
 | Build | Target | Met? | Setup slack | Hold slack | 4LUT | Flip-flops | LSRAM | uSRAM | Math | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| W1 athena | 16.726 ns | **met** | 0.203 ns | 0.064 ns | 75120 (29.55%) | 27877 (10.97%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_16.726ns](reports/athena_16.726ns/summary.txt) |
 | W1 athena | 17.677 ns | **met** | 0.951 ns | 0.061 ns | 75114 (29.55%) | 27877 (10.97%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_17.677ns](reports/athena_17.677ns/summary.txt) |
 | W1 athena | 40 ns | **met** | 22.323 ns | 0.059 ns | 74927 (29.48%) | 27742 (10.91%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_40ns](reports/athena_40ns/summary.txt) |
 
@@ -49,15 +50,19 @@ synthesis then.
     `imem.sv` alone gives 32 LSRAM, 0 with contents. A literal file name, a `genvar`
     declared outside the loop, or `always` for `always_ff` change nothing. With the bank in
     its own module, 32 of 32 have contents.
-- Which path limits Athena's clock? At 17.677 ns: from the reorder buffer's head pointer
-  (`OTTER_ROB/head_rep[0]`) through the memory queue's age comparison and issue choice
-  (`OTTER_LSU/MEMQ`) to `OTTER_LSU/out_q.value[5]`. 16.586 ns, of which 4.641 logic and
-  11.945 routing. The five worst paths all end in that register, as they did at 40 ns.
+- Which path limits Athena's clock? At 16.726 ns: from the program counter
+  (`pc_out_rep_rep[3]`) to an address pin of an instruction memory LSRAM
+  (`OTTER_IMEM/ram_2_1_ram_2_0_0`, `A_ADDR[4]`). 16.026 ns, of which 4.445 logic and 11.581
+  routing. The five worst paths all go from the program counter to `OTTER_IMEM`. At
+  17.677 ns and 40 ns the worst paths ended in the register `OTTER_LSU/out_q.value` instead, coming
+  from the reorder buffer's head pointer through the memory queue (`OTTER_LSU/MEMQ`).
 
 ## Log
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-26 02:08: Started W1 at 16.523 ns.
+- 2026-12-26 02:08: W1 at 16.726 ns **met**: setup slack 0.203 ns, hold slack 0.064 ns.
 - 2026-12-26 00:53: Started W1 at 16.726 ns.
 - 2026-12-26 00:52: W1 at 17.677 ns **met**: setup slack 0.951 ns, hold slack 0.061 ns.
   Synthesis 6 min, place and route 21 min, timing reports 28 min.

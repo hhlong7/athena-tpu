@@ -1,0 +1,1421 @@
+Timing Report Max Delay Analysis
+
+SmartTime Version 2026.1
+Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)
+Date: Sat Dec 26 02:05:38 2026
+
+
+Design: fit_athena
+Family: PolarFireSoC
+Die: MPFS250T
+Package: FCVG484
+Temperature Range: 0 - 100 C
+Voltage Range: 1.0185 - 1.0815 V
+Speed Grade: STD
+Design State: Post-Layout
+Data source: Production
+Multi Corner Report Operating Conditions: slow_lv_lt,fast_hv_lt,slow_lv_ht
+
+
+-----------------------------------------------------
+SUMMARY
+
+Clock Domain:               clk
+Required Period (ns):       16.726
+Required Frequency (MHz):   59.787
+Worst Slack (ns):           0.203
+Operating Conditions:       slow_lv_ht
+
+                            Input to Output
+Max Delay (ns):             N/A
+
+END SUMMARY
+-----------------------------------------------------
+
+Clock Domain clk
+
+SET Register to Register
+
+Path 1
+  From: dut/pc_out_rep_rep[3]:CLK
+  To:   dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4]
+  Delay (ns):             16.026
+  Slack (ns):              0.203
+  Arrival (ns):           19.733
+  Required (ns):          19.936
+  Setup (ns):              0.508
+  Minimum Period (ns):    16.499
+  Operating Conditions: slow_lv_ht
+
+Path 2
+  From: dut/pc_out_rep_rep[3]:CLK
+  To:   dut/OTTER_IMEM/ram_3_1_ram_3_0_0/INST_RAM1K20_IP:A_ADDR[4]
+  Delay (ns):             16.001
+  Slack (ns):              0.247
+  Arrival (ns):           19.708
+  Required (ns):          19.955
+  Setup (ns):              0.508
+  Minimum Period (ns):    16.455
+  Operating Conditions: slow_lv_ht
+
+Path 3
+  From: dut/pc_out_rep_rep[2]:CLK
+  To:   dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4]
+  Delay (ns):             15.973
+  Slack (ns):              0.256
+  Arrival (ns):           19.680
+  Required (ns):          19.936
+  Setup (ns):              0.508
+  Minimum Period (ns):    16.446
+  Operating Conditions: slow_lv_ht
+
+Path 4
+  From: dut/pc_out[6]:CLK
+  To:   dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4]
+  Delay (ns):             15.971
+  Slack (ns):              0.259
+  Arrival (ns):           19.677
+  Required (ns):          19.936
+  Setup (ns):              0.508
+  Minimum Period (ns):    16.443
+  Operating Conditions: slow_lv_ht
+
+Path 5
+  From: dut/pc_out[9]:CLK
+  To:   dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4]
+  Delay (ns):             15.967
+  Slack (ns):              0.263
+  Arrival (ns):           19.673
+  Required (ns):          19.936
+  Setup (ns):              0.508
+  Minimum Period (ns):    16.439
+  Operating Conditions: slow_lv_ht
+
+
+Expanded Path 1
+  From: dut/pc_out_rep_rep[3]:CLK
+  To: dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4]
+  data required time                                 19.936
+  data arrival time                          -       19.733
+  slack                                               0.203
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.493          cell: ADLIB:IOPAD_IN
+  1.493                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.293          net: clk_ibuf/YIN
+  1.786                        clk_cZ/U0_IOBA:A (r)
+               +     0.197          cell: ADLIB:ICB_CLKINT
+  1.983                        clk_cZ/U0_IOBA:Y (r)
+               +     0.475          net: clk_ibuf_Z
+  2.458                        clk_cZ:A (r)
+               +     0.164          cell: ADLIB:GB
+  2.622                        clk_cZ:Y (r)
+               +     0.434          net: clk_cZ/U0_Y
+  3.056                        clk_cZ/U0_RGB1_RGB7:A (r)
+               +     0.056          cell: ADLIB:RGB
+  3.112                        clk_cZ/U0_RGB1_RGB7:Y (f)
+               +     0.595          net: clk_cZ/U0_RGB1_RGB7_rgb_net_1
+  3.707                        dut/pc_out_rep_rep[3]:CLK (r)
+               +     0.193          cell: ADLIB:SLE
+  3.900                        dut/pc_out_rep_rep[3]:Q (f)
+               +     0.064          net: dut/next_pc_axb_1
+  3.964                        dut/OTTER_CACHE/next_pc_cry_1:B (f)
+               +     0.192          cell: ADLIB:ARI1_CC
+  4.156                        dut/OTTER_CACHE/next_pc_cry_1:P (f)
+               +     0.016          net: NET_CC_CONFIG2790
+  4.172                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_0:P[1] (f)
+               +     0.386          cell: ADLIB:CC_CONFIG
+  4.558                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO2784
+  4.566                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_1:CI (r)
+               +     0.134          cell: ADLIB:CC_CONFIG
+  4.700                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_1:CC[4] (r)
+               +     0.000          net: NET_CC_CONFIG2853
+  4.700                        dut/OTTER_CACHE/next_pc_cry_16:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  4.763                        dut/OTTER_CACHE/next_pc_cry_16:S (r)
+               +     1.221          net: dut/OTTER_CACHE/next_pc[18]
+  5.984                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_6:A (r)
+               +     0.051          cell: ADLIB:ARI1_CC
+  6.035                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_6:P (f)
+               +     0.015          net: NET_CC_CONFIG5651
+  6.050                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_0:P[6] (f)
+               +     0.262          cell: ADLIB:CC_CONFIG
+  6.312                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO5626
+  6.320                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_1:CI (r)
+               +     0.139          cell: ADLIB:CC_CONFIG
+  6.459                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_1:CC[2] (r)
+               +     0.000          net: NET_CC_CONFIG5686
+  6.459                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_FCINST1:CC (r)
+               +     0.063          cell: ADLIB:FCEND_BUFF_CC
+  6.522                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_FCINST1:CO (r)
+               +     0.283          net: dut/OTTER_CACHE/TAGS/lookup_hit206_RNO_FCO
+  6.805                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206:A (r)
+               +     0.051          cell: ADLIB:CFG2
+  6.856                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206:Y (f)
+               +     0.609          net: dut/OTTER_CACHE/TAGS/lookup_hit206
+  7.465                        dut/OTTER_CACHE/TAGS/lookup_line[1]_2_sqmuxa_3:B (f)
+               +     0.166          cell: ADLIB:CFG4
+  7.631                        dut/OTTER_CACHE/TAGS/lookup_line[1]_2_sqmuxa_3:Y (r)
+               +     0.163          net: dut/OTTER_CACHE/TAGS/lookup_line_1__2_sqmuxa_3
+  7.794                        dut/OTTER_CACHE/TAGS/lookup_line[1]_7_sqmuxa:C (r)
+               +     0.137          cell: ADLIB:CFG4
+  7.931                        dut/OTTER_CACHE/TAGS/lookup_line[1]_7_sqmuxa:Y (r)
+               +     0.190          net: dut/OTTER_CACHE/TAGS/lookup_line_1__7_sqmuxa
+  8.121                        dut/OTTER_CACHE/TAGS/un1_lookup_line[1]_7_sqmuxa:C (r)
+               +     0.235          cell: ADLIB:CFG4
+  8.356                        dut/OTTER_CACHE/TAGS/un1_lookup_line[1]_7_sqmuxa:Y (r)
+               +     0.425          net: dut/OTTER_CACHE/TAGS/un1_lookup_line_1__7_sqmuxa
+  8.781                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m2:C (r)
+               +     0.051          cell: ADLIB:CFG4
+  8.832                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m2:Y (f)
+               +     0.081          net: dut/OTTER_CACHE/TAGS/lookup_line_1__15_m2
+  8.913                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3[1]:B (f)
+               +     0.085          cell: ADLIB:CFG4
+  8.998                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3[1]:Y (f)
+               +     0.071          net: dut/OTTER_CACHE/TAGS/lookup_line_1__15_m3[1]
+  9.069                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3_RNIPIP96[1]:B (f)
+               +     0.085          cell: ADLIB:CFG3
+  9.154                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3_RNIPIP96[1]:Y (f)
+               +     1.143          net: dut/OTTER_CACHE/tag_line[5]
+  10.297                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_19[14]:D (f)
+               +     0.092          cell: ADLIB:CFG4A
+  10.389                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_19[14]:Y (r)
+               +     0.078          net: dut/OTTER_CACHE/rd_next_16_1_0_y0_8[14]
+  10.467                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_20[14]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  10.520                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_20[14]:Y (r)
+               +     0.257          net: dut/OTTER_CACHE/rd_next_16_1_0_y21[14]
+  10.777                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_10[14]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  10.830                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_10[14]:Y (r)
+               +     0.237          net: dut/OTTER_CACHE/rd_next_16_1_0_wmux_10_Y[14]
+  11.067                       dut/OTTER_CACHE/rd_next_17[14]:B (r)
+               +     0.053          cell: ADLIB:CFG4
+  11.120                       dut/OTTER_CACHE/rd_next_17[14]:Y (r)
+               +     0.287          net: dut/rd_next[14]
+  11.407                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3_1[14]:B (r)
+               +     0.053          cell: ADLIB:CFG4
+  11.460                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3_1[14]:Y (r)
+               +     0.070          net: dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_1[14]
+  11.530                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3[14]:A (r)
+               +     0.090          cell: ADLIB:CFG3
+  11.620                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3[14]:Y (r)
+               +     0.655          net: dut/fetch_slot1_window[14]
+  12.275                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237:A (r)
+               +     0.095          cell: ADLIB:CFG3
+  12.370                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237:Y (f)
+               +     0.267          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237_Z
+  12.637                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa:D (f)
+               +     0.085          cell: ADLIB:CFG4
+  12.722                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa:Y (f)
+               +     0.072          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa_Z
+  12.794                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa:B (f)
+               +     0.085          cell: ADLIB:CFG4
+  12.879                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa:Y (f)
+               +     0.280          net: dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_Z
+  13.159                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_RNI1Q84L:C (f)
+               +     0.136          cell: ADLIB:CFG4
+  13.295                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_RNI1Q84L:Y (r)
+               +     0.580          net: dut/illegal_c_15
+  13.875                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_m3[21]:B (r)
+               +     0.051          cell: ADLIB:CFG4
+  13.926                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_m3[21]:Y (f)
+               +     0.241          net: dut/FETCH_SLOT1_EXPANDER/N_149
+  14.167                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_a5_0[21]:D (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.219                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_a5_0[21]:Y (f)
+               +     0.069          net: dut/FETCH_SLOT1_EXPANDER/N_153_fc
+  14.288                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1[21]:A (f)
+               +     0.052          cell: ADLIB:CFG3
+  14.340                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1[21]:Y (f)
+               +     0.075          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1_Z[21]
+  14.415                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0[21]:C (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.467                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0[21]:Y (f)
+               +     0.066          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0
+  14.533                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_RNIMGV0L1[21]:D (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.585                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_RNIMGV0L1[21]:Y (f)
+               +     0.494          net: dut/fetch_slot1_ir_fc[21]
+  15.079                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3:C (f)
+               +     0.049          cell: ADLIB:CFG4
+  15.128                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3:Y (r)
+               +     0.200          net: dut/FETCH_SLOT1_BUILDER/is_return_3
+  15.328                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3_RNI7TCFK11:A (r)
+               +     0.211          cell: ADLIB:CFG4
+  15.539                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3_RNI7TCFK11:Y (r)
+               +     0.383          net: dut/FETCH_SLOT1_BUILDER/predicted_taken15_fc_19
+  15.922                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_15_RNI3DF1T61:C (r)
+               +     0.053          cell: ADLIB:CFG4
+  15.975                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_15_RNI3DF1T61:Y (r)
+               +     0.079          net: dut/FETCH_SLOT1_BUILDER/predicted_taken15_fc
+  16.054                       dut/FETCH_SLOT1_BUILDER/packet_o.predicted_taken9_RNIAO56482:B (r)
+               +     0.051          cell: ADLIB:CFG4
+  16.105                       dut/FETCH_SLOT1_BUILDER/packet_o.predicted_taken9_RNIAO56482:Y (f)
+               +     0.299          net: dut/predicted_taken18_fc
+  16.404                       dut/FETCH_SLOT0_EXPANDER/pc_next_fill_0_sqmuxa:B (f)
+               +     0.232          cell: ADLIB:CFG4
+  16.636                       dut/FETCH_SLOT0_EXPANDER/pc_next_fill_0_sqmuxa:Y (r)
+               +     0.627          net: dut/pc_next_fill_0_sqmuxa
+  17.263                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_RNO[6]:B (r)
+               +     0.137          cell: ADLIB:CFG2
+  17.400                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_RNO[6]:Y (r)
+               +     0.095          net: dut/FETCH_SLOT0_EXPANDER/un1_FETCH_SLOT1_BUILDER_m[180]
+  17.495                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2[6]:D (r)
+               +     0.077          cell: ADLIB:CFG4
+  17.572                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2[6]:Y (r)
+               +     0.293          net: dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_Z[6]
+  17.865                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv[6]:B (r)
+               +     0.137          cell: ADLIB:CFG4
+  18.002                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv[6]:Y (r)
+               +     0.086          net: dut/pc_out_7[6]
+  18.088                       dut/pc_out_1[6]:B (r)
+               +     0.137          cell: ADLIB:CFG4
+  18.225                       dut/pc_out_1[6]:Y (r)
+               +     1.334          net: dut/pc_out_1_Z[6]
+  19.559                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/CFG_11:C (r)
+               +     0.014          cell: ADLIB:CFG4_IP_ABCD
+  19.573                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/CFG_11:IPC (f)
+               +     0.160          net: dut/OTTER_IMEM/ram_2_1_ram_2_0_0/A_ADDR_net[4]
+  19.733                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4] (r)
+                                    
+  19.733                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  16.726                       clk
+               +     0.000          Clock source
+  16.726                       clk (r)
+               +     0.000          net: clk
+  16.726                       clk_ibuf/U_IOPAD:PAD (r)
+               +     1.294          cell: ADLIB:IOPAD_IN
+  18.020                       clk_ibuf/U_IOPAD:Y (r)
+               +     0.266          net: clk_ibuf/YIN
+  18.286                       clk_cZ/U0_IOBA:A (r)
+               +     0.170          cell: ADLIB:ICB_CLKINT
+  18.456                       clk_cZ/U0_IOBA:Y (r)
+               +     0.434          net: clk_ibuf_Z
+  18.890                       clk_cZ:A (r)
+               +     0.149          cell: ADLIB:GB
+  19.039                       clk_cZ:Y (r)
+               +     0.377          net: clk_cZ/U0_Y
+  19.416                       clk_cZ/U0_RGB1_RGB14:A (r)
+               +     0.050          cell: ADLIB:RGB
+  19.466                       clk_cZ/U0_RGB1_RGB14:Y (f)
+               +     0.693          net: clk_cZ/U0_RGB1_RGB14_rgb_net_1
+  20.159                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_CLK (r)
+               +     0.309          
+  20.468                       clock reconvergence pessimism
+               -     0.024          
+  20.444                       clock jitter
+               -     0.508          Library setup time: ADLIB:RAM1K20_IP
+  19.936                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4]
+                                    
+  19.936                       data required time
+
+
+Operating Conditions : slow_lv_ht
+
+
+Expanded Path 2
+  From: dut/pc_out_rep_rep[3]:CLK
+  To: dut/OTTER_IMEM/ram_3_1_ram_3_0_0/INST_RAM1K20_IP:A_ADDR[4]
+  data required time                                 19.955
+  data arrival time                          -       19.708
+  slack                                               0.247
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.493          cell: ADLIB:IOPAD_IN
+  1.493                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.293          net: clk_ibuf/YIN
+  1.786                        clk_cZ/U0_IOBA:A (r)
+               +     0.197          cell: ADLIB:ICB_CLKINT
+  1.983                        clk_cZ/U0_IOBA:Y (r)
+               +     0.475          net: clk_ibuf_Z
+  2.458                        clk_cZ:A (r)
+               +     0.164          cell: ADLIB:GB
+  2.622                        clk_cZ:Y (r)
+               +     0.434          net: clk_cZ/U0_Y
+  3.056                        clk_cZ/U0_RGB1_RGB7:A (r)
+               +     0.056          cell: ADLIB:RGB
+  3.112                        clk_cZ/U0_RGB1_RGB7:Y (f)
+               +     0.595          net: clk_cZ/U0_RGB1_RGB7_rgb_net_1
+  3.707                        dut/pc_out_rep_rep[3]:CLK (r)
+               +     0.193          cell: ADLIB:SLE
+  3.900                        dut/pc_out_rep_rep[3]:Q (f)
+               +     0.064          net: dut/next_pc_axb_1
+  3.964                        dut/OTTER_CACHE/next_pc_cry_1:B (f)
+               +     0.192          cell: ADLIB:ARI1_CC
+  4.156                        dut/OTTER_CACHE/next_pc_cry_1:P (f)
+               +     0.016          net: NET_CC_CONFIG2790
+  4.172                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_0:P[1] (f)
+               +     0.386          cell: ADLIB:CC_CONFIG
+  4.558                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO2784
+  4.566                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_1:CI (r)
+               +     0.134          cell: ADLIB:CC_CONFIG
+  4.700                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_1:CC[4] (r)
+               +     0.000          net: NET_CC_CONFIG2853
+  4.700                        dut/OTTER_CACHE/next_pc_cry_16:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  4.763                        dut/OTTER_CACHE/next_pc_cry_16:S (r)
+               +     1.221          net: dut/OTTER_CACHE/next_pc[18]
+  5.984                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_6:A (r)
+               +     0.051          cell: ADLIB:ARI1_CC
+  6.035                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_6:P (f)
+               +     0.015          net: NET_CC_CONFIG5651
+  6.050                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_0:P[6] (f)
+               +     0.262          cell: ADLIB:CC_CONFIG
+  6.312                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO5626
+  6.320                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_1:CI (r)
+               +     0.139          cell: ADLIB:CC_CONFIG
+  6.459                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_1:CC[2] (r)
+               +     0.000          net: NET_CC_CONFIG5686
+  6.459                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_FCINST1:CC (r)
+               +     0.063          cell: ADLIB:FCEND_BUFF_CC
+  6.522                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_FCINST1:CO (r)
+               +     0.283          net: dut/OTTER_CACHE/TAGS/lookup_hit206_RNO_FCO
+  6.805                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206:A (r)
+               +     0.051          cell: ADLIB:CFG2
+  6.856                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206:Y (f)
+               +     0.609          net: dut/OTTER_CACHE/TAGS/lookup_hit206
+  7.465                        dut/OTTER_CACHE/TAGS/lookup_line[1]_2_sqmuxa_3:B (f)
+               +     0.166          cell: ADLIB:CFG4
+  7.631                        dut/OTTER_CACHE/TAGS/lookup_line[1]_2_sqmuxa_3:Y (r)
+               +     0.163          net: dut/OTTER_CACHE/TAGS/lookup_line_1__2_sqmuxa_3
+  7.794                        dut/OTTER_CACHE/TAGS/lookup_line[1]_7_sqmuxa:C (r)
+               +     0.137          cell: ADLIB:CFG4
+  7.931                        dut/OTTER_CACHE/TAGS/lookup_line[1]_7_sqmuxa:Y (r)
+               +     0.190          net: dut/OTTER_CACHE/TAGS/lookup_line_1__7_sqmuxa
+  8.121                        dut/OTTER_CACHE/TAGS/un1_lookup_line[1]_7_sqmuxa:C (r)
+               +     0.235          cell: ADLIB:CFG4
+  8.356                        dut/OTTER_CACHE/TAGS/un1_lookup_line[1]_7_sqmuxa:Y (r)
+               +     0.425          net: dut/OTTER_CACHE/TAGS/un1_lookup_line_1__7_sqmuxa
+  8.781                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m2:C (r)
+               +     0.051          cell: ADLIB:CFG4
+  8.832                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m2:Y (f)
+               +     0.081          net: dut/OTTER_CACHE/TAGS/lookup_line_1__15_m2
+  8.913                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3[1]:B (f)
+               +     0.085          cell: ADLIB:CFG4
+  8.998                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3[1]:Y (f)
+               +     0.071          net: dut/OTTER_CACHE/TAGS/lookup_line_1__15_m3[1]
+  9.069                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3_RNIPIP96[1]:B (f)
+               +     0.085          cell: ADLIB:CFG3
+  9.154                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3_RNIPIP96[1]:Y (f)
+               +     1.143          net: dut/OTTER_CACHE/tag_line[5]
+  10.297                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_19[14]:D (f)
+               +     0.092          cell: ADLIB:CFG4A
+  10.389                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_19[14]:Y (r)
+               +     0.078          net: dut/OTTER_CACHE/rd_next_16_1_0_y0_8[14]
+  10.467                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_20[14]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  10.520                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_20[14]:Y (r)
+               +     0.257          net: dut/OTTER_CACHE/rd_next_16_1_0_y21[14]
+  10.777                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_10[14]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  10.830                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_10[14]:Y (r)
+               +     0.237          net: dut/OTTER_CACHE/rd_next_16_1_0_wmux_10_Y[14]
+  11.067                       dut/OTTER_CACHE/rd_next_17[14]:B (r)
+               +     0.053          cell: ADLIB:CFG4
+  11.120                       dut/OTTER_CACHE/rd_next_17[14]:Y (r)
+               +     0.287          net: dut/rd_next[14]
+  11.407                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3_1[14]:B (r)
+               +     0.053          cell: ADLIB:CFG4
+  11.460                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3_1[14]:Y (r)
+               +     0.070          net: dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_1[14]
+  11.530                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3[14]:A (r)
+               +     0.090          cell: ADLIB:CFG3
+  11.620                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3[14]:Y (r)
+               +     0.655          net: dut/fetch_slot1_window[14]
+  12.275                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237:A (r)
+               +     0.095          cell: ADLIB:CFG3
+  12.370                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237:Y (f)
+               +     0.267          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237_Z
+  12.637                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa:D (f)
+               +     0.085          cell: ADLIB:CFG4
+  12.722                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa:Y (f)
+               +     0.072          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa_Z
+  12.794                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa:B (f)
+               +     0.085          cell: ADLIB:CFG4
+  12.879                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa:Y (f)
+               +     0.280          net: dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_Z
+  13.159                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_RNI1Q84L:C (f)
+               +     0.136          cell: ADLIB:CFG4
+  13.295                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_RNI1Q84L:Y (r)
+               +     0.580          net: dut/illegal_c_15
+  13.875                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_m3[21]:B (r)
+               +     0.051          cell: ADLIB:CFG4
+  13.926                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_m3[21]:Y (f)
+               +     0.241          net: dut/FETCH_SLOT1_EXPANDER/N_149
+  14.167                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_a5_0[21]:D (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.219                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_a5_0[21]:Y (f)
+               +     0.069          net: dut/FETCH_SLOT1_EXPANDER/N_153_fc
+  14.288                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1[21]:A (f)
+               +     0.052          cell: ADLIB:CFG3
+  14.340                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1[21]:Y (f)
+               +     0.075          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1_Z[21]
+  14.415                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0[21]:C (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.467                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0[21]:Y (f)
+               +     0.066          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0
+  14.533                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_RNIMGV0L1[21]:D (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.585                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_RNIMGV0L1[21]:Y (f)
+               +     0.494          net: dut/fetch_slot1_ir_fc[21]
+  15.079                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3:C (f)
+               +     0.049          cell: ADLIB:CFG4
+  15.128                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3:Y (r)
+               +     0.200          net: dut/FETCH_SLOT1_BUILDER/is_return_3
+  15.328                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3_RNI7TCFK11:A (r)
+               +     0.211          cell: ADLIB:CFG4
+  15.539                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3_RNI7TCFK11:Y (r)
+               +     0.383          net: dut/FETCH_SLOT1_BUILDER/predicted_taken15_fc_19
+  15.922                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_15_RNI3DF1T61:C (r)
+               +     0.053          cell: ADLIB:CFG4
+  15.975                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_15_RNI3DF1T61:Y (r)
+               +     0.079          net: dut/FETCH_SLOT1_BUILDER/predicted_taken15_fc
+  16.054                       dut/FETCH_SLOT1_BUILDER/packet_o.predicted_taken9_RNIAO56482:B (r)
+               +     0.051          cell: ADLIB:CFG4
+  16.105                       dut/FETCH_SLOT1_BUILDER/packet_o.predicted_taken9_RNIAO56482:Y (f)
+               +     0.299          net: dut/predicted_taken18_fc
+  16.404                       dut/FETCH_SLOT0_EXPANDER/pc_next_fill_0_sqmuxa:B (f)
+               +     0.232          cell: ADLIB:CFG4
+  16.636                       dut/FETCH_SLOT0_EXPANDER/pc_next_fill_0_sqmuxa:Y (r)
+               +     0.627          net: dut/pc_next_fill_0_sqmuxa
+  17.263                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_RNO[6]:B (r)
+               +     0.137          cell: ADLIB:CFG2
+  17.400                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_RNO[6]:Y (r)
+               +     0.095          net: dut/FETCH_SLOT0_EXPANDER/un1_FETCH_SLOT1_BUILDER_m[180]
+  17.495                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2[6]:D (r)
+               +     0.077          cell: ADLIB:CFG4
+  17.572                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2[6]:Y (r)
+               +     0.293          net: dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_Z[6]
+  17.865                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv[6]:B (r)
+               +     0.137          cell: ADLIB:CFG4
+  18.002                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv[6]:Y (r)
+               +     0.086          net: dut/pc_out_7[6]
+  18.088                       dut/pc_out_1[6]:B (r)
+               +     0.137          cell: ADLIB:CFG4
+  18.225                       dut/pc_out_1[6]:Y (r)
+               +     1.309          net: dut/pc_out_1_Z[6]
+  19.534                       dut/OTTER_IMEM/ram_3_1_ram_3_0_0/CFG_11:C (r)
+               +     0.014          cell: ADLIB:CFG4_IP_ABCD
+  19.548                       dut/OTTER_IMEM/ram_3_1_ram_3_0_0/CFG_11:IPC (f)
+               +     0.160          net: dut/OTTER_IMEM/ram_3_1_ram_3_0_0/A_ADDR_net[4]
+  19.708                       dut/OTTER_IMEM/ram_3_1_ram_3_0_0/INST_RAM1K20_IP:A_ADDR[4] (r)
+                                    
+  19.708                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  16.726                       clk
+               +     0.000          Clock source
+  16.726                       clk (r)
+               +     0.000          net: clk
+  16.726                       clk_ibuf/U_IOPAD:PAD (r)
+               +     1.294          cell: ADLIB:IOPAD_IN
+  18.020                       clk_ibuf/U_IOPAD:Y (r)
+               +     0.266          net: clk_ibuf/YIN
+  18.286                       clk_cZ/U0_IOBA:A (r)
+               +     0.170          cell: ADLIB:ICB_CLKINT
+  18.456                       clk_cZ/U0_IOBA:Y (r)
+               +     0.434          net: clk_ibuf_Z
+  18.890                       clk_cZ:A (r)
+               +     0.149          cell: ADLIB:GB
+  19.039                       clk_cZ:Y (r)
+               +     0.377          net: clk_cZ/U0_Y
+  19.416                       clk_cZ/U0_RGB1_RGB14:A (r)
+               +     0.050          cell: ADLIB:RGB
+  19.466                       clk_cZ/U0_RGB1_RGB14:Y (f)
+               +     0.712          net: clk_cZ/U0_RGB1_RGB14_rgb_net_1
+  20.178                       dut/OTTER_IMEM/ram_3_1_ram_3_0_0/INST_RAM1K20_IP:A_CLK (r)
+               +     0.309          
+  20.487                       clock reconvergence pessimism
+               -     0.024          
+  20.463                       clock jitter
+               -     0.508          Library setup time: ADLIB:RAM1K20_IP
+  19.955                       dut/OTTER_IMEM/ram_3_1_ram_3_0_0/INST_RAM1K20_IP:A_ADDR[4]
+                                    
+  19.955                       data required time
+
+
+Operating Conditions : slow_lv_ht
+
+
+Expanded Path 3
+  From: dut/pc_out_rep_rep[2]:CLK
+  To: dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4]
+  data required time                                 19.936
+  data arrival time                          -       19.680
+  slack                                               0.256
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.493          cell: ADLIB:IOPAD_IN
+  1.493                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.293          net: clk_ibuf/YIN
+  1.786                        clk_cZ/U0_IOBA:A (r)
+               +     0.197          cell: ADLIB:ICB_CLKINT
+  1.983                        clk_cZ/U0_IOBA:Y (r)
+               +     0.475          net: clk_ibuf_Z
+  2.458                        clk_cZ:A (r)
+               +     0.164          cell: ADLIB:GB
+  2.622                        clk_cZ:Y (r)
+               +     0.434          net: clk_cZ/U0_Y
+  3.056                        clk_cZ/U0_RGB1_RGB7:A (r)
+               +     0.056          cell: ADLIB:RGB
+  3.112                        clk_cZ/U0_RGB1_RGB7:Y (f)
+               +     0.595          net: clk_cZ/U0_RGB1_RGB7_rgb_net_1
+  3.707                        dut/pc_out_rep_rep[2]:CLK (r)
+               +     0.206          cell: ADLIB:SLE
+  3.913                        dut/pc_out_rep_rep[2]:Q (r)
+               +     0.173          net: dut/next_pc_cry_0
+  4.086                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1:A (r)
+               +     0.072          cell: ADLIB:FCINIT_BUFF_CC
+  4.158                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1:Y3A (r)
+               +     0.019          net: NET_CC_CONFIG2788
+  4.177                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_0:Y3A[0] (r)
+               +     0.328          cell: ADLIB:CC_CONFIG
+  4.505                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO2784
+  4.513                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_1:CI (r)
+               +     0.134          cell: ADLIB:CC_CONFIG
+  4.647                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_1:CC[4] (r)
+               +     0.000          net: NET_CC_CONFIG2853
+  4.647                        dut/OTTER_CACHE/next_pc_cry_16:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  4.710                        dut/OTTER_CACHE/next_pc_cry_16:S (r)
+               +     1.221          net: dut/OTTER_CACHE/next_pc[18]
+  5.931                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_6:A (r)
+               +     0.051          cell: ADLIB:ARI1_CC
+  5.982                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_6:P (f)
+               +     0.015          net: NET_CC_CONFIG5651
+  5.997                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_0:P[6] (f)
+               +     0.262          cell: ADLIB:CC_CONFIG
+  6.259                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO5626
+  6.267                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_1:CI (r)
+               +     0.139          cell: ADLIB:CC_CONFIG
+  6.406                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_1:CC[2] (r)
+               +     0.000          net: NET_CC_CONFIG5686
+  6.406                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_FCINST1:CC (r)
+               +     0.063          cell: ADLIB:FCEND_BUFF_CC
+  6.469                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_FCINST1:CO (r)
+               +     0.283          net: dut/OTTER_CACHE/TAGS/lookup_hit206_RNO_FCO
+  6.752                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206:A (r)
+               +     0.051          cell: ADLIB:CFG2
+  6.803                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206:Y (f)
+               +     0.609          net: dut/OTTER_CACHE/TAGS/lookup_hit206
+  7.412                        dut/OTTER_CACHE/TAGS/lookup_line[1]_2_sqmuxa_3:B (f)
+               +     0.166          cell: ADLIB:CFG4
+  7.578                        dut/OTTER_CACHE/TAGS/lookup_line[1]_2_sqmuxa_3:Y (r)
+               +     0.163          net: dut/OTTER_CACHE/TAGS/lookup_line_1__2_sqmuxa_3
+  7.741                        dut/OTTER_CACHE/TAGS/lookup_line[1]_7_sqmuxa:C (r)
+               +     0.137          cell: ADLIB:CFG4
+  7.878                        dut/OTTER_CACHE/TAGS/lookup_line[1]_7_sqmuxa:Y (r)
+               +     0.190          net: dut/OTTER_CACHE/TAGS/lookup_line_1__7_sqmuxa
+  8.068                        dut/OTTER_CACHE/TAGS/un1_lookup_line[1]_7_sqmuxa:C (r)
+               +     0.235          cell: ADLIB:CFG4
+  8.303                        dut/OTTER_CACHE/TAGS/un1_lookup_line[1]_7_sqmuxa:Y (r)
+               +     0.425          net: dut/OTTER_CACHE/TAGS/un1_lookup_line_1__7_sqmuxa
+  8.728                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m2:C (r)
+               +     0.051          cell: ADLIB:CFG4
+  8.779                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m2:Y (f)
+               +     0.081          net: dut/OTTER_CACHE/TAGS/lookup_line_1__15_m2
+  8.860                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3[1]:B (f)
+               +     0.085          cell: ADLIB:CFG4
+  8.945                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3[1]:Y (f)
+               +     0.071          net: dut/OTTER_CACHE/TAGS/lookup_line_1__15_m3[1]
+  9.016                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3_RNIPIP96[1]:B (f)
+               +     0.085          cell: ADLIB:CFG3
+  9.101                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3_RNIPIP96[1]:Y (f)
+               +     1.143          net: dut/OTTER_CACHE/tag_line[5]
+  10.244                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_19[14]:D (f)
+               +     0.092          cell: ADLIB:CFG4A
+  10.336                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_19[14]:Y (r)
+               +     0.078          net: dut/OTTER_CACHE/rd_next_16_1_0_y0_8[14]
+  10.414                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_20[14]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  10.467                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_20[14]:Y (r)
+               +     0.257          net: dut/OTTER_CACHE/rd_next_16_1_0_y21[14]
+  10.724                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_10[14]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  10.777                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_10[14]:Y (r)
+               +     0.237          net: dut/OTTER_CACHE/rd_next_16_1_0_wmux_10_Y[14]
+  11.014                       dut/OTTER_CACHE/rd_next_17[14]:B (r)
+               +     0.053          cell: ADLIB:CFG4
+  11.067                       dut/OTTER_CACHE/rd_next_17[14]:Y (r)
+               +     0.287          net: dut/rd_next[14]
+  11.354                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3_1[14]:B (r)
+               +     0.053          cell: ADLIB:CFG4
+  11.407                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3_1[14]:Y (r)
+               +     0.070          net: dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_1[14]
+  11.477                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3[14]:A (r)
+               +     0.090          cell: ADLIB:CFG3
+  11.567                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3[14]:Y (r)
+               +     0.655          net: dut/fetch_slot1_window[14]
+  12.222                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237:A (r)
+               +     0.095          cell: ADLIB:CFG3
+  12.317                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237:Y (f)
+               +     0.267          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237_Z
+  12.584                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa:D (f)
+               +     0.085          cell: ADLIB:CFG4
+  12.669                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa:Y (f)
+               +     0.072          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa_Z
+  12.741                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa:B (f)
+               +     0.085          cell: ADLIB:CFG4
+  12.826                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa:Y (f)
+               +     0.280          net: dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_Z
+  13.106                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_RNI1Q84L:C (f)
+               +     0.136          cell: ADLIB:CFG4
+  13.242                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_RNI1Q84L:Y (r)
+               +     0.580          net: dut/illegal_c_15
+  13.822                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_m3[21]:B (r)
+               +     0.051          cell: ADLIB:CFG4
+  13.873                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_m3[21]:Y (f)
+               +     0.241          net: dut/FETCH_SLOT1_EXPANDER/N_149
+  14.114                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_a5_0[21]:D (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.166                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_a5_0[21]:Y (f)
+               +     0.069          net: dut/FETCH_SLOT1_EXPANDER/N_153_fc
+  14.235                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1[21]:A (f)
+               +     0.052          cell: ADLIB:CFG3
+  14.287                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1[21]:Y (f)
+               +     0.075          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1_Z[21]
+  14.362                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0[21]:C (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.414                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0[21]:Y (f)
+               +     0.066          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0
+  14.480                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_RNIMGV0L1[21]:D (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.532                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_RNIMGV0L1[21]:Y (f)
+               +     0.494          net: dut/fetch_slot1_ir_fc[21]
+  15.026                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3:C (f)
+               +     0.049          cell: ADLIB:CFG4
+  15.075                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3:Y (r)
+               +     0.200          net: dut/FETCH_SLOT1_BUILDER/is_return_3
+  15.275                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3_RNI7TCFK11:A (r)
+               +     0.211          cell: ADLIB:CFG4
+  15.486                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3_RNI7TCFK11:Y (r)
+               +     0.383          net: dut/FETCH_SLOT1_BUILDER/predicted_taken15_fc_19
+  15.869                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_15_RNI3DF1T61:C (r)
+               +     0.053          cell: ADLIB:CFG4
+  15.922                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_15_RNI3DF1T61:Y (r)
+               +     0.079          net: dut/FETCH_SLOT1_BUILDER/predicted_taken15_fc
+  16.001                       dut/FETCH_SLOT1_BUILDER/packet_o.predicted_taken9_RNIAO56482:B (r)
+               +     0.051          cell: ADLIB:CFG4
+  16.052                       dut/FETCH_SLOT1_BUILDER/packet_o.predicted_taken9_RNIAO56482:Y (f)
+               +     0.299          net: dut/predicted_taken18_fc
+  16.351                       dut/FETCH_SLOT0_EXPANDER/pc_next_fill_0_sqmuxa:B (f)
+               +     0.232          cell: ADLIB:CFG4
+  16.583                       dut/FETCH_SLOT0_EXPANDER/pc_next_fill_0_sqmuxa:Y (r)
+               +     0.627          net: dut/pc_next_fill_0_sqmuxa
+  17.210                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_RNO[6]:B (r)
+               +     0.137          cell: ADLIB:CFG2
+  17.347                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_RNO[6]:Y (r)
+               +     0.095          net: dut/FETCH_SLOT0_EXPANDER/un1_FETCH_SLOT1_BUILDER_m[180]
+  17.442                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2[6]:D (r)
+               +     0.077          cell: ADLIB:CFG4
+  17.519                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2[6]:Y (r)
+               +     0.293          net: dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_Z[6]
+  17.812                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv[6]:B (r)
+               +     0.137          cell: ADLIB:CFG4
+  17.949                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv[6]:Y (r)
+               +     0.086          net: dut/pc_out_7[6]
+  18.035                       dut/pc_out_1[6]:B (r)
+               +     0.137          cell: ADLIB:CFG4
+  18.172                       dut/pc_out_1[6]:Y (r)
+               +     1.334          net: dut/pc_out_1_Z[6]
+  19.506                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/CFG_11:C (r)
+               +     0.014          cell: ADLIB:CFG4_IP_ABCD
+  19.520                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/CFG_11:IPC (f)
+               +     0.160          net: dut/OTTER_IMEM/ram_2_1_ram_2_0_0/A_ADDR_net[4]
+  19.680                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4] (r)
+                                    
+  19.680                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  16.726                       clk
+               +     0.000          Clock source
+  16.726                       clk (r)
+               +     0.000          net: clk
+  16.726                       clk_ibuf/U_IOPAD:PAD (r)
+               +     1.294          cell: ADLIB:IOPAD_IN
+  18.020                       clk_ibuf/U_IOPAD:Y (r)
+               +     0.266          net: clk_ibuf/YIN
+  18.286                       clk_cZ/U0_IOBA:A (r)
+               +     0.170          cell: ADLIB:ICB_CLKINT
+  18.456                       clk_cZ/U0_IOBA:Y (r)
+               +     0.434          net: clk_ibuf_Z
+  18.890                       clk_cZ:A (r)
+               +     0.149          cell: ADLIB:GB
+  19.039                       clk_cZ:Y (r)
+               +     0.377          net: clk_cZ/U0_Y
+  19.416                       clk_cZ/U0_RGB1_RGB14:A (r)
+               +     0.050          cell: ADLIB:RGB
+  19.466                       clk_cZ/U0_RGB1_RGB14:Y (f)
+               +     0.693          net: clk_cZ/U0_RGB1_RGB14_rgb_net_1
+  20.159                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_CLK (r)
+               +     0.309          
+  20.468                       clock reconvergence pessimism
+               -     0.024          
+  20.444                       clock jitter
+               -     0.508          Library setup time: ADLIB:RAM1K20_IP
+  19.936                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4]
+                                    
+  19.936                       data required time
+
+
+Operating Conditions : slow_lv_ht
+
+
+Expanded Path 4
+  From: dut/pc_out[6]:CLK
+  To: dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4]
+  data required time                                 19.936
+  data arrival time                          -       19.677
+  slack                                               0.259
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.493          cell: ADLIB:IOPAD_IN
+  1.493                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.293          net: clk_ibuf/YIN
+  1.786                        clk_cZ/U0_IOBA:A (r)
+               +     0.197          cell: ADLIB:ICB_CLKINT
+  1.983                        clk_cZ/U0_IOBA:Y (r)
+               +     0.475          net: clk_ibuf_Z
+  2.458                        clk_cZ:A (r)
+               +     0.164          cell: ADLIB:GB
+  2.622                        clk_cZ:Y (r)
+               +     0.434          net: clk_cZ/U0_Y
+  3.056                        clk_cZ/U0_RGB1_RGB7:A (r)
+               +     0.056          cell: ADLIB:RGB
+  3.112                        clk_cZ/U0_RGB1_RGB7:Y (f)
+               +     0.594          net: clk_cZ/U0_RGB1_RGB7_rgb_net_1
+  3.706                        dut/pc_out[6]:CLK (r)
+               +     0.193          cell: ADLIB:SLE
+  3.899                        dut/pc_out[6]:Q (f)
+               +     0.084          net: dut/pc_out_Z[6]
+  3.983                        dut/OTTER_CACHE/next_pc_cry_4:B (f)
+               +     0.192          cell: ADLIB:ARI1_CC
+  4.175                        dut/OTTER_CACHE/next_pc_cry_4:P (f)
+               +     0.015          net: NET_CC_CONFIG2802
+  4.190                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_0:P[4] (f)
+               +     0.312          cell: ADLIB:CC_CONFIG
+  4.502                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO2784
+  4.510                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_1:CI (r)
+               +     0.134          cell: ADLIB:CC_CONFIG
+  4.644                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_1:CC[4] (r)
+               +     0.000          net: NET_CC_CONFIG2853
+  4.644                        dut/OTTER_CACHE/next_pc_cry_16:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  4.707                        dut/OTTER_CACHE/next_pc_cry_16:S (r)
+               +     1.221          net: dut/OTTER_CACHE/next_pc[18]
+  5.928                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_6:A (r)
+               +     0.051          cell: ADLIB:ARI1_CC
+  5.979                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_6:P (f)
+               +     0.015          net: NET_CC_CONFIG5651
+  5.994                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_0:P[6] (f)
+               +     0.262          cell: ADLIB:CC_CONFIG
+  6.256                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO5626
+  6.264                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_1:CI (r)
+               +     0.139          cell: ADLIB:CC_CONFIG
+  6.403                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_1:CC[2] (r)
+               +     0.000          net: NET_CC_CONFIG5686
+  6.403                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_FCINST1:CC (r)
+               +     0.063          cell: ADLIB:FCEND_BUFF_CC
+  6.466                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_FCINST1:CO (r)
+               +     0.283          net: dut/OTTER_CACHE/TAGS/lookup_hit206_RNO_FCO
+  6.749                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206:A (r)
+               +     0.051          cell: ADLIB:CFG2
+  6.800                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206:Y (f)
+               +     0.609          net: dut/OTTER_CACHE/TAGS/lookup_hit206
+  7.409                        dut/OTTER_CACHE/TAGS/lookup_line[1]_2_sqmuxa_3:B (f)
+               +     0.166          cell: ADLIB:CFG4
+  7.575                        dut/OTTER_CACHE/TAGS/lookup_line[1]_2_sqmuxa_3:Y (r)
+               +     0.163          net: dut/OTTER_CACHE/TAGS/lookup_line_1__2_sqmuxa_3
+  7.738                        dut/OTTER_CACHE/TAGS/lookup_line[1]_7_sqmuxa:C (r)
+               +     0.137          cell: ADLIB:CFG4
+  7.875                        dut/OTTER_CACHE/TAGS/lookup_line[1]_7_sqmuxa:Y (r)
+               +     0.190          net: dut/OTTER_CACHE/TAGS/lookup_line_1__7_sqmuxa
+  8.065                        dut/OTTER_CACHE/TAGS/un1_lookup_line[1]_7_sqmuxa:C (r)
+               +     0.235          cell: ADLIB:CFG4
+  8.300                        dut/OTTER_CACHE/TAGS/un1_lookup_line[1]_7_sqmuxa:Y (r)
+               +     0.425          net: dut/OTTER_CACHE/TAGS/un1_lookup_line_1__7_sqmuxa
+  8.725                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m2:C (r)
+               +     0.051          cell: ADLIB:CFG4
+  8.776                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m2:Y (f)
+               +     0.081          net: dut/OTTER_CACHE/TAGS/lookup_line_1__15_m2
+  8.857                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3[1]:B (f)
+               +     0.085          cell: ADLIB:CFG4
+  8.942                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3[1]:Y (f)
+               +     0.071          net: dut/OTTER_CACHE/TAGS/lookup_line_1__15_m3[1]
+  9.013                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3_RNIPIP96[1]:B (f)
+               +     0.085          cell: ADLIB:CFG3
+  9.098                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3_RNIPIP96[1]:Y (f)
+               +     1.143          net: dut/OTTER_CACHE/tag_line[5]
+  10.241                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_19[14]:D (f)
+               +     0.092          cell: ADLIB:CFG4A
+  10.333                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_19[14]:Y (r)
+               +     0.078          net: dut/OTTER_CACHE/rd_next_16_1_0_y0_8[14]
+  10.411                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_20[14]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  10.464                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_20[14]:Y (r)
+               +     0.257          net: dut/OTTER_CACHE/rd_next_16_1_0_y21[14]
+  10.721                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_10[14]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  10.774                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_10[14]:Y (r)
+               +     0.237          net: dut/OTTER_CACHE/rd_next_16_1_0_wmux_10_Y[14]
+  11.011                       dut/OTTER_CACHE/rd_next_17[14]:B (r)
+               +     0.053          cell: ADLIB:CFG4
+  11.064                       dut/OTTER_CACHE/rd_next_17[14]:Y (r)
+               +     0.287          net: dut/rd_next[14]
+  11.351                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3_1[14]:B (r)
+               +     0.053          cell: ADLIB:CFG4
+  11.404                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3_1[14]:Y (r)
+               +     0.070          net: dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_1[14]
+  11.474                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3[14]:A (r)
+               +     0.090          cell: ADLIB:CFG3
+  11.564                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3[14]:Y (r)
+               +     0.655          net: dut/fetch_slot1_window[14]
+  12.219                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237:A (r)
+               +     0.095          cell: ADLIB:CFG3
+  12.314                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237:Y (f)
+               +     0.267          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237_Z
+  12.581                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa:D (f)
+               +     0.085          cell: ADLIB:CFG4
+  12.666                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa:Y (f)
+               +     0.072          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa_Z
+  12.738                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa:B (f)
+               +     0.085          cell: ADLIB:CFG4
+  12.823                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa:Y (f)
+               +     0.280          net: dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_Z
+  13.103                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_RNI1Q84L:C (f)
+               +     0.136          cell: ADLIB:CFG4
+  13.239                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_RNI1Q84L:Y (r)
+               +     0.580          net: dut/illegal_c_15
+  13.819                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_m3[21]:B (r)
+               +     0.051          cell: ADLIB:CFG4
+  13.870                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_m3[21]:Y (f)
+               +     0.241          net: dut/FETCH_SLOT1_EXPANDER/N_149
+  14.111                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_a5_0[21]:D (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.163                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_a5_0[21]:Y (f)
+               +     0.069          net: dut/FETCH_SLOT1_EXPANDER/N_153_fc
+  14.232                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1[21]:A (f)
+               +     0.052          cell: ADLIB:CFG3
+  14.284                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1[21]:Y (f)
+               +     0.075          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1_Z[21]
+  14.359                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0[21]:C (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.411                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0[21]:Y (f)
+               +     0.066          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0
+  14.477                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_RNIMGV0L1[21]:D (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.529                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_RNIMGV0L1[21]:Y (f)
+               +     0.494          net: dut/fetch_slot1_ir_fc[21]
+  15.023                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3:C (f)
+               +     0.049          cell: ADLIB:CFG4
+  15.072                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3:Y (r)
+               +     0.200          net: dut/FETCH_SLOT1_BUILDER/is_return_3
+  15.272                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3_RNI7TCFK11:A (r)
+               +     0.211          cell: ADLIB:CFG4
+  15.483                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3_RNI7TCFK11:Y (r)
+               +     0.383          net: dut/FETCH_SLOT1_BUILDER/predicted_taken15_fc_19
+  15.866                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_15_RNI3DF1T61:C (r)
+               +     0.053          cell: ADLIB:CFG4
+  15.919                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_15_RNI3DF1T61:Y (r)
+               +     0.079          net: dut/FETCH_SLOT1_BUILDER/predicted_taken15_fc
+  15.998                       dut/FETCH_SLOT1_BUILDER/packet_o.predicted_taken9_RNIAO56482:B (r)
+               +     0.051          cell: ADLIB:CFG4
+  16.049                       dut/FETCH_SLOT1_BUILDER/packet_o.predicted_taken9_RNIAO56482:Y (f)
+               +     0.299          net: dut/predicted_taken18_fc
+  16.348                       dut/FETCH_SLOT0_EXPANDER/pc_next_fill_0_sqmuxa:B (f)
+               +     0.232          cell: ADLIB:CFG4
+  16.580                       dut/FETCH_SLOT0_EXPANDER/pc_next_fill_0_sqmuxa:Y (r)
+               +     0.627          net: dut/pc_next_fill_0_sqmuxa
+  17.207                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_RNO[6]:B (r)
+               +     0.137          cell: ADLIB:CFG2
+  17.344                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_RNO[6]:Y (r)
+               +     0.095          net: dut/FETCH_SLOT0_EXPANDER/un1_FETCH_SLOT1_BUILDER_m[180]
+  17.439                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2[6]:D (r)
+               +     0.077          cell: ADLIB:CFG4
+  17.516                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2[6]:Y (r)
+               +     0.293          net: dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_Z[6]
+  17.809                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv[6]:B (r)
+               +     0.137          cell: ADLIB:CFG4
+  17.946                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv[6]:Y (r)
+               +     0.086          net: dut/pc_out_7[6]
+  18.032                       dut/pc_out_1[6]:B (r)
+               +     0.137          cell: ADLIB:CFG4
+  18.169                       dut/pc_out_1[6]:Y (r)
+               +     1.334          net: dut/pc_out_1_Z[6]
+  19.503                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/CFG_11:C (r)
+               +     0.014          cell: ADLIB:CFG4_IP_ABCD
+  19.517                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/CFG_11:IPC (f)
+               +     0.160          net: dut/OTTER_IMEM/ram_2_1_ram_2_0_0/A_ADDR_net[4]
+  19.677                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4] (r)
+                                    
+  19.677                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  16.726                       clk
+               +     0.000          Clock source
+  16.726                       clk (r)
+               +     0.000          net: clk
+  16.726                       clk_ibuf/U_IOPAD:PAD (r)
+               +     1.294          cell: ADLIB:IOPAD_IN
+  18.020                       clk_ibuf/U_IOPAD:Y (r)
+               +     0.266          net: clk_ibuf/YIN
+  18.286                       clk_cZ/U0_IOBA:A (r)
+               +     0.170          cell: ADLIB:ICB_CLKINT
+  18.456                       clk_cZ/U0_IOBA:Y (r)
+               +     0.434          net: clk_ibuf_Z
+  18.890                       clk_cZ:A (r)
+               +     0.149          cell: ADLIB:GB
+  19.039                       clk_cZ:Y (r)
+               +     0.377          net: clk_cZ/U0_Y
+  19.416                       clk_cZ/U0_RGB1_RGB14:A (r)
+               +     0.050          cell: ADLIB:RGB
+  19.466                       clk_cZ/U0_RGB1_RGB14:Y (f)
+               +     0.693          net: clk_cZ/U0_RGB1_RGB14_rgb_net_1
+  20.159                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_CLK (r)
+               +     0.309          
+  20.468                       clock reconvergence pessimism
+               -     0.024          
+  20.444                       clock jitter
+               -     0.508          Library setup time: ADLIB:RAM1K20_IP
+  19.936                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4]
+                                    
+  19.936                       data required time
+
+
+Operating Conditions : slow_lv_ht
+
+
+Expanded Path 5
+  From: dut/pc_out[9]:CLK
+  To: dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4]
+  data required time                                 19.936
+  data arrival time                          -       19.673
+  slack                                               0.263
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.493          cell: ADLIB:IOPAD_IN
+  1.493                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.293          net: clk_ibuf/YIN
+  1.786                        clk_cZ/U0_IOBA:A (r)
+               +     0.197          cell: ADLIB:ICB_CLKINT
+  1.983                        clk_cZ/U0_IOBA:Y (r)
+               +     0.475          net: clk_ibuf_Z
+  2.458                        clk_cZ:A (r)
+               +     0.164          cell: ADLIB:GB
+  2.622                        clk_cZ:Y (r)
+               +     0.434          net: clk_cZ/U0_Y
+  3.056                        clk_cZ/U0_RGB1_RGB7:A (r)
+               +     0.056          cell: ADLIB:RGB
+  3.112                        clk_cZ/U0_RGB1_RGB7:Y (f)
+               +     0.594          net: clk_cZ/U0_RGB1_RGB7_rgb_net_1
+  3.706                        dut/pc_out[9]:CLK (r)
+               +     0.206          cell: ADLIB:SLE
+  3.912                        dut/pc_out[9]:Q (r)
+               +     0.083          net: dut/pc_out_Z[9]
+  3.995                        dut/OTTER_CACHE/next_pc_cry_7:B (r)
+               +     0.211          cell: ADLIB:ARI1_CC
+  4.206                        dut/OTTER_CACHE/next_pc_cry_7:P (r)
+               +     0.014          net: NET_CC_CONFIG2814
+  4.220                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_0:P[7] (r)
+               +     0.278          cell: ADLIB:CC_CONFIG
+  4.498                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO2784
+  4.506                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_1:CI (r)
+               +     0.134          cell: ADLIB:CC_CONFIG
+  4.640                        dut/OTTER_CACHE/next_pc_cry_1_FCINST1_CC_1:CC[4] (r)
+               +     0.000          net: NET_CC_CONFIG2853
+  4.640                        dut/OTTER_CACHE/next_pc_cry_16:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  4.703                        dut/OTTER_CACHE/next_pc_cry_16:S (r)
+               +     1.221          net: dut/OTTER_CACHE/next_pc[18]
+  5.924                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_6:A (r)
+               +     0.051          cell: ADLIB:ARI1_CC
+  5.975                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_6:P (f)
+               +     0.015          net: NET_CC_CONFIG5651
+  5.990                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_0:P[6] (f)
+               +     0.262          cell: ADLIB:CC_CONFIG
+  6.252                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO5626
+  6.260                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_1:CI (r)
+               +     0.139          cell: ADLIB:CC_CONFIG
+  6.399                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_12_CC_1:CC[2] (r)
+               +     0.000          net: NET_CC_CONFIG5686
+  6.399                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_FCINST1:CC (r)
+               +     0.063          cell: ADLIB:FCEND_BUFF_CC
+  6.462                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206_RNO_FCINST1:CO (r)
+               +     0.283          net: dut/OTTER_CACHE/TAGS/lookup_hit206_RNO_FCO
+  6.745                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206:A (r)
+               +     0.051          cell: ADLIB:CFG2
+  6.796                        dut/OTTER_CACHE/TAGS/_l1_l7.lookup_hit206:Y (f)
+               +     0.609          net: dut/OTTER_CACHE/TAGS/lookup_hit206
+  7.405                        dut/OTTER_CACHE/TAGS/lookup_line[1]_2_sqmuxa_3:B (f)
+               +     0.166          cell: ADLIB:CFG4
+  7.571                        dut/OTTER_CACHE/TAGS/lookup_line[1]_2_sqmuxa_3:Y (r)
+               +     0.163          net: dut/OTTER_CACHE/TAGS/lookup_line_1__2_sqmuxa_3
+  7.734                        dut/OTTER_CACHE/TAGS/lookup_line[1]_7_sqmuxa:C (r)
+               +     0.137          cell: ADLIB:CFG4
+  7.871                        dut/OTTER_CACHE/TAGS/lookup_line[1]_7_sqmuxa:Y (r)
+               +     0.190          net: dut/OTTER_CACHE/TAGS/lookup_line_1__7_sqmuxa
+  8.061                        dut/OTTER_CACHE/TAGS/un1_lookup_line[1]_7_sqmuxa:C (r)
+               +     0.235          cell: ADLIB:CFG4
+  8.296                        dut/OTTER_CACHE/TAGS/un1_lookup_line[1]_7_sqmuxa:Y (r)
+               +     0.425          net: dut/OTTER_CACHE/TAGS/un1_lookup_line_1__7_sqmuxa
+  8.721                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m2:C (r)
+               +     0.051          cell: ADLIB:CFG4
+  8.772                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m2:Y (f)
+               +     0.081          net: dut/OTTER_CACHE/TAGS/lookup_line_1__15_m2
+  8.853                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3[1]:B (f)
+               +     0.085          cell: ADLIB:CFG4
+  8.938                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3[1]:Y (f)
+               +     0.071          net: dut/OTTER_CACHE/TAGS/lookup_line_1__15_m3[1]
+  9.009                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3_RNIPIP96[1]:B (f)
+               +     0.085          cell: ADLIB:CFG3
+  9.094                        dut/OTTER_CACHE/TAGS/_l1.lookup_line[1]_15_m3_RNIPIP96[1]:Y (f)
+               +     1.143          net: dut/OTTER_CACHE/tag_line[5]
+  10.237                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_19[14]:D (f)
+               +     0.092          cell: ADLIB:CFG4A
+  10.329                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_19[14]:Y (r)
+               +     0.078          net: dut/OTTER_CACHE/rd_next_16_1_0_y0_8[14]
+  10.407                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_20[14]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  10.460                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_20[14]:Y (r)
+               +     0.257          net: dut/OTTER_CACHE/rd_next_16_1_0_y21[14]
+  10.717                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_10[14]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  10.770                       dut/OTTER_CACHE/rd_next_16_1_0_wmux_10[14]:Y (r)
+               +     0.237          net: dut/OTTER_CACHE/rd_next_16_1_0_wmux_10_Y[14]
+  11.007                       dut/OTTER_CACHE/rd_next_17[14]:B (r)
+               +     0.053          cell: ADLIB:CFG4
+  11.060                       dut/OTTER_CACHE/rd_next_17[14]:Y (r)
+               +     0.287          net: dut/rd_next[14]
+  11.347                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3_1[14]:B (r)
+               +     0.053          cell: ADLIB:CFG4
+  11.400                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3_1[14]:Y (r)
+               +     0.070          net: dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_1[14]
+  11.470                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3[14]:A (r)
+               +     0.090          cell: ADLIB:CFG3
+  11.560                       dut/FETCH_SLOT0_EXPANDER/fetch_slot1_window_3[14]:Y (r)
+               +     0.655          net: dut/fetch_slot1_window[14]
+  12.215                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237:A (r)
+               +     0.095          cell: ADLIB:CFG3
+  12.310                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237:Y (f)
+               +     0.267          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o237_Z
+  12.577                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa:D (f)
+               +     0.085          cell: ADLIB:CFG4
+  12.662                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa:Y (f)
+               +     0.072          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_4_sqmuxa_Z
+  12.734                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa:B (f)
+               +     0.085          cell: ADLIB:CFG4
+  12.819                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa:Y (f)
+               +     0.280          net: dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_Z
+  13.099                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_RNI1Q84L:C (f)
+               +     0.136          cell: ADLIB:CFG4
+  13.235                       dut/FETCH_SLOT1_EXPANDER/un1_expanded_ir_o_4_sqmuxa_RNI1Q84L:Y (r)
+               +     0.580          net: dut/illegal_c_15
+  13.815                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_m3[21]:B (r)
+               +     0.051          cell: ADLIB:CFG4
+  13.866                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_m3[21]:Y (f)
+               +     0.241          net: dut/FETCH_SLOT1_EXPANDER/N_149
+  14.107                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_a5_0[21]:D (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.159                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_a5_0[21]:Y (f)
+               +     0.069          net: dut/FETCH_SLOT1_EXPANDER/N_153_fc
+  14.228                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1[21]:A (f)
+               +     0.052          cell: ADLIB:CFG3
+  14.280                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1[21]:Y (f)
+               +     0.075          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_1_Z[21]
+  14.355                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0[21]:C (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.407                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0[21]:Y (f)
+               +     0.066          net: dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0
+  14.473                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_RNIMGV0L1[21]:D (f)
+               +     0.052          cell: ADLIB:CFG4
+  14.525                       dut/FETCH_SLOT1_EXPANDER/expanded_ir_o_0_0_RNIMGV0L1[21]:Y (f)
+               +     0.494          net: dut/fetch_slot1_ir_fc[21]
+  15.019                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3:C (f)
+               +     0.049          cell: ADLIB:CFG4
+  15.068                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3:Y (r)
+               +     0.200          net: dut/FETCH_SLOT1_BUILDER/is_return_3
+  15.268                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3_RNI7TCFK11:A (r)
+               +     0.211          cell: ADLIB:CFG4
+  15.479                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_3_RNI7TCFK11:Y (r)
+               +     0.383          net: dut/FETCH_SLOT1_BUILDER/predicted_taken15_fc_19
+  15.862                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_15_RNI3DF1T61:C (r)
+               +     0.053          cell: ADLIB:CFG4
+  15.915                       dut/FETCH_SLOT1_BUILDER/packet_o.is_return_15_RNI3DF1T61:Y (r)
+               +     0.079          net: dut/FETCH_SLOT1_BUILDER/predicted_taken15_fc
+  15.994                       dut/FETCH_SLOT1_BUILDER/packet_o.predicted_taken9_RNIAO56482:B (r)
+               +     0.051          cell: ADLIB:CFG4
+  16.045                       dut/FETCH_SLOT1_BUILDER/packet_o.predicted_taken9_RNIAO56482:Y (f)
+               +     0.299          net: dut/predicted_taken18_fc
+  16.344                       dut/FETCH_SLOT0_EXPANDER/pc_next_fill_0_sqmuxa:B (f)
+               +     0.232          cell: ADLIB:CFG4
+  16.576                       dut/FETCH_SLOT0_EXPANDER/pc_next_fill_0_sqmuxa:Y (r)
+               +     0.627          net: dut/pc_next_fill_0_sqmuxa
+  17.203                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_RNO[6]:B (r)
+               +     0.137          cell: ADLIB:CFG2
+  17.340                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_RNO[6]:Y (r)
+               +     0.095          net: dut/FETCH_SLOT0_EXPANDER/un1_FETCH_SLOT1_BUILDER_m[180]
+  17.435                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2[6]:D (r)
+               +     0.077          cell: ADLIB:CFG4
+  17.512                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2[6]:Y (r)
+               +     0.293          net: dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv_2_Z[6]
+  17.805                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv[6]:B (r)
+               +     0.137          cell: ADLIB:CFG4
+  17.942                       dut/FETCH_SLOT0_EXPANDER/pc_out_7_iv[6]:Y (r)
+               +     0.086          net: dut/pc_out_7[6]
+  18.028                       dut/pc_out_1[6]:B (r)
+               +     0.137          cell: ADLIB:CFG4
+  18.165                       dut/pc_out_1[6]:Y (r)
+               +     1.334          net: dut/pc_out_1_Z[6]
+  19.499                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/CFG_11:C (r)
+               +     0.014          cell: ADLIB:CFG4_IP_ABCD
+  19.513                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/CFG_11:IPC (f)
+               +     0.160          net: dut/OTTER_IMEM/ram_2_1_ram_2_0_0/A_ADDR_net[4]
+  19.673                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4] (r)
+                                    
+  19.673                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  16.726                       clk
+               +     0.000          Clock source
+  16.726                       clk (r)
+               +     0.000          net: clk
+  16.726                       clk_ibuf/U_IOPAD:PAD (r)
+               +     1.294          cell: ADLIB:IOPAD_IN
+  18.020                       clk_ibuf/U_IOPAD:Y (r)
+               +     0.266          net: clk_ibuf/YIN
+  18.286                       clk_cZ/U0_IOBA:A (r)
+               +     0.170          cell: ADLIB:ICB_CLKINT
+  18.456                       clk_cZ/U0_IOBA:Y (r)
+               +     0.434          net: clk_ibuf_Z
+  18.890                       clk_cZ:A (r)
+               +     0.149          cell: ADLIB:GB
+  19.039                       clk_cZ:Y (r)
+               +     0.377          net: clk_cZ/U0_Y
+  19.416                       clk_cZ/U0_RGB1_RGB14:A (r)
+               +     0.050          cell: ADLIB:RGB
+  19.466                       clk_cZ/U0_RGB1_RGB14:Y (f)
+               +     0.693          net: clk_cZ/U0_RGB1_RGB14_rgb_net_1
+  20.159                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_CLK (r)
+               +     0.309          
+  20.468                       clock reconvergence pessimism
+               -     0.024          
+  20.444                       clock jitter
+               -     0.508          Library setup time: ADLIB:RAM1K20_IP
+  19.936                       dut/OTTER_IMEM/ram_2_1_ram_2_0_0/INST_RAM1K20_IP:A_ADDR[4]
+                                    
+  19.936                       data required time
+
+
+Operating Conditions : slow_lv_ht
+
+END SET Register to Register
+
+----------------------------------------------------
+
+SET External Setup
+
+Path 1
+  From: si
+  To:   in_q[0]:D
+  Delay (ns):              4.636
+  Arrival (ns):            4.636
+  Setup (ns):              0.000
+  External Setup (ns):     1.366
+  Operating Conditions: slow_lv_ht
+
+
+Expanded Path 1
+  From: si
+  To: in_q[0]:D
+  data required time                                    N/C
+  data arrival time                          -        4.636
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        si (f)
+               +     0.000          net: si
+  0.000                        si_ibuf/U_IOPAD:PAD (f)
+               +     0.821          cell: ADLIB:IOPAD_IN
+  0.821                        si_ibuf/U_IOPAD:Y (f)
+               +     0.000          net: si_ibuf/YIN
+  0.821                        si_ibuf/U_IOIN:YIN (f)
+               +     0.338          cell: ADLIB:IOIN_IB_E
+  1.159                        si_ibuf/U_IOIN:Y (f)
+               +     3.477          net: si_c
+  4.636                        in_q[0]:D (f)
+                                    
+  4.636                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          clk
+               +     0.000          Clock source
+  N/C                          clk (r)
+               +     0.000          net: clk
+  N/C                          clk_ibuf/U_IOPAD:PAD (r)
+               +     1.294          cell: ADLIB:IOPAD_IN
+  N/C                          clk_ibuf/U_IOPAD:Y (r)
+               +     0.266          net: clk_ibuf/YIN
+  N/C                          clk_cZ/U0_IOBA:A (r)
+               +     0.170          cell: ADLIB:ICB_CLKINT
+  N/C                          clk_cZ/U0_IOBA:Y (r)
+               +     0.434          net: clk_ibuf_Z
+  N/C                          clk_cZ/U0_GB0:A (r)
+               +     0.149          cell: ADLIB:GB
+  N/C                          clk_cZ/U0_GB0:Y (r)
+               +     0.389          net: clk_cZ/U0_gbs_1
+  N/C                          clk_cZ/U0_RGB1_RGB8:A (r)
+               +     0.050          cell: ADLIB:RGB
+  N/C                          clk_cZ/U0_RGB1_RGB8:Y (f)
+               +     0.542          net: clk_cZ/U0_RGB1_RGB8_rgb_net_1
+  N/C                          in_q[0]:CLK (r)
+               -     0.024          
+  N/C                          clock jitter
+               -     0.000          Library setup time: ADLIB:SLE
+  N/C                          in_q[0]:D
+
+
+Operating Conditions : slow_lv_ht
+
+END SET External Setup
+
+----------------------------------------------------
+
+SET Clock to Output
+
+Path 1
+  From: so_Z:CLK
+  To:   so
+  Delay (ns):              8.256
+  Arrival (ns):           11.959
+  Clock to Out (ns):      11.959
+  Operating Conditions: slow_lv_ht
+
+
+Expanded Path 1
+  From: so_Z:CLK
+  To: so
+  data required time                                    N/C
+  data arrival time                          -       11.959
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.493          cell: ADLIB:IOPAD_IN
+  1.493                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.293          net: clk_ibuf/YIN
+  1.786                        clk_cZ/U0_IOBA:A (r)
+               +     0.197          cell: ADLIB:ICB_CLKINT
+  1.983                        clk_cZ/U0_IOBA:Y (r)
+               +     0.475          net: clk_ibuf_Z
+  2.458                        clk_cZ/U0_GB0:A (r)
+               +     0.164          cell: ADLIB:GB
+  2.622                        clk_cZ/U0_GB0:Y (r)
+               +     0.424          net: clk_cZ/U0_gbs_1
+  3.046                        clk_cZ/U0_RGB1_RGB12:A (r)
+               +     0.056          cell: ADLIB:RGB
+  3.102                        clk_cZ/U0_RGB1_RGB12:Y (f)
+               +     0.601          net: clk_cZ/U0_RGB1_RGB12_rgb_net_1
+  3.703                        so_Z:CLK (r)
+               +     0.193          cell: ADLIB:SLE
+  3.896                        so_Z:Q (f)
+               +     3.691          net: so_c
+  7.587                        so_obuf/U_IOTRI:D (f)
+               +     0.918          cell: ADLIB:IOTRI_OB_EB
+  8.505                        so_obuf/U_IOTRI:DOUT (f)
+               +     0.000          net: so_obuf/DOUT
+  8.505                        so_obuf/U_IOPAD:D (f)
+               +     3.454          cell: ADLIB:IOPAD_TRI
+  11.959                       so_obuf/U_IOPAD:PAD (f)
+               +     0.000          net: so
+  11.959                       so (f)
+                                    
+  11.959                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          clk
+                                    
+  N/C                          so (f)
+
+
+Operating Conditions : slow_lv_ht
+
+END SET Clock to Output
+
+----------------------------------------------------
+
+SET Register to Asynchronous
+
+No Path 
+
+END SET Register to Asynchronous
+
+----------------------------------------------------
+
+SET External Recovery
+
+No Path 
+
+END SET External Recovery
+
+----------------------------------------------------
+
+SET Asynchronous to Register
+
+No Path 
+
+END SET Asynchronous to Register
+
+----------------------------------------------------
+
+Path set Pin to Pin
+
+SET Input to Output
+
+No Path 
+
+END SET Input to Output
+
+----------------------------------------------------
+

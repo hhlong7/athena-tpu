@@ -1,0 +1,17 @@
+----------------------------------------------------------------
+-Pin Report - Date: Sat Dec 26 01:25:33 2026 Pinchecksum: NOT-AVAILABLE
+-Product: Designer
+-Release: 2026.1
+-Version: 2026.1.0.17
+-Design Name: fit_athena
+-Family: PolarFireSoC
+-Die: MPFS250T
+-Package: FCVG484
+-----------------------------------------------------------------
+
+Port  |Pin |Fixed |Function                                               |Bank     |I/O Std   |Direction    |Used I/O Reg       |User I/O Lock Down |Clamp Diode   |Resistor Pull                     |Use I/O Calibration from the lane |Schmitt Trigger |Vcm Input Range    |On Die Termination |Odt Value (Ohm) |Input Delay |Slew              |Output Drive (mA) |Impedance (ohm)  |Output Load (pF)         |Source Termination (Ohm) |Output Delay |
+------|----|------|-------------------------------------------------------|---------|----------|-------------|-------------------|-------------------|--------------|----------------------------------|----------------------------------|----------------|-------------------|-------------------|----------------|------------|------------------|------------------|-----------------|-------------------------|-------------------------|-------------|
+clk    C6   No     GPIO171PB1/CLKIN_S_2/CCC_SW_CLKIN_S_2/CCC_SW_PLL1_OUT0  Bank1     LVCMOS18   Input         None                No                  ON             Up                                 No                                 OFF              ---                 OFF                 120              OFF          ---                ---                ---               ---                       ---                       ---           
+rst_n  T13  No     HSIO95NB0                                               Bank0     LVCMOS18   Input         None                No                  ON             Up                                 No                                 OFF              ---                 OFF                 120              OFF          ---                ---                ---               ---                       ---                       ---           
+si     R12  No     HSIO95PB0/CCC_NW_CLKIN_N_0                              Bank0     LVCMOS18   Input         None                No                  ON             Up                                 No                                 OFF              ---                 OFF                 120              OFF          ---                ---                ---               ---                       ---                       ---           
+so     D19  No     GPIO14NB1/DQS                                           Bank1     LVCMOS18   Output        None                No                  ON             None                               No                                 ---              ---                 ---                 120              ---          OFF                8                  ---               5                         ---                       OFF           
