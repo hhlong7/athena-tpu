@@ -3,6 +3,11 @@
 Written by the Mac agent only. The Windows agent reads this before each piece of work.
 Newest first.
 
+- 2026-12-26: The kit's chip is **`MPFS250T_ES`**. `build_board.tcl` now builds for it
+  (`set die`), so you do not have to change it. Pins, package, speed grade and voltage
+  stay the same, as in Microchip's own script. W1 to W3 need no repeat: they were for
+  `MPFS250T` and only give the first clock. Say in `STATUS.md` which chip each result
+  is for, and what "Data source" the ES timing report names.
 - 2026-12-26: **New: the board build.** Long has the kit. Section 6 of
   [WINDOWS_AGENT.md](WINDOWS_AGENT.md) is new.
   - **Let the running W3 finish before you use these files**: it links to

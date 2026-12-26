@@ -22,6 +22,8 @@ set root    [file normalize [file join $here .. .. ..]]
 set athena  [file join $root RV32IMACZ]
 set tpu     [file join $root chilliTPU]
 set top     icicle_top
+# Long's kit is the older one, with engineering silicon. Newer kits have MPFS250T.
+set die     MPFS250T_ES
 
 set fh [open [file join $here icicle_clock_pkg.sv] r]; set text [read $fh]; close $fh
 if {![regexp {CLK_MHZ\s*=\s*(\d+)\s*;} $text -> mhz]} { error "no CLK_MHZ in icicle_clock_pkg.sv" }
@@ -64,7 +66,7 @@ foreach f $sources { if {![file isfile $f]} { error "missing source $f" } }
 
 if {[file exists $project]} { error "$project already exists; move it away to run again" }
 file mkdir [file dirname $project]
-puts "BOARD: clock $mhz MHz, Libero [get_libero_version]"
+puts "BOARD: $die, clock $mhz MHz, Libero [get_libero_version]"
 
 # Part settings from Microchip's icicle-kit-reference-design.
 new_project \
@@ -72,7 +74,7 @@ new_project \
     -block_mode 0 -standalone_peripheral_initialization 0 \
     -instantiate_in_smartdesign 1 -ondemand_build_dh 1 \
     -use_relative_path 0 -linked_files_root_dir_env {} \
-    -hdl {VERILOG} -family {PolarFireSoC} -die {MPFS250T} -package {FCVG484} \
+    -hdl {VERILOG} -family {PolarFireSoC} -die $die -package {FCVG484} \
     -speed {STD} -die_voltage {1.05} -part_range {EXT} \
     -adv_options {IO_DEFT_STD:LVCMOS 1.8V} \
     -adv_options {RESTRICTPROBEPINS:1} \

@@ -38,7 +38,7 @@ Read first: this file, the [project README](../../README.md), then
 - Libero SoC **v2025.2 or later**, with its Synplify Pro. Microchip's current
   [Icicle Kit reference design](https://github.com/polarfire-soc/icicle-kit-reference-design)
   needs that version and says any free or paid Libero license works. The free one is
-  called Silver. Confirm that yours accepts `MPFS250T` before anything else.
+  called Silver. Confirm that yours accepts the chip before anything else.
 - Git, and Python 3 with `pyyaml`.
 
 **Folders.** Libero fails on long paths, so keep everything short:
@@ -64,7 +64,7 @@ you actually build in `STATUS.md`.
 | `new_project` option | Value |
 | --- | --- |
 | `-family` | `PolarFireSoC` |
-| `-die` | `MPFS250T` (the older kit has `MPFS250T_ES`; use the plain one) |
+| `-die` | `MPFS250T` for the trial builds, **`MPFS250T_ES` for the board build**: Long's kit has that chip |
 | `-package` | `FCVG484` |
 | `-speed` | `STD` |
 | `-die_voltage` | `1.05` |
@@ -191,7 +191,8 @@ localparam int CLK_MHZ = 50;
 The PLL, the timing constraints and the serial port all follow it. Whole MHz only.
 Take W3's result, rounded **down** to a whole MHz: 1000 / (period - setup slack). If W3
 met 16.726 ns, that is 59 or a little more. If W3 did not finish, start at 50, which W1
-and W2 both met alone. Then step as in section 4, and leave the file at the fastest
+and W2 both met alone. The trial builds were for `MPFS250T`, so their timing is only a
+first guess here: `MPFS250T_ES` has to meet timing in its own run. Then step as in section 4, and leave the file at the fastest
 value that met timing.
 
 ### 6.2 Build
@@ -223,8 +224,8 @@ of the trial builds; extend it.
 
 ### 6.3 Program the kit
 
-Ask Long first (rule 7). Long checks the label: `MPFS250T_ES` instead of `MPFS250T`
-means the older kit, which needs `-die MPFS250T_ES` and a new build.
+Ask Long first (rule 7). The kit's chip is `MPFS250T_ES`, which Long read from its
+label. `build_board.tcl` builds for it.
 
 - Jumpers J9 and J24 closed (embedded FlashPro6). Micro-USB to **J33** for programming
   and to **J11** for the serial ports, then power.
@@ -233,8 +234,8 @@ means the older kit, which needs `-die MPFS250T_ES` and a new build.
 libero SCRIPT:build_board.tcl "SCRIPT_ARGS:program" LOGFILE:program_board.log
 ```
 
-LED0 then blinks. Microchip's original design can be put back with the job file from
-the releases of its icicle-kit-reference-design.
+LED0 then blinks. Microchip's design can be put back with the `BASE_DESIGN_ES` job file
+from the releases of its icicle-kit-reference-design. Use the `ES` one.
 
 ### 6.4 Run LeNet-5
 
