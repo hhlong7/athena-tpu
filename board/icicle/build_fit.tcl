@@ -123,6 +123,15 @@ configure_tool -name {VERIFYTIMING} \
     -params {MIN_TIMING_SLOW_LV_HT:1} -params {MIN_TIMING_SLOW_LV_LT:1} \
     -params {MIN_TIMING_FAST_HV_LT:1} -params {MIN_TIMING_MULTI_CORNER:1}
 
+# Copy a report without this computer's name or user folder: the repository is public.
+proc copy_clean {from to_dir} {
+    set fh [open $from r]; set text [read $fh]; close $fh
+    regsub -all -line {(Hostname:).*$} $text {\1 <removed>} text
+    set text [string map -nocase [list [info hostname] <host>] $text]
+    regsub -all -nocase {[a-z]:[\\/]+Users[\\/]+[^\\/\s"]+} $text {<user-folder>} text
+    set fh [open [file join $to_dir [file tail $from]] w]; puts -nonewline $fh $text; close $fh
+}
+
 # Copy text reports under 1 MB. Called after every stage, so that a run that fails
 # later still leaves what it produced.
 proc copy_reports {} {
@@ -134,7 +143,7 @@ proc copy_reports {} {
                           [file join $project designer $top *resources*]] {
         foreach f [glob -nocomplain -types f $pattern] {
             if {[file size $f] < 1000000} {
-                file copy -force $f $reports
+                copy_clean $f $reports
             } else {
                 puts "FIT: not copied, over 1 MB: [file tail $f]"
             }
