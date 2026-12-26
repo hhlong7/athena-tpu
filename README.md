@@ -1,0 +1,136 @@
+# Athena + chilliTPU
+
+A RISC-V processor and a neural-network accelerator in one system-on-chip.
+**Athena**, an out-of-order RV32 core, runs a C program that drives
+**chilliTPU**, a 12x12 INT8 systolic array, to classify handwritten digits with
+LeNet-5.
+
+**In simulation, LeNet-5 runs 10.6 times faster with chilliTPU than on Athena
+alone** (180,531 against 1,922,120 clock cycles per digit), and every byte of
+every layer matches chilliTPU's Python model. Nothing here has run on a board yet.
+
+```mermaid
+flowchart LR
+    MEM[("External memory<br/>256 KB")] <-->|"AXI4, 8-word bursts"| ATH["Athena<br/>out-of-order RV32<br/>64 KB on-chip memory"]
+    ATH <-->|"AXI4-Lite"| TPU["chilliTPU<br/>12x12 INT8 array"]
+```
+
+- [Athena](https://github.com/hhlong7/athena-core): Long Ho
+- [chilliTPU](https://github.com/hhlong7/chiliTPU): Long Ho, Carter Oates, Phuong
+  Nguyen and Andrew Tran. Used unchanged, including its C driver.
+
+This repository holds what joins them: the two bus ports, the top level, the
+programs and the tests.
+
+## Run it
+
+Needs Verilator 5, `riscv64-unknown-elf-gcc`, GNU make and Python 3 with NumPy and
+PyYAML. The two projects sit next to this folder:
+
+```bash
+git clone https://github.com/hhlong7/athena-tpu
+git clone -b ext-mem https://github.com/hhlong7/athena-core RV32IMACZ
+git clone https://github.com/hhlong7/chiliTPU chilliTPU
+make -C chilliTPU vectors regs
+make -C athena-tpu -j4 test
+```
+
+Other locations work with `ATHENA=` and `TPU=` (absolute paths). The full test
+takes about a minute.
+
+| Target | What it runs |
+| --- | --- |
+| `lenet` | LeNet-5 on four MNIST digits, with chilliTPU and again in C on Athena; checks every layer |
+| `memory` | random loads, stores, atomics, device accesses and interrupts against external memory |
+| `matmul` | four single matrix multiplies, both ways |
+| `ordering` | loads, stores, atomics and timer interrupts against chilliTPU's bus |
+| `lenet-delay`, `memory-delay`, `matmul-delay`, `ordering-delay` | the same with random waits on the buses |
+| `matmul-m2`, `matmul-paper` | the matrix multiplies on chilliTPU's other two variants |
+| `bridge`, `memory-port` | each bus port alone, with random accesses |
+
+## LeNet-5 results
+
+Cycles per digit, averaged over four digits, with external memory that takes 10
+cycles to return the first word:
+
+| Layer | Send input | Run | (array only) | Read back | Pool, next input | Total | In C on Athena | Speedup |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| conv1 | 69,397 | 2,033 | 1,811 | 21,348 | 19,099 | 111,879 | 792,986 | 7.1x |
+| conv2 | 42,592 | 2,475 | 2,247 | 6,183 | 6,989 | 58,241 | 912,095 | 15.7x |
+| fc1 | 622 | 5,555 | 5,312 | 509 | 215 | 6,903 | 161,415 | 23.4x |
+| fc2 | 292 | 1,959 | 1,712 | 366 | 144 | 2,762 | 51,019 | 18.5x |
+| fc3 | 220 | 433 | 200 | 79 | 13 | 746 | 4,605 | 6.2x |
+| **All** | | | | | | **180,531** | **1,922,120** | **10.6x** |
+
+- **What Athena does:** gathers the 5x5 image patches, sends them, starts each
+  layer, reads the result back, and does the max pooling and the final choice of
+  digit.
+- **Where the time goes:** the array computes for 6% of it. Sending the image
+  patches is 63%, one register write at a time. A DMA engine is the next step for
+  speed.
+- **Weights are sent once** (120,752 cycles) and stay in chilliTPU's buffers. The
+  speedup leaves this out; counting it, a single digit is 6.4x faster.
+- **Memory speed is an assumption,** not a measured board number. With 0, 20 and 40
+  cycles to the first word the speedup is 10.0x, 11.2x and 12.4x: the C version
+  reads its weights from external memory on every digit, so slow memory hurts it
+  more.
+- **With random waits on both buses** (`lenet-delay`) it is 6.7x.
+- **The C version** is a plain loop unrolled by the compiler, the fastest of the
+  three versions tried, on a core with no vector instructions.
+
+### Single matrix multiplies
+
+Here the program packs all its data at run time, so this is the cost of one
+isolated multiply:
+
+| Case (M x K x N) | Pack in C | Send | Run | (array only) | Read back | Total | In C | Speedup |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 8x12x12 | 1,979 | 618 | 279 | 63 | 1,193 | 4,069 | 15,054 | 3.7x |
+| 7x30x17 | 8,207 | 2,564 | 437 | 225 | 1,678 | 12,886 | 41,292 | 3.2x |
+| 10x51x35 | 21,956 | 6,194 | 747 | 527 | 4,202 | 33,099 | 197,631 | 6.0x |
+| 1x84x10 (LeNet fc3) | 9,351 | 2,494 | 409 | 200 | 190 | 12,444 | 9,258 | 0.7x |
+
+The last one is slower with the accelerator because each weight is used once, so
+moving it costs more than the multiply. With its weights already loaded, as in
+LeNet above, the same layer is 6.2x faster.
+
+## Design
+
+| Address | What |
+| --- | --- |
+| `0x0000_0000` | 64 KB on-chip memory: code, stack, the layer in progress |
+| `0x0200_xxxx` | timer, inside Athena |
+| `0x1100_xxxx` | console and pass/fail register of the testbench |
+| `0x1200_0000` | chilliTPU registers, 4 KB |
+| `0x8000_0000` | external memory, cached: weights, digits, expected outputs |
+
+- `rtl/axi4_master.sv` is Athena's external memory port: a cache miss is one
+  8-word burst, a store is one word. One transaction at a time.
+- `rtl/axil_master.sv` turns one device access into one AXI4-Lite transaction. A
+  store is finished only when its write response arrives, so a later load cannot
+  reach chilliTPU before the store has taken effect.
+- `rtl/athena_tpu_soc.sv` connects everything on one clock.
+- Athena gained two things for this: `IOBUS_READY`, which lets a device make the
+  core wait, and the optional external memory port (`XMEM`). Both are described in
+  its [architecture notes](https://github.com/hhlong7/athena-core/blob/ext-mem/docs/ARCHITECTURE.md).
+- Device reads can be speculative, so a device register must not change when it is
+  read. chilliTPU's registers do not.
+
+## How it is checked
+
+- Every LeNet output byte, in all five layers for all four digits, is compared
+  with chilliTPU's Python model. The program then changes one weight word and
+  requires the comparison to fail.
+- Athena itself is compared with Spike, the RISC-V reference simulator, with its
+  data in external memory.
+- Bugs put in on purpose were all reported: a store released before memory took
+  it, a cache fill counting words that had not arrived, a fence that did not wait,
+  an atomic that left an old cache line, a write response ignored, a cancelled
+  read not held on the bus, and a device store leaving the core too early.
+
+## Plan
+
+1. Matrix multiply through AXI4-Lite, in simulation. Done.
+2. Full LeNet-5 in simulation. Done.
+3. Athena alone on the PolarFire SoC Icicle Kit.
+4. Both together on the Icicle Kit.
