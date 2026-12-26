@@ -1,0 +1,664 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<?xml-stylesheet href="rptstyle.xsl" type="text/xsl" ?>
+<doc>
+<title>Compile Report</title>
+<text>Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)</text>
+<text>Date: Sat Dec 26 00:03:48 2026
+</text>
+<section><name>Device Selection</name></section>
+<table>
+<header>
+</header>
+<row>
+ <cell>Family</cell>
+ <cell>PolarFireSoC</cell>
+</row>
+<row>
+ <cell>Device</cell>
+ <cell>MPFS250T</cell>
+</row>
+<row>
+ <cell>Package</cell>
+ <cell>FCVG484</cell>
+</row>
+<row>
+ <cell>Speed Grade</cell>
+ <cell>STD</cell>
+</row>
+<row>
+ <cell>Core Voltage</cell>
+ <cell>1.05V</cell>
+</row>
+<row>
+ <cell>Part Range</cell>
+ <cell>EXT</cell>
+</row>
+<row>
+ <cell>Default I/O technology</cell>
+ <cell>LVCMOS 1.8V</cell>
+</row>
+</table>
+<section><name>Source Files</name></section>
+<table>
+<header>
+</header>
+<row>
+ <cell>Topcell</cell>
+ <cell>fit_athena</cell>
+</row>
+<row>
+ <cell>Format</cell>
+ <cell>Verilog</cell>
+</row>
+<row>
+ <cell>Source</cell>
+ <cell>C:\fpga\build\athena_17.677ns\synthesis\fit_athena.vm</cell>
+</row>
+</table>
+<section><name>Options</name></section>
+<table>
+<header>
+</header>
+<row>
+ <cell>Limit the number of high fanout nets to display to</cell>
+ <cell>10</cell>
+</row>
+</table>
+<section><name>Resource Usage</name></section>
+<table>
+<header>
+ <cell>Type</cell>
+ <cell>Used</cell>
+ <cell>Total</cell>
+ <cell>Percentage</cell>
+</header>
+<row>
+ <cell>4LUT</cell>
+ <cell>75114</cell>
+ <cell>254196</cell>
+ <cell>29.55</cell>
+</row>
+<row>
+ <cell>DFF</cell>
+ <cell>27877</cell>
+ <cell>254196</cell>
+ <cell>10.97</cell>
+</row>
+<row>
+ <cell>User I/O</cell>
+ <cell>4</cell>
+ <cell>144</cell>
+ <cell>2.78</cell>
+</row>
+<row>
+ <cell>-- Single-ended I/O</cell>
+ <cell>4</cell>
+ <cell>144</cell>
+ <cell>2.78</cell>
+</row>
+<row>
+ <cell>-- Differential I/O Pairs</cell>
+ <cell>0</cell>
+ <cell>72</cell>
+ <cell>0.00</cell>
+</row>
+<row>
+ <cell>-- I/Os using I/O Registers</cell>
+ <cell>0</cell>
+ <cell>144</cell>
+ <cell>0.00</cell>
+</row>
+<row>
+ <cell>I/O Register Flip-Flops </cell>
+ <cell>0</cell>
+ <cell>432</cell>
+ <cell>0.00</cell>
+</row>
+<row>
+ <cell>-- Input  I/O Flip-Flops </cell>
+ <cell>0</cell>
+ <cell>144</cell>
+ <cell>0.00</cell>
+</row>
+<row>
+ <cell>-- Output I/O Flip-Flops </cell>
+ <cell>0</cell>
+ <cell>144</cell>
+ <cell>0.00</cell>
+</row>
+<row>
+ <cell>-- Enable I/O Flip-Flops </cell>
+ <cell>0</cell>
+ <cell>144</cell>
+ <cell>0.00</cell>
+</row>
+<row>
+ <cell>uSRAM</cell>
+ <cell>151</cell>
+ <cell>2352</cell>
+ <cell>6.42</cell>
+</row>
+<row>
+ <cell>LSRAM</cell>
+ <cell>96</cell>
+ <cell>812</cell>
+ <cell>11.82</cell>
+</row>
+<row>
+ <cell>Math</cell>
+ <cell>8</cell>
+ <cell>784</cell>
+ <cell>1.02</cell>
+</row>
+<row>
+ <cell>H-Chip Global</cell>
+ <cell>1</cell>
+ <cell>48</cell>
+ <cell>2.08</cell>
+</row>
+<row>
+ <cell>PLL</cell>
+ <cell>0</cell>
+ <cell>8</cell>
+ <cell>0.00</cell>
+</row>
+<row>
+ <cell>DLL</cell>
+ <cell>0</cell>
+ <cell>8</cell>
+ <cell>0.00</cell>
+</row>
+<row>
+ <cell>Transceiver Lanes</cell>
+ <cell>0</cell>
+ <cell>4</cell>
+ <cell>0.00</cell>
+</row>
+<row>
+ <cell>Transceiver PCIe</cell>
+ <cell>0</cell>
+ <cell>2</cell>
+ <cell>0.00</cell>
+</row>
+<row>
+ <cell>MSS</cell>
+ <cell>0</cell>
+ <cell>1</cell>
+ <cell>0.00</cell>
+</row>
+</table>
+<section><name>Detailed Logic Resource Usage</name></section>
+<table>
+<header>
+ <cell>Type</cell>
+ <cell>4LUT</cell>
+ <cell>DFF</cell>
+</header>
+<row>
+ <cell>Fabric Logic</cell>
+ <cell>69558</cell>
+ <cell>22321</cell>
+</row>
+<row>
+ <cell>uSRAM Interface Logic</cell>
+ <cell>1812</cell>
+ <cell>1812</cell>
+</row>
+<row>
+ <cell>LSRAM Interface Logic</cell>
+ <cell>3456</cell>
+ <cell>3456</cell>
+</row>
+<row>
+ <cell>Math Interface Logic</cell>
+ <cell>288</cell>
+ <cell>288</cell>
+</row>
+<row>
+ <cell>Total Used</cell>
+ <cell>75114</cell>
+ <cell>27877</cell>
+</row>
+</table>
+<section><name>Detailed Carry Chains Resource Usage</name></section>
+<table>
+<header>
+</header>
+<row>
+ <cell>Length</cell>
+ <cell>Used</cell>
+</row>
+<row>
+ <cell>5</cell>
+ <cell>1</cell>
+</row>
+<row>
+ <cell>6</cell>
+ <cell>2</cell>
+</row>
+<row>
+ <cell>8</cell>
+ <cell>14</cell>
+</row>
+<row>
+ <cell>9</cell>
+ <cell>7</cell>
+</row>
+<row>
+ <cell>10</cell>
+ <cell>16</cell>
+</row>
+<row>
+ <cell>11</cell>
+ <cell>3</cell>
+</row>
+<row>
+ <cell>12</cell>
+ <cell>3</cell>
+</row>
+<row>
+ <cell>14</cell>
+ <cell>3</cell>
+</row>
+<row>
+ <cell>15</cell>
+ <cell>79</cell>
+</row>
+<row>
+ <cell>16</cell>
+ <cell>10</cell>
+</row>
+<row>
+ <cell>17</cell>
+ <cell>18</cell>
+</row>
+<row>
+ <cell>26</cell>
+ <cell>1</cell>
+</row>
+<row>
+ <cell>27</cell>
+ <cell>2</cell>
+</row>
+<row>
+ <cell>28</cell>
+ <cell>1</cell>
+</row>
+<row>
+ <cell>30</cell>
+ <cell>2</cell>
+</row>
+<row>
+ <cell>31</cell>
+ <cell>7</cell>
+</row>
+<row>
+ <cell>32</cell>
+ <cell>6</cell>
+</row>
+<row>
+ <cell>33</cell>
+ <cell>15</cell>
+</row>
+<row>
+ <cell>35</cell>
+ <cell>2</cell>
+</row>
+<row>
+ <cell>36</cell>
+ <cell>1</cell>
+</row>
+<row>
+ <cell>56</cell>
+ <cell>1</cell>
+</row>
+<row>
+ <cell>64</cell>
+ <cell>4</cell>
+</row>
+<row>
+ <cell>65</cell>
+ <cell>15</cell>
+</row>
+<row>
+ <cell>Total</cell>
+ <cell>213</cell>
+</row>
+</table>
+<section><name>Detailed 4LUT Groups Resource Usage</name></section>
+<table>
+<header>
+</header>
+<row>
+ <cell>Length</cell>
+ <cell>Used</cell>
+</row>
+<row>
+ <cell>2</cell>
+ <cell>1699</cell>
+</row>
+<row>
+ <cell>5</cell>
+ <cell>1018</cell>
+</row>
+<row>
+ <cell>10</cell>
+ <cell>150</cell>
+</row>
+<row>
+ <cell>22</cell>
+ <cell>417</cell>
+</row>
+<row>
+ <cell>46</cell>
+ <cell>35</cell>
+</row>
+<row>
+ <cell>Total</cell>
+ <cell>3319</cell>
+</row>
+</table>
+<section><name>Detailed Math Chains Resource Usage</name></section>
+<table>
+<header>
+</header>
+<row>
+ <cell>Length</cell>
+ <cell>Used</cell>
+</row>
+<row>
+ <cell>4</cell>
+ <cell>2</cell>
+</row>
+<row>
+ <cell>Total</cell>
+ <cell>2</cell>
+</row>
+</table>
+<section><name>I/O Function</name></section>
+<table>
+<header>
+ <cell>Type</cell>
+ <cell>w/o register</cell>
+ <cell>w/ register</cell>
+ <cell>w/ DDR register</cell>
+</header>
+<row>
+ <cell>Input I/O</cell>
+ <cell>3</cell>
+ <cell>0</cell>
+ <cell>0</cell>
+</row>
+<row>
+ <cell>Output I/O</cell>
+ <cell>1</cell>
+ <cell>0</cell>
+ <cell>0</cell>
+</row>
+<row>
+ <cell>Bidirectional I/O</cell>
+ <cell>0</cell>
+ <cell>0</cell>
+ <cell>0</cell>
+</row>
+<row>
+ <cell>Differential Input I/O Pairs</cell>
+ <cell>0</cell>
+ <cell>0</cell>
+ <cell>0</cell>
+</row>
+<row>
+ <cell>Differential Output I/O Pairs</cell>
+ <cell>0</cell>
+ <cell>0</cell>
+ <cell>0</cell>
+</row>
+</table>
+<section><name>Nets assigned to chip global resources</name></section>
+<table>
+<header>
+ <cell>Fanout</cell>
+ <cell>Type</cell>
+ <cell>Name</cell>
+</header>
+<row>
+ <cell>22776</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : NN_1</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: clk_cZ/U0_RGB1</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Source: NETLIST</cell>
+</row>
+</table>
+<section><name>Nets assigned to row global resources</name></section>
+<table>
+<header>
+ <cell>Fanout</cell>
+ <cell>Type</cell>
+ <cell>Name</cell>
+</header>
+</table>
+<section><name>High fanout nets</name></section>
+<table>
+<header>
+ <cell>Fanout</cell>
+ <cell>Type</cell>
+ <cell>Name</cell>
+</header>
+<row>
+ <cell>3855</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/src22_fc</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/OTTER_INT_DIVIDER/un1_RESET_86_1</cell>
+</row>
+<row>
+ <cell>3505</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/pc_out_Z[3]</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/pc_out[3]</cell>
+</row>
+<row>
+ <cell>2427</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : N_45020_i</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: rst_sync_n</cell>
+</row>
+<row>
+ <cell>2319</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/pc_out_Z[4]</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/pc_out[4]</cell>
+</row>
+<row>
+ <cell>2065</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/OTTER_LSU/sb_drain_addr[3]</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/OTTER_LSU/STORE_BUFFER/addr_q_addr_q_0_0/RAM64x12_PHYS_0</cell>
+</row>
+<row>
+ <cell>2053</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/OTTER_LSU/ld.addr_Z[3]</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/OTTER_LSU/ld.addr[3]</cell>
+</row>
+<row>
+ <cell>1223</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/OTTER_ROB/CO1_i_o4</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/OTTER_ROB/un1_used_1_1.CO1_i_o4</cell>
+</row>
+<row>
+ <cell>1060</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/ir[21]</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/make_rs_entry.ir[21]</cell>
+</row>
+<row>
+ <cell>1059</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/ir_1[21]</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/make_rs_entry.ir_1[21]</cell>
+</row>
+<row>
+ <cell>1056</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/ir[16]</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/make_rs_entry.ir[16]</cell>
+</row>
+</table>
+<section><name>High fanout nets (through buffer trees)</name></section>
+<table>
+<header>
+ <cell>Fanout</cell>
+ <cell>Type</cell>
+ <cell>Name</cell>
+</header>
+<row>
+ <cell>3855</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/src22_fc</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/OTTER_INT_DIVIDER/un1_RESET_86_1</cell>
+</row>
+<row>
+ <cell>3505</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/pc_out_Z[3]</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/pc_out[3]</cell>
+</row>
+<row>
+ <cell>2427</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : N_45020_i</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: rst_sync_n</cell>
+</row>
+<row>
+ <cell>2319</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/pc_out_Z[4]</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/pc_out[4]</cell>
+</row>
+<row>
+ <cell>2065</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/OTTER_LSU/sb_drain_addr[3]</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/OTTER_LSU/STORE_BUFFER/addr_q_addr_q_0_0/RAM64x12_PHYS_0</cell>
+</row>
+<row>
+ <cell>2053</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/OTTER_LSU/ld.addr_Z[3]</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/OTTER_LSU/ld.addr[3]</cell>
+</row>
+<row>
+ <cell>1223</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/OTTER_ROB/CO1_i_o4</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/OTTER_ROB/un1_used_1_1.CO1_i_o4</cell>
+</row>
+<row>
+ <cell>1060</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/ir[21]</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/make_rs_entry.ir[21]</cell>
+</row>
+<row>
+ <cell>1059</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/ir_1[21]</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/make_rs_entry.ir_1[21]</cell>
+</row>
+<row>
+ <cell>1056</cell>
+ <cell>INT_NET</cell>
+ <cell>Net   : dut/ir[16]</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell></cell>
+ <cell>Driver: dut/make_rs_entry.ir[16]</cell>
+</row>
+</table>
+</doc>

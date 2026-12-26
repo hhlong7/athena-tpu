@@ -2,9 +2,9 @@
 
 Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGENT.md).
 
-**Now:** W1 (Athena) met 40 ns with 22.323 ns to spare. W1 at 17.677 ns
-(40 - 22.323) is running since 2026-12-25 23:57. W2 (chilliTPU) is ready to build and
-starts when W1 is done.
+**Now:** W1 (Athena) met 17.677 ns (56.6 MHz), the fastest target met so far. The third
+of at most four runs, at 16.726 ns (17.677 - 0.951), is running since 2026-12-26 00:53.
+W2 (chilliTPU) is ready to build and starts when W1 is done.
 
 **Blocked on:** nothing.
 
@@ -30,11 +30,12 @@ synthesis then.
 
 | Build | Target | Met? | Setup slack | Hold slack | 4LUT | Flip-flops | LSRAM | uSRAM | Math | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| W1 athena | 17.677 ns | **met** | 0.951 ns | 0.061 ns | 75114 (29.55%) | 27877 (10.97%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_17.677ns](reports/athena_17.677ns/summary.txt) |
 | W1 athena | 40 ns | **met** | 22.323 ns | 0.059 ns | 74927 (29.48%) | 27742 (10.91%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_40ns](reports/athena_40ns/summary.txt) |
 
 ## Questions to answer
 
-- Do both designs fit together? Not known until W2 is built. Athena alone uses 29.48% of
+- Do both designs fit together? Not known until W2 is built. Athena alone uses 29.55% of
   the 4LUTs and 11.82% of the LSRAM.
 - Does Libero keep `$readmemh` contents? **Only partly**, going by the netlist from
   synthesis (`fit_athena.vm`) of the 40 ns run:
@@ -48,15 +49,18 @@ synthesis then.
     `imem.sv` alone gives 32 LSRAM, 0 with contents. A literal file name, a `genvar`
     declared outside the loop, or `always` for `always_ff` change nothing. With the bank in
     its own module, 32 of 32 have contents.
-- Which path limits Athena's clock? At 40 ns: from the reorder buffer's head pointer
+- Which path limits Athena's clock? At 17.677 ns: from the reorder buffer's head pointer
   (`OTTER_ROB/head_rep[0]`) through the memory queue's age comparison and issue choice
-  (`OTTER_LSU/MEMQ`) to `OTTER_LSU/out_q.value[3]`. 17.509 ns, of which 5.443 logic and
-  12.066 routing. The five worst paths all end at that register.
+  (`OTTER_LSU/MEMQ`) to `OTTER_LSU/out_q.value[5]`. 16.586 ns, of which 4.641 logic and
+  11.945 routing. The five worst paths all end in that register, as they did at 40 ns.
 
 ## Log
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-26 00:53: Started W1 at 16.726 ns.
+- 2026-12-26 00:52: W1 at 17.677 ns **met**: setup slack 0.951 ns, hold slack 0.061 ns.
+  Synthesis 6 min, place and route 21 min, timing reports 28 min.
 - 2026-12-26 00:24: Tested the two changed files of Athena `5636539` in a small synthesis run: both work.
 - 2026-12-26 00:06: Found why the instruction memory loses its contents (small synthesis runs, not
   Athena builds). The license allows one synthesis at a time on this computer.
