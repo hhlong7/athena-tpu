@@ -2,9 +2,9 @@
 
 Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGENT.md).
 
-**Now:** W1 (Athena) is done: the fastest target it met is **16.726 ns (59.8 MHz)**. The
-fourth and last allowed run, at 16.523 ns, missed by 0.210 ns. W2 (chilliTPU) at 20 ns is
-running since 2026-12-26 03:06. A first try stopped at once because of the build script.
+**Now:** W1 (Athena) is done: the fastest target it met is **16.726 ns (59.8 MHz)**. W2
+(chilliTPU) met 20 ns (50 MHz) with 11.822 ns to spare. Its second of at most four runs, at
+8.178 ns (20 - 11.822), is running since 2026-12-26 03:16. W3 comes after W2.
 
 **Blocked on:** nothing.
 
@@ -30,6 +30,7 @@ synthesis that contains Athena.
 
 | Build | Target | Met? | Setup slack | Hold slack | 4LUT | Flip-flops | LSRAM | uSRAM | Math | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| W2 tpu | 20 ns | **met** | 11.822 ns | 0.035 ns | 33193 (13.06%) | 26842 (10.56%) | 164 (20.20%) | 130 (5.53%) | 168 (21.43%) | [tpu_20ns](reports/tpu_20ns/summary.txt) |
 | W1 athena | 16.523 ns | **not met** | -0.210 ns | 0.066 ns | 75036 (29.52%) | 27877 (10.97%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_16.523ns](reports/athena_16.523ns/summary.txt) |
 | W1 athena | 16.726 ns | **met** | 0.203 ns | 0.064 ns | 75120 (29.55%) | 27877 (10.97%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_16.726ns](reports/athena_16.726ns/summary.txt) |
 | W1 athena | 17.677 ns | **met** | 0.951 ns | 0.061 ns | 75114 (29.55%) | 27877 (10.97%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_17.677ns](reports/athena_17.677ns/summary.txt) |
@@ -37,8 +38,10 @@ synthesis that contains Athena.
 
 ## Questions to answer
 
-- Do both designs fit together? Not known until W2 is built. Athena alone uses 29.55% of
-  the 4LUTs and 11.82% of the LSRAM.
+- Do both designs fit together? By their sum, yes. **This is a sum of two separate builds,
+  not a build of both**, and it leaves out W3's on-chip memory. Athena at 16.726 ns plus
+  chilliTPU at 20 ns: 4LUT 108313 (42.61%), flip-flops 54719 (21.53%), LSRAM 260 (32.02%),
+  uSRAM 281 (11.95%), Math 176 (22.45%).
 - Does Libero keep `$readmemh` contents? **Only partly**, going by the netlist from
   synthesis (`fit_athena.vm`) of the 40 ns run:
   - Data memory (`otter_memory_v1_07.sv`, 32 LSRAM): kept. Every block has `INIT` values,
@@ -64,6 +67,10 @@ synthesis that contains Athena.
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-26 03:16: Started W2 at 8.178 ns.
+- 2026-12-26 03:16: W2 at 20 ns **met**: setup slack 11.822 ns, hold slack 0.035 ns.
+  Synthesis 2 min, place and route 7 min, timing reports 1 min. No latches, undriven nets,
+  combinational loops or RAMs turned into registers were reported.
 - 2026-12-26 03:06: Started W2 at 20 ns again. Compiling passed this time.
 - 2026-12-26 03:04: W2 at 20 ns **failed** in synthesis, before any area or timing: 13 errors
   like `@E: CG906 accum_mem.sv:34:23:34:29|Reference to unknown variable COLS`. Libero had
