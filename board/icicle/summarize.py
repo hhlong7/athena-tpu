@@ -11,7 +11,7 @@ here = Path(__file__).resolve().parent
 run = sys.argv[1]
 rep = here / "reports" / run
 build = run.split("_")[0]
-top = f"fit_{build}"
+top = "icicle_top" if build == "board" else f"fit_{build}"
 CORNERS = ("slow_lv_ht", "slow_lv_lt", "fast_hv_lt")
 
 
@@ -38,6 +38,10 @@ def split_delay(block):
     return add("cell"), add("net")
 
 
+def die():
+    return re.search(r"^Die: (\S+)", smax, re.M).group(1)
+
+
 area = text("compile_netlist_resources.rpt")
 smax, smin = text("max_timing_multi_corner.txt"), text("min_timing_multi_corner.txt")
 srr = (rep / f"{top}.srr").read_text(errors="replace")
@@ -48,11 +52,17 @@ out = [f"Build:     {run}",
        f"Libero:    {re.search(r'Version (20[\d.]+)', area).group(1)}",
        f"Synplify:  {re.search(r'Synplify Pro.*', srr).group(0)}",
        f"Revisions: Athena {rev('RV32IMACZ')}, chilliTPU {rev('chilliTPU')}, athena-tpu {rev('athena-tpu')}",
+       f"Chip:      {die()}, timing data source: {re.search(r'^Data source: (.*)', smax, re.M).group(1).strip()}",
        "", f"Clock target: {period} ns",
        f"Result: {'MET' if setup >= 0 and hold >= 0 else 'NOT MET'}",
        f"Worst setup slack: {setup} ns ({field('Operating Conditions:', smax)})",
        f"Worst hold slack:  {hold} ns ({field('Operating Conditions:', smin)})",
-       "Slack per corner (setup / hold, ns):"]
+       ""]
+if not (rep / f"{top}_max_timing_{CORNERS[0]}.txt").exists():
+    CORNERS = ()
+    out[-1] = "Those are the worst of all three corners; single-corner reports were not made."
+else:
+    out[-1] = "Slack per corner (setup / hold, ns):"
 for c in CORNERS:
     a, b = (re.search(r"Slack \(ns\):\s+(-?[\d.]+)", text(f"{k}_timing_{c}.txt")).group(1) for k in ("max", "min"))
     out.append(f"  {c}: {a} / {b}")

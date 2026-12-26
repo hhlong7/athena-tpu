@@ -5,7 +5,9 @@ Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGEN
 **Now:** W1, W2 and W3 are done. Fastest targets met: Athena **16.726 ns (59.8 MHz)**,
 chilliTPU **8.245 ns (121.3 MHz)**, both together with 256 KB of on-chip memory
 **16.726 ns (59.8 MHz)**, one run, with 1.385 ns of setup slack. All of these are for the
-chip `MPFS250T`. Next: the board build (section 6), for the kit's own chip, `MPFS250T_ES`.
+chip `MPFS250T`. **Running:** the board build `icicle_top` at 65 MHz for
+the kit's own chip, `MPFS250T_ES`, since 2026-12-26 06:24. 65 is 1000 / (16.726 - 1.385) = 65.2,
+rounded down.
 
 **Blocked on:** nothing.
 
@@ -22,7 +24,7 @@ contents.
 | Libero version | 2026.1 (2026.1.0.17) |
 | Synplify version | Y-2026.03M, build 112R |
 | License accepts `MPFS250T` | yes: synthesis, place and route and timing ran on it |
-| Athena revision | W1: `c147adb`; from now on `5636539` (branch `ext-mem`) |
+| Athena revision | W1: `c147adb`; W3: `5636539`; board build: `8da2126` (branch `ext-mem`) |
 | chilliTPU revision | `e7b14b5`; `gen_regs.py` has been run |
 
 ## Results after place and route
@@ -77,6 +79,17 @@ contents.
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-26 06:24: Started the board build at 65 MHz again.
+- 2026-12-26 06:20: The board build at 65 MHz stopped before synthesis, on a mistake in a check I had
+  added to `build_board.tcl` (`bad option "-multiply_by (\d+)"`). Fixed.
+- 2026-12-26 06:18: Changed `build_board.tcl`. Tried on a tiny stand-in for the SoC at 50 MHz on
+  `MPFS250T_ES`, all but the last two points, down to a bitstream. That one is not for the kit.
+  - Both `create_and_configure_core` calls work as written, with `PF_CCC` 2.2.222 and
+    `PFSOC_INIT_MONITOR` 1.0.309.
+  - The derived clock constraints are now given to synthesis, place and route and timing.
+  - Synthesis gets the whole source list in order, because Libero leaves out `dnn_pkg.sv`.
+  - It stops early if the PLL constraint is not `CLK_MHZ`.
+  - Timing reports: only the multi-corner ones, which cover all three corners.
 - 2026-12-26 06:07: W3 at 16.726 ns **met**: setup slack 1.385 ns, hold slack 0.029 ns.
   Synthesis 6 min, place and route 43 min, timing reports 98 min (another Libero run was
   going on for part of that). No latches, black boxes, undriven nets or combinational loops

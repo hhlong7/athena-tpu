@@ -105,8 +105,32 @@ build_design_hierarchy
 set_root -module ${top}::work
 
 # The clock constraints come from the PLL's own settings.
-organize_tool_files -tool {PLACEROUTE} -file $pdc -module ${top}::work -input_type {constraint}
 derive_constraints_sdc
+set derived [file join $project constraint ${top}_derived_constraints.sdc]
+foreach tool {SYNTHESIZE PLACEROUTE VERIFYTIMING} {
+    set files [list -file $derived]
+    if {$tool eq "PLACEROUTE"} { lappend files -file $pdc }
+    organize_tool_files -tool $tool {*}$files -module ${top}::work -input_type {constraint}
+}
+set fh [open $derived r]; set text [read $fh]; close $fh
+if {![regexp {create_generated_clock[^\n]*} $text pll_clock]} { error "no PLL clock in $derived" }
+# Find a wrong clock here, not after hours of place and route.
+set mul 1; set div 1
+regexp -- {-multiply_by (\d+)} $pll_clock -> mul
+regexp -- {-divide_by (\d+)} $pll_clock -> div
+if {abs(50.0 * $mul / $div - $mhz) > 0.001} { error "the PLL gives [expr {50.0 * $mul / $div}] MHz, not $mhz" }
+puts "BOARD: PLL constraint is 50 MHz * $mul / $div"
+
+# Libero leaves out a package that is only used as "dnn_pkg::NAME" and never imported,
+# as in chilliTPU, so give synthesis the whole list in its own order. The list must
+# then name the generated cores too.
+set args {}
+foreach core {icicle_pll icicle_init} {
+    set dir [file join $project component work $core]
+    foreach f [concat [glob [file join $dir ${core}_0 *.v]] [list [file join $dir $core.v]]] { lappend args -file $f }
+}
+foreach f $sources { lappend args -file $f }
+organize_sources {*}$args -mode new -module ${top}::work -tool synthesis -use_default false
 
 # OTTER_ASIC_SYNTH leaves out Athena's power-up values and simulation checks.
 # OTTER_NO_MEM_INIT leaves its memories empty: the loader fills them, so the
@@ -115,13 +139,14 @@ configure_tool -name {SYNTHESIZE} \
     -params {SYNPLIFY_OPTIONS:set_option -hdl_define -set "SYNTHESIS OTTER_ASIC_SYNTH OTTER_NO_MEM_INIT"}
 configure_tool -name {PLACEROUTE} \
     -params {TDPR:true} -params {REPAIR_MIN_DELAY:true} -params {MULTI_PASS_LAYOUT:false}
+# The multi-corner reports cover all three corners, so no report for each corner alone.
 configure_tool -name {VERIFYTIMING} \
     -params {FORMAT:TEXT} -params {CONSTRAINTS_COVERAGE:1} \
     -params {MAX_PATHS_TIMING:5} -params {MAX_EXPANDED_PATHS_TIMING:5} \
-    -params {MAX_TIMING_SLOW_LV_HT:1} -params {MAX_TIMING_SLOW_LV_LT:1} \
-    -params {MAX_TIMING_FAST_HV_LT:1} -params {MAX_TIMING_MULTI_CORNER:1} \
-    -params {MIN_TIMING_SLOW_LV_HT:1} -params {MIN_TIMING_SLOW_LV_LT:1} \
-    -params {MIN_TIMING_FAST_HV_LT:1} -params {MIN_TIMING_MULTI_CORNER:1}
+    -params {MAX_TIMING_SLOW_LV_HT:0} -params {MAX_TIMING_SLOW_LV_LT:0} \
+    -params {MAX_TIMING_FAST_HV_LT:0} -params {MAX_TIMING_MULTI_CORNER:1} \
+    -params {MIN_TIMING_SLOW_LV_HT:0} -params {MIN_TIMING_SLOW_LV_LT:0} \
+    -params {MIN_TIMING_FAST_HV_LT:0} -params {MIN_TIMING_MULTI_CORNER:1}
 
 # Copy a report without this computer's name or user folder: the repository is public.
 proc copy_clean {from to_dir} {
