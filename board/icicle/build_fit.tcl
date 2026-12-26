@@ -66,7 +66,12 @@ proc prepare_mem {program dir} {
 switch -- $build {
     athena  { set sources [read_list [file join $athena rtl.f] $athena] }
     tpu     { set sources [read_list [file join $tpu tb mt_top files.f] $tpu] }
-    default { error "unknown build '$build' (have: athena, tpu)" }
+    soc     {
+        set sources [concat [read_list [file join $athena rtl.f] $athena] \
+                            [read_list [file join $tpu tb mt_top files.f] $tpu] \
+                            [lsort [glob [file join $root athena-tpu rtl *.sv]]]]
+    }
+    default { error "unknown build '$build' (have: athena, tpu, soc)" }
 }
 lappend sources [file join $here $top.sv]
 

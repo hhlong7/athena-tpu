@@ -1,0 +1,904 @@
+Timing Report Max Delay Analysis
+
+SmartTime Version 2026.1
+Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)
+Date: Sat Dec 26 03:26:51 2026
+
+
+Design: fit_tpu
+Family: PolarFireSoC
+Die: MPFS250T
+Package: FCVG484
+Temperature Range: 0 - 100 C
+Voltage Range: 1.0185 - 1.0815 V
+Speed Grade: STD
+Design State: Post-Layout
+Data source: Production
+Operating Conditions: slow_lv_lt
+
+
+-----------------------------------------------------
+SUMMARY
+
+Clock Domain:               clk
+Period (ns):                7.710
+Frequency (MHz):            129.702
+Required Period (ns):       8.178
+Required Frequency (MHz):   122.279
+External Setup (ns):        0.177
+Max Clock-To-Out (ns):      8.862
+
+                            Input to Output
+Max Delay (ns):             N/A
+
+Clock frequency estimation does not account for clock jitter nor clock uncertainty.
+
+END SUMMARY
+-----------------------------------------------------
+
+Clock Domain clk
+
+SET Register to Register
+
+Path 1
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][1]:SLn
+  Delay (ns):              7.445
+  Slack (ns):              0.441
+  Arrival (ns):           10.957
+  Required (ns):          11.398
+  Setup (ns):              0.064
+  Minimum Period (ns):     7.710
+
+Path 2
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][3]:SLn
+  Delay (ns):              7.445
+  Slack (ns):              0.441
+  Arrival (ns):           10.957
+  Required (ns):          11.398
+  Setup (ns):              0.064
+  Minimum Period (ns):     7.710
+
+Path 3
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][5]:SLn
+  Delay (ns):              7.443
+  Slack (ns):              0.443
+  Arrival (ns):           10.955
+  Required (ns):          11.398
+  Setup (ns):              0.064
+  Minimum Period (ns):     7.708
+
+Path 4
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][6]:SLn
+  Delay (ns):              7.443
+  Slack (ns):              0.443
+  Arrival (ns):           10.955
+  Required (ns):          11.398
+  Setup (ns):              0.064
+  Minimum Period (ns):     7.708
+
+Path 5
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][4]:SLn
+  Delay (ns):              7.442
+  Slack (ns):              0.444
+  Arrival (ns):           10.954
+  Required (ns):          11.398
+  Setup (ns):              0.064
+  Minimum Period (ns):     7.707
+
+
+Expanded Path 1
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To: dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][1]:SLn
+  data required time                                 11.398
+  data arrival time                          -       10.957
+  slack                                               0.441
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.314          cell: ADLIB:IOPAD_IN
+  1.314                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.286          net: clk_ibuf/YIN
+  1.600                        clk_cZ/U0_IOBA:A (r)
+               +     0.192          cell: ADLIB:ICB_CLKINT
+  1.792                        clk_cZ/U0_IOBA:Y (r)
+               +     0.439          net: clk_ibuf_Z
+  2.231                        clk_cZ/U0_GB0:A (r)
+               +     0.167          cell: ADLIB:GB
+  2.398                        clk_cZ/U0_GB0:Y (r)
+               +     0.403          net: clk_cZ/U0_gbs_1
+  2.801                        clk_cZ/U0_RGB1_RGB2:A (r)
+               +     0.057          cell: ADLIB:RGB
+  2.858                        clk_cZ/U0_RGB1_RGB2:Y (f)
+               +     0.654          net: clk_cZ/U0_RGB1_RGB2_rgb_net_1
+  3.512                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK (r)
+               +     0.437          cell: ADLIB:MACC_IP
+  3.949                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CDOUT[4] (r)
+               +     0.010          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0_cas[4]
+  3.959                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:CDIN[4] (r)
+               +     1.731          cell: ADLIB:MACC_IP
+  5.690                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:P[14] (r)
+               +     0.524          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/p2_1_[31]
+  6.214                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_31_0:D (r)
+               +     0.087          cell: ADLIB:ARI1_CC
+  6.301                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_31_0:P (f)
+               +     0.013          net: NET_CC_CONFIG16565
+  6.314                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_2:P[7] (f)
+               +     0.295          cell: ADLIB:CC_CONFIG
+  6.609                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_2:CO (r)
+               +     0.010          net: CI_TO_CO16439
+  6.619                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_3:CI (r)
+               +     0.100          cell: ADLIB:CC_CONFIG
+  6.719                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_3:CC[1] (r)
+               +     0.000          net: NET_CC_CONFIG16592
+  6.719                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37:CC (r)
+               +     0.059          cell: ADLIB:ARI1_CC
+  6.778                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37:S (r)
+               +     0.494          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37_S_2
+  7.272                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_36_RNIRF6CO:C (r)
+               +     0.146          cell: ADLIB:CFG4
+  7.418                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_36_RNIRF6CO:Y (r)
+               +     0.562          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m34_0_0_1_0
+  7.980                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_34_RNIJVCOG1:A (r)
+               +     0.082          cell: ADLIB:CFG2
+  8.062                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_34_RNIJVCOG1:Y (r)
+               +     0.241          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m34_0_03_1
+  8.303                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_RNIUSFCS3[2]:C (r)
+               +     0.050          cell: ADLIB:CFG4
+  8.353                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_RNIUSFCS3[2]:Y (r)
+               +     0.326          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m22_2_0_1_0
+  8.679                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_24_0_RNIUCUOE8:D (r)
+               +     0.050          cell: ADLIB:CFG4
+  8.729                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_24_0_RNIUCUOE8:Y (r)
+               +     0.330          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m22_2_03_1
+  9.059                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_4_rep2_RNI8GN6JE:D (r)
+               +     0.050          cell: ADLIB:CFG4
+  9.109                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_4_rep2_RNI8GN6JE:Y (r)
+               +     0.131          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/q_4[22]
+  9.240                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_30:A (r)
+               +     0.087          cell: ADLIB:CFG4
+  9.327                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_30:Y (f)
+               +     0.341          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_30
+  9.668                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_36:C (f)
+               +     0.068          cell: ADLIB:CFG4
+  9.736                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_36:Y (f)
+               +     0.122          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_36
+  9.858                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_39:D (f)
+               +     0.135          cell: ADLIB:CFG4
+  9.993                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_39:Y (f)
+               +     0.074          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_39
+  10.067                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49:C (f)
+               +     0.068          cell: ADLIB:CFG4
+  10.135                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49:Y (f)
+               +     0.066          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_data
+  10.201                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49_RNIBDSSA:A (f)
+               +     0.069          cell: ADLIB:CFG2
+  10.270                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49_RNIBDSSA:Y (r)
+               +     0.687          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/N_15645_i
+  10.957                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][1]:SLn (r)
+                                    
+  10.957                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  8.178                        clk
+               +     0.000          Clock source
+  8.178                        clk (r)
+               +     0.000          net: clk
+  8.178                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.138          cell: ADLIB:IOPAD_IN
+  9.316                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.260          net: clk_ibuf/YIN
+  9.576                        clk_cZ/U0_IOBA:A (r)
+               +     0.167          cell: ADLIB:ICB_CLKINT
+  9.743                        clk_cZ/U0_IOBA:Y (r)
+               +     0.399          net: clk_ibuf_Z
+  10.142                       clk_cZ/U0_GB0:A (r)
+               +     0.152          cell: ADLIB:GB
+  10.294                       clk_cZ/U0_GB0:Y (r)
+               +     0.365          net: clk_cZ/U0_gbs_1
+  10.659                       clk_cZ/U0_RGB1_RGB0:A (r)
+               +     0.050          cell: ADLIB:RGB
+  10.709                       clk_cZ/U0_RGB1_RGB0:Y (f)
+               +     0.494          net: clk_cZ/U0_RGB1_RGB0_rgb_net_1
+  11.203                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][1]:CLK (r)
+               +     0.286          
+  11.489                       clock reconvergence pessimism
+               -     0.027          
+  11.462                       clock jitter
+               -     0.064          Library setup time: ADLIB:SLE
+  11.398                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][1]:SLn
+                                    
+  11.398                       data required time
+
+
+
+Expanded Path 2
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To: dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][3]:SLn
+  data required time                                 11.398
+  data arrival time                          -       10.957
+  slack                                               0.441
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.314          cell: ADLIB:IOPAD_IN
+  1.314                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.286          net: clk_ibuf/YIN
+  1.600                        clk_cZ/U0_IOBA:A (r)
+               +     0.192          cell: ADLIB:ICB_CLKINT
+  1.792                        clk_cZ/U0_IOBA:Y (r)
+               +     0.439          net: clk_ibuf_Z
+  2.231                        clk_cZ/U0_GB0:A (r)
+               +     0.167          cell: ADLIB:GB
+  2.398                        clk_cZ/U0_GB0:Y (r)
+               +     0.403          net: clk_cZ/U0_gbs_1
+  2.801                        clk_cZ/U0_RGB1_RGB2:A (r)
+               +     0.057          cell: ADLIB:RGB
+  2.858                        clk_cZ/U0_RGB1_RGB2:Y (f)
+               +     0.654          net: clk_cZ/U0_RGB1_RGB2_rgb_net_1
+  3.512                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK (r)
+               +     0.437          cell: ADLIB:MACC_IP
+  3.949                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CDOUT[4] (r)
+               +     0.010          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0_cas[4]
+  3.959                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:CDIN[4] (r)
+               +     1.731          cell: ADLIB:MACC_IP
+  5.690                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:P[14] (r)
+               +     0.524          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/p2_1_[31]
+  6.214                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_31_0:D (r)
+               +     0.087          cell: ADLIB:ARI1_CC
+  6.301                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_31_0:P (f)
+               +     0.013          net: NET_CC_CONFIG16565
+  6.314                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_2:P[7] (f)
+               +     0.295          cell: ADLIB:CC_CONFIG
+  6.609                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_2:CO (r)
+               +     0.010          net: CI_TO_CO16439
+  6.619                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_3:CI (r)
+               +     0.100          cell: ADLIB:CC_CONFIG
+  6.719                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_3:CC[1] (r)
+               +     0.000          net: NET_CC_CONFIG16592
+  6.719                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37:CC (r)
+               +     0.059          cell: ADLIB:ARI1_CC
+  6.778                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37:S (r)
+               +     0.494          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37_S_2
+  7.272                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_36_RNIRF6CO:C (r)
+               +     0.146          cell: ADLIB:CFG4
+  7.418                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_36_RNIRF6CO:Y (r)
+               +     0.562          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m34_0_0_1_0
+  7.980                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_34_RNIJVCOG1:A (r)
+               +     0.082          cell: ADLIB:CFG2
+  8.062                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_34_RNIJVCOG1:Y (r)
+               +     0.241          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m34_0_03_1
+  8.303                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_RNIUSFCS3[2]:C (r)
+               +     0.050          cell: ADLIB:CFG4
+  8.353                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_RNIUSFCS3[2]:Y (r)
+               +     0.326          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m22_2_0_1_0
+  8.679                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_24_0_RNIUCUOE8:D (r)
+               +     0.050          cell: ADLIB:CFG4
+  8.729                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_24_0_RNIUCUOE8:Y (r)
+               +     0.330          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m22_2_03_1
+  9.059                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_4_rep2_RNI8GN6JE:D (r)
+               +     0.050          cell: ADLIB:CFG4
+  9.109                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_4_rep2_RNI8GN6JE:Y (r)
+               +     0.131          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/q_4[22]
+  9.240                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_30:A (r)
+               +     0.087          cell: ADLIB:CFG4
+  9.327                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_30:Y (f)
+               +     0.341          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_30
+  9.668                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_36:C (f)
+               +     0.068          cell: ADLIB:CFG4
+  9.736                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_36:Y (f)
+               +     0.122          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_36
+  9.858                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_39:D (f)
+               +     0.135          cell: ADLIB:CFG4
+  9.993                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_39:Y (f)
+               +     0.074          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_39
+  10.067                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49:C (f)
+               +     0.068          cell: ADLIB:CFG4
+  10.135                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49:Y (f)
+               +     0.066          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_data
+  10.201                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49_RNIBDSSA:A (f)
+               +     0.069          cell: ADLIB:CFG2
+  10.270                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49_RNIBDSSA:Y (r)
+               +     0.687          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/N_15645_i
+  10.957                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][3]:SLn (r)
+                                    
+  10.957                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  8.178                        clk
+               +     0.000          Clock source
+  8.178                        clk (r)
+               +     0.000          net: clk
+  8.178                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.138          cell: ADLIB:IOPAD_IN
+  9.316                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.260          net: clk_ibuf/YIN
+  9.576                        clk_cZ/U0_IOBA:A (r)
+               +     0.167          cell: ADLIB:ICB_CLKINT
+  9.743                        clk_cZ/U0_IOBA:Y (r)
+               +     0.399          net: clk_ibuf_Z
+  10.142                       clk_cZ/U0_GB0:A (r)
+               +     0.152          cell: ADLIB:GB
+  10.294                       clk_cZ/U0_GB0:Y (r)
+               +     0.365          net: clk_cZ/U0_gbs_1
+  10.659                       clk_cZ/U0_RGB1_RGB0:A (r)
+               +     0.050          cell: ADLIB:RGB
+  10.709                       clk_cZ/U0_RGB1_RGB0:Y (f)
+               +     0.494          net: clk_cZ/U0_RGB1_RGB0_rgb_net_1
+  11.203                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][3]:CLK (r)
+               +     0.286          
+  11.489                       clock reconvergence pessimism
+               -     0.027          
+  11.462                       clock jitter
+               -     0.064          Library setup time: ADLIB:SLE
+  11.398                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][3]:SLn
+                                    
+  11.398                       data required time
+
+
+
+Expanded Path 3
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To: dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][5]:SLn
+  data required time                                 11.398
+  data arrival time                          -       10.955
+  slack                                               0.443
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.314          cell: ADLIB:IOPAD_IN
+  1.314                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.286          net: clk_ibuf/YIN
+  1.600                        clk_cZ/U0_IOBA:A (r)
+               +     0.192          cell: ADLIB:ICB_CLKINT
+  1.792                        clk_cZ/U0_IOBA:Y (r)
+               +     0.439          net: clk_ibuf_Z
+  2.231                        clk_cZ/U0_GB0:A (r)
+               +     0.167          cell: ADLIB:GB
+  2.398                        clk_cZ/U0_GB0:Y (r)
+               +     0.403          net: clk_cZ/U0_gbs_1
+  2.801                        clk_cZ/U0_RGB1_RGB2:A (r)
+               +     0.057          cell: ADLIB:RGB
+  2.858                        clk_cZ/U0_RGB1_RGB2:Y (f)
+               +     0.654          net: clk_cZ/U0_RGB1_RGB2_rgb_net_1
+  3.512                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK (r)
+               +     0.437          cell: ADLIB:MACC_IP
+  3.949                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CDOUT[4] (r)
+               +     0.010          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0_cas[4]
+  3.959                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:CDIN[4] (r)
+               +     1.731          cell: ADLIB:MACC_IP
+  5.690                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:P[14] (r)
+               +     0.524          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/p2_1_[31]
+  6.214                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_31_0:D (r)
+               +     0.087          cell: ADLIB:ARI1_CC
+  6.301                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_31_0:P (f)
+               +     0.013          net: NET_CC_CONFIG16565
+  6.314                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_2:P[7] (f)
+               +     0.295          cell: ADLIB:CC_CONFIG
+  6.609                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_2:CO (r)
+               +     0.010          net: CI_TO_CO16439
+  6.619                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_3:CI (r)
+               +     0.100          cell: ADLIB:CC_CONFIG
+  6.719                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_3:CC[1] (r)
+               +     0.000          net: NET_CC_CONFIG16592
+  6.719                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37:CC (r)
+               +     0.059          cell: ADLIB:ARI1_CC
+  6.778                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37:S (r)
+               +     0.494          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37_S_2
+  7.272                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_36_RNIRF6CO:C (r)
+               +     0.146          cell: ADLIB:CFG4
+  7.418                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_36_RNIRF6CO:Y (r)
+               +     0.562          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m34_0_0_1_0
+  7.980                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_34_RNIJVCOG1:A (r)
+               +     0.082          cell: ADLIB:CFG2
+  8.062                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_34_RNIJVCOG1:Y (r)
+               +     0.241          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m34_0_03_1
+  8.303                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_RNIUSFCS3[2]:C (r)
+               +     0.050          cell: ADLIB:CFG4
+  8.353                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_RNIUSFCS3[2]:Y (r)
+               +     0.326          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m22_2_0_1_0
+  8.679                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_24_0_RNIUCUOE8:D (r)
+               +     0.050          cell: ADLIB:CFG4
+  8.729                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_24_0_RNIUCUOE8:Y (r)
+               +     0.330          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m22_2_03_1
+  9.059                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_4_rep2_RNI8GN6JE:D (r)
+               +     0.050          cell: ADLIB:CFG4
+  9.109                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_4_rep2_RNI8GN6JE:Y (r)
+               +     0.131          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/q_4[22]
+  9.240                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_30:A (r)
+               +     0.087          cell: ADLIB:CFG4
+  9.327                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_30:Y (f)
+               +     0.341          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_30
+  9.668                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_36:C (f)
+               +     0.068          cell: ADLIB:CFG4
+  9.736                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_36:Y (f)
+               +     0.122          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_36
+  9.858                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_39:D (f)
+               +     0.135          cell: ADLIB:CFG4
+  9.993                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_39:Y (f)
+               +     0.074          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_39
+  10.067                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49:C (f)
+               +     0.068          cell: ADLIB:CFG4
+  10.135                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49:Y (f)
+               +     0.066          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_data
+  10.201                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49_RNIBDSSA:A (f)
+               +     0.069          cell: ADLIB:CFG2
+  10.270                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49_RNIBDSSA:Y (r)
+               +     0.685          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/N_15645_i
+  10.955                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][5]:SLn (r)
+                                    
+  10.955                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  8.178                        clk
+               +     0.000          Clock source
+  8.178                        clk (r)
+               +     0.000          net: clk
+  8.178                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.138          cell: ADLIB:IOPAD_IN
+  9.316                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.260          net: clk_ibuf/YIN
+  9.576                        clk_cZ/U0_IOBA:A (r)
+               +     0.167          cell: ADLIB:ICB_CLKINT
+  9.743                        clk_cZ/U0_IOBA:Y (r)
+               +     0.399          net: clk_ibuf_Z
+  10.142                       clk_cZ/U0_GB0:A (r)
+               +     0.152          cell: ADLIB:GB
+  10.294                       clk_cZ/U0_GB0:Y (r)
+               +     0.365          net: clk_cZ/U0_gbs_1
+  10.659                       clk_cZ/U0_RGB1_RGB0:A (r)
+               +     0.050          cell: ADLIB:RGB
+  10.709                       clk_cZ/U0_RGB1_RGB0:Y (f)
+               +     0.494          net: clk_cZ/U0_RGB1_RGB0_rgb_net_1
+  11.203                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][5]:CLK (r)
+               +     0.286          
+  11.489                       clock reconvergence pessimism
+               -     0.027          
+  11.462                       clock jitter
+               -     0.064          Library setup time: ADLIB:SLE
+  11.398                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][5]:SLn
+                                    
+  11.398                       data required time
+
+
+
+Expanded Path 4
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To: dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][6]:SLn
+  data required time                                 11.398
+  data arrival time                          -       10.955
+  slack                                               0.443
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.314          cell: ADLIB:IOPAD_IN
+  1.314                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.286          net: clk_ibuf/YIN
+  1.600                        clk_cZ/U0_IOBA:A (r)
+               +     0.192          cell: ADLIB:ICB_CLKINT
+  1.792                        clk_cZ/U0_IOBA:Y (r)
+               +     0.439          net: clk_ibuf_Z
+  2.231                        clk_cZ/U0_GB0:A (r)
+               +     0.167          cell: ADLIB:GB
+  2.398                        clk_cZ/U0_GB0:Y (r)
+               +     0.403          net: clk_cZ/U0_gbs_1
+  2.801                        clk_cZ/U0_RGB1_RGB2:A (r)
+               +     0.057          cell: ADLIB:RGB
+  2.858                        clk_cZ/U0_RGB1_RGB2:Y (f)
+               +     0.654          net: clk_cZ/U0_RGB1_RGB2_rgb_net_1
+  3.512                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK (r)
+               +     0.437          cell: ADLIB:MACC_IP
+  3.949                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CDOUT[4] (r)
+               +     0.010          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0_cas[4]
+  3.959                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:CDIN[4] (r)
+               +     1.731          cell: ADLIB:MACC_IP
+  5.690                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:P[14] (r)
+               +     0.524          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/p2_1_[31]
+  6.214                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_31_0:D (r)
+               +     0.087          cell: ADLIB:ARI1_CC
+  6.301                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_31_0:P (f)
+               +     0.013          net: NET_CC_CONFIG16565
+  6.314                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_2:P[7] (f)
+               +     0.295          cell: ADLIB:CC_CONFIG
+  6.609                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_2:CO (r)
+               +     0.010          net: CI_TO_CO16439
+  6.619                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_3:CI (r)
+               +     0.100          cell: ADLIB:CC_CONFIG
+  6.719                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_3:CC[1] (r)
+               +     0.000          net: NET_CC_CONFIG16592
+  6.719                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37:CC (r)
+               +     0.059          cell: ADLIB:ARI1_CC
+  6.778                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37:S (r)
+               +     0.494          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37_S_2
+  7.272                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_36_RNIRF6CO:C (r)
+               +     0.146          cell: ADLIB:CFG4
+  7.418                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_36_RNIRF6CO:Y (r)
+               +     0.562          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m34_0_0_1_0
+  7.980                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_34_RNIJVCOG1:A (r)
+               +     0.082          cell: ADLIB:CFG2
+  8.062                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_34_RNIJVCOG1:Y (r)
+               +     0.241          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m34_0_03_1
+  8.303                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_RNIUSFCS3[2]:C (r)
+               +     0.050          cell: ADLIB:CFG4
+  8.353                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_RNIUSFCS3[2]:Y (r)
+               +     0.326          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m22_2_0_1_0
+  8.679                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_24_0_RNIUCUOE8:D (r)
+               +     0.050          cell: ADLIB:CFG4
+  8.729                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_24_0_RNIUCUOE8:Y (r)
+               +     0.330          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m22_2_03_1
+  9.059                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_4_rep2_RNI8GN6JE:D (r)
+               +     0.050          cell: ADLIB:CFG4
+  9.109                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_4_rep2_RNI8GN6JE:Y (r)
+               +     0.131          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/q_4[22]
+  9.240                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_30:A (r)
+               +     0.087          cell: ADLIB:CFG4
+  9.327                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_30:Y (f)
+               +     0.341          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_30
+  9.668                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_36:C (f)
+               +     0.068          cell: ADLIB:CFG4
+  9.736                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_36:Y (f)
+               +     0.122          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_36
+  9.858                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_39:D (f)
+               +     0.135          cell: ADLIB:CFG4
+  9.993                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_39:Y (f)
+               +     0.074          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_39
+  10.067                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49:C (f)
+               +     0.068          cell: ADLIB:CFG4
+  10.135                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49:Y (f)
+               +     0.066          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_data
+  10.201                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49_RNIBDSSA:A (f)
+               +     0.069          cell: ADLIB:CFG2
+  10.270                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49_RNIBDSSA:Y (r)
+               +     0.685          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/N_15645_i
+  10.955                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][6]:SLn (r)
+                                    
+  10.955                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  8.178                        clk
+               +     0.000          Clock source
+  8.178                        clk (r)
+               +     0.000          net: clk
+  8.178                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.138          cell: ADLIB:IOPAD_IN
+  9.316                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.260          net: clk_ibuf/YIN
+  9.576                        clk_cZ/U0_IOBA:A (r)
+               +     0.167          cell: ADLIB:ICB_CLKINT
+  9.743                        clk_cZ/U0_IOBA:Y (r)
+               +     0.399          net: clk_ibuf_Z
+  10.142                       clk_cZ/U0_GB0:A (r)
+               +     0.152          cell: ADLIB:GB
+  10.294                       clk_cZ/U0_GB0:Y (r)
+               +     0.365          net: clk_cZ/U0_gbs_1
+  10.659                       clk_cZ/U0_RGB1_RGB0:A (r)
+               +     0.050          cell: ADLIB:RGB
+  10.709                       clk_cZ/U0_RGB1_RGB0:Y (f)
+               +     0.494          net: clk_cZ/U0_RGB1_RGB0_rgb_net_1
+  11.203                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][6]:CLK (r)
+               +     0.286          
+  11.489                       clock reconvergence pessimism
+               -     0.027          
+  11.462                       clock jitter
+               -     0.064          Library setup time: ADLIB:SLE
+  11.398                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][6]:SLn
+                                    
+  11.398                       data required time
+
+
+
+Expanded Path 5
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To: dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][4]:SLn
+  data required time                                 11.398
+  data arrival time                          -       10.954
+  slack                                               0.444
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.314          cell: ADLIB:IOPAD_IN
+  1.314                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.286          net: clk_ibuf/YIN
+  1.600                        clk_cZ/U0_IOBA:A (r)
+               +     0.192          cell: ADLIB:ICB_CLKINT
+  1.792                        clk_cZ/U0_IOBA:Y (r)
+               +     0.439          net: clk_ibuf_Z
+  2.231                        clk_cZ/U0_GB0:A (r)
+               +     0.167          cell: ADLIB:GB
+  2.398                        clk_cZ/U0_GB0:Y (r)
+               +     0.403          net: clk_cZ/U0_gbs_1
+  2.801                        clk_cZ/U0_RGB1_RGB2:A (r)
+               +     0.057          cell: ADLIB:RGB
+  2.858                        clk_cZ/U0_RGB1_RGB2:Y (f)
+               +     0.654          net: clk_cZ/U0_RGB1_RGB2_rgb_net_1
+  3.512                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK (r)
+               +     0.437          cell: ADLIB:MACC_IP
+  3.949                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CDOUT[4] (r)
+               +     0.010          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0_cas[4]
+  3.959                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:CDIN[4] (r)
+               +     1.731          cell: ADLIB:MACC_IP
+  5.690                        dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:P[14] (r)
+               +     0.524          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/p2_1_[31]
+  6.214                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_31_0:D (r)
+               +     0.087          cell: ADLIB:ARI1_CC
+  6.301                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_31_0:P (f)
+               +     0.013          net: NET_CC_CONFIG16565
+  6.314                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_2:P[7] (f)
+               +     0.295          cell: ADLIB:CC_CONFIG
+  6.609                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_2:CO (r)
+               +     0.010          net: CI_TO_CO16439
+  6.619                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_3:CI (r)
+               +     0.100          cell: ADLIB:CC_CONFIG
+  6.719                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_0_CC_3:CC[1] (r)
+               +     0.000          net: NET_CC_CONFIG16592
+  6.719                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37:CC (r)
+               +     0.059          cell: ADLIB:ARI1_CC
+  6.778                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37:S (r)
+               +     0.494          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_37_S_2
+  7.272                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_36_RNIRF6CO:C (r)
+               +     0.146          cell: ADLIB:CFG4
+  7.418                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_36_RNIRF6CO:Y (r)
+               +     0.562          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m34_0_0_1_0
+  7.980                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_34_RNIJVCOG1:A (r)
+               +     0.082          cell: ADLIB:CFG2
+  8.062                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_34_RNIJVCOG1:Y (r)
+               +     0.241          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m34_0_03_1
+  8.303                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_RNIUSFCS3[2]:C (r)
+               +     0.050          cell: ADLIB:CFG4
+  8.353                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_RNIUSFCS3[2]:Y (r)
+               +     0.326          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m22_2_0_1_0
+  8.679                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_24_0_RNIUCUOE8:D (r)
+               +     0.050          cell: ADLIB:CFG4
+  8.729                        dut/g_mt.u_core/g_out[0].u_slice/u_out/un5_q_c_0_cry_24_0_RNIUCUOE8:Y (r)
+               +     0.330          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/m22_2_03_1
+  9.059                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_4_rep2_RNI8GN6JE:D (r)
+               +     0.050          cell: ADLIB:CFG4
+  9.109                        dut/g_mt.u_core/g_out[0].u_slice/u_out/shift2_4_rep2_RNI8GN6JE:Y (r)
+               +     0.131          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/q_4[22]
+  9.240                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_30:A (r)
+               +     0.087          cell: ADLIB:CFG4
+  9.327                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_30:Y (f)
+               +     0.341          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_30
+  9.668                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_36:C (f)
+               +     0.068          cell: ADLIB:CFG4
+  9.736                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_36:Y (f)
+               +     0.122          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_36
+  9.858                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_39:D (f)
+               +     0.135          cell: ADLIB:CFG4
+  9.993                        dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto48_39:Y (f)
+               +     0.074          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_datalto48_39
+  10.067                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49:C (f)
+               +     0.068          cell: ADLIB:CFG4
+  10.135                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49:Y (f)
+               +     0.066          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/un42_out_data
+  10.201                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49_RNIBDSSA:A (f)
+               +     0.069          cell: ADLIB:CFG2
+  10.270                       dut/g_mt.u_core/g_out[0].u_slice/u_out/_l1.sat_1.un42_out_datalto49_RNIBDSSA:Y (r)
+               +     0.684          net: dut/g_mt.u_core/g_out[0].u_slice/u_out/N_15645_i
+  10.954                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][4]:SLn (r)
+                                    
+  10.954                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  8.178                        clk
+               +     0.000          Clock source
+  8.178                        clk (r)
+               +     0.000          net: clk
+  8.178                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.138          cell: ADLIB:IOPAD_IN
+  9.316                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.260          net: clk_ibuf/YIN
+  9.576                        clk_cZ/U0_IOBA:A (r)
+               +     0.167          cell: ADLIB:ICB_CLKINT
+  9.743                        clk_cZ/U0_IOBA:Y (r)
+               +     0.399          net: clk_ibuf_Z
+  10.142                       clk_cZ/U0_GB0:A (r)
+               +     0.152          cell: ADLIB:GB
+  10.294                       clk_cZ/U0_GB0:Y (r)
+               +     0.365          net: clk_cZ/U0_gbs_1
+  10.659                       clk_cZ/U0_RGB1_RGB0:A (r)
+               +     0.050          cell: ADLIB:RGB
+  10.709                       clk_cZ/U0_RGB1_RGB0:Y (f)
+               +     0.494          net: clk_cZ/U0_RGB1_RGB0_rgb_net_1
+  11.203                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][4]:CLK (r)
+               +     0.286          
+  11.489                       clock reconvergence pessimism
+               -     0.027          
+  11.462                       clock jitter
+               -     0.064          Library setup time: ADLIB:SLE
+  11.398                       dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][4]:SLn
+                                    
+  11.398                       data required time
+
+
+END SET Register to Register
+
+----------------------------------------------------
+
+SET External Setup
+
+Path 1
+  From: si
+  To:   in_q[0]:D
+  Delay (ns):              3.188
+  Arrival (ns):            3.188
+  Setup (ns):              0.000
+  External Setup (ns):     0.204
+
+
+Expanded Path 1
+  From: si
+  To: in_q[0]:D
+  data required time                                    N/C
+  data arrival time                          -        3.188
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        si (f)
+               +     0.000          net: si
+  0.000                        si_ibuf/U_IOPAD:PAD (f)
+               +     0.756          cell: ADLIB:IOPAD_IN
+  0.756                        si_ibuf/U_IOPAD:Y (f)
+               +     0.000          net: si_ibuf/YIN
+  0.756                        si_ibuf/U_IOIN:YIN (f)
+               +     0.364          cell: ADLIB:IOIN_IB_E
+  1.120                        si_ibuf/U_IOIN:Y (f)
+               +     2.068          net: si_c
+  3.188                        in_q[0]:D (f)
+                                    
+  3.188                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          clk
+               +     0.000          Clock source
+  N/C                          clk (r)
+               +     0.000          net: clk
+  N/C                          clk_ibuf/U_IOPAD:PAD (r)
+               +     1.138          cell: ADLIB:IOPAD_IN
+  N/C                          clk_ibuf/U_IOPAD:Y (r)
+               +     0.260          net: clk_ibuf/YIN
+  N/C                          clk_cZ/U0_IOBA:A (r)
+               +     0.167          cell: ADLIB:ICB_CLKINT
+  N/C                          clk_cZ/U0_IOBA:Y (r)
+               +     0.399          net: clk_ibuf_Z
+  N/C                          clk_cZ/U0_GB0:A (r)
+               +     0.152          cell: ADLIB:GB
+  N/C                          clk_cZ/U0_GB0:Y (r)
+               +     0.364          net: clk_cZ/U0_gbs_1
+  N/C                          clk_cZ/U0_RGB1_RGB5:A (r)
+               +     0.050          cell: ADLIB:RGB
+  N/C                          clk_cZ/U0_RGB1_RGB5:Y (f)
+               +     0.481          net: clk_cZ/U0_RGB1_RGB5_rgb_net_1
+  N/C                          in_q[0]:CLK (r)
+               -     0.027          
+  N/C                          clock jitter
+               -     0.000          Library setup time: ADLIB:SLE
+  N/C                          in_q[0]:D
+
+
+END SET External Setup
+
+----------------------------------------------------
+
+SET Clock to Output
+
+Path 1
+  From: so_Z:CLK
+  To:   so
+  Delay (ns):              5.461
+  Arrival (ns):            8.862
+  Clock to Out (ns):       8.862
+
+
+Expanded Path 1
+  From: so_Z:CLK
+  To: so
+  data required time                                    N/C
+  data arrival time                          -        8.862
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     1.314          cell: ADLIB:IOPAD_IN
+  1.314                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.286          net: clk_ibuf/YIN
+  1.600                        clk_cZ/U0_IOBA:A (r)
+               +     0.192          cell: ADLIB:ICB_CLKINT
+  1.792                        clk_cZ/U0_IOBA:Y (r)
+               +     0.439          net: clk_ibuf_Z
+  2.231                        clk_cZ/U0_GB0:A (r)
+               +     0.167          cell: ADLIB:GB
+  2.398                        clk_cZ/U0_GB0:Y (r)
+               +     0.402          net: clk_cZ/U0_gbs_1
+  2.800                        clk_cZ/U0_RGB1_RGB5:A (r)
+               +     0.057          cell: ADLIB:RGB
+  2.857                        clk_cZ/U0_RGB1_RGB5:Y (f)
+               +     0.544          net: clk_cZ/U0_RGB1_RGB5_rgb_net_1
+  3.401                        so_Z:CLK (r)
+               +     0.197          cell: ADLIB:SLE
+  3.598                        so_Z:Q (f)
+               +     2.072          net: so_c
+  5.670                        so_obuf/U_IOTRI:D (f)
+               +     1.073          cell: ADLIB:IOTRI_OB_EB
+  6.743                        so_obuf/U_IOTRI:DOUT (f)
+               +     0.000          net: so_obuf/DOUT
+  6.743                        so_obuf/U_IOPAD:D (f)
+               +     2.119          cell: ADLIB:IOPAD_TRI
+  8.862                        so_obuf/U_IOPAD:PAD (f)
+               +     0.000          net: so
+  8.862                        so (f)
+                                    
+  8.862                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          clk
+                                    
+  N/C                          so (f)
+
+
+END SET Clock to Output
+
+----------------------------------------------------
+
+SET Register to Asynchronous
+
+No Path 
+
+END SET Register to Asynchronous
+
+----------------------------------------------------
+
+SET External Recovery
+
+No Path 
+
+END SET External Recovery
+
+----------------------------------------------------
+
+SET Asynchronous to Register
+
+No Path 
+
+END SET Asynchronous to Register
+
+----------------------------------------------------
+
+Path set Pin to Pin
+
+SET Input to Output
+
+No Path 
+
+END SET Input to Output
+
+----------------------------------------------------
+

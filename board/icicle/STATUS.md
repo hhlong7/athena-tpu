@@ -3,8 +3,9 @@
 Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGENT.md).
 
 **Now:** W1 (Athena) is done: the fastest target it met is **16.726 ns (59.8 MHz)**. W2
-(chilliTPU) met 20 ns (50 MHz) with 11.822 ns to spare. Its second of at most four runs, at
-8.178 ns (20 - 11.822), is running since 2026-12-26 03:16. W3 comes after W2.
+(chilliTPU) met 20 ns (50 MHz) and missed 8.178 ns by 0.067 ns. Its third of at most four
+runs, at 8.245 ns (8.178 + 0.067), is running since 2026-12-26 03:27. W3 comes after W2; its
+wrapper `fit_soc.sv` and the `soc` build are written but have not been through Libero.
 
 **Blocked on:** nothing.
 
@@ -30,6 +31,7 @@ synthesis that contains Athena.
 
 | Build | Target | Met? | Setup slack | Hold slack | 4LUT | Flip-flops | LSRAM | uSRAM | Math | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| W2 tpu | 8.178 ns | **not met** | -0.067 ns | 0.041 ns | 33664 (13.24%) | 26899 (10.58%) | 164 (20.20%) | 130 (5.53%) | 168 (21.43%) | [tpu_8.178ns](reports/tpu_8.178ns/summary.txt) |
 | W2 tpu | 20 ns | **met** | 11.822 ns | 0.035 ns | 33193 (13.06%) | 26842 (10.56%) | 164 (20.20%) | 130 (5.53%) | 168 (21.43%) | [tpu_20ns](reports/tpu_20ns/summary.txt) |
 | W1 athena | 16.523 ns | **not met** | -0.210 ns | 0.066 ns | 75036 (29.52%) | 27877 (10.97%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_16.523ns](reports/athena_16.523ns/summary.txt) |
 | W1 athena | 16.726 ns | **met** | 0.203 ns | 0.064 ns | 75120 (29.55%) | 27877 (10.97%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_16.726ns](reports/athena_16.726ns/summary.txt) |
@@ -62,11 +64,20 @@ synthesis that contains Athena.
   from the reorder buffer's head pointer through the memory queue (`OTTER_LSU/MEMQ`). At
   16.523 ns (not met) the worst paths go from the same head pointer to the `OTTER_LSU/ld`
   register: 16.579 ns, of which 4.273 logic and 12.306 routing.
+- Which path limits chilliTPU's clock? At 8.178 ns (not met): from a math block of an output
+  stage (`u_core/g_out[0].u_slice/u_out/WideMult_0_0`) to the synchronous reset or load pin
+  (`SLn`) of `out_data[1]` in the same stage. 7.935 ns, of which 3.557 logic and 4.378
+  routing. The five worst paths are all of this kind, as they were at 20 ns.
 
 ## Log
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-26 03:27: Started W2 at 8.245 ns.
+- 2026-12-26 03:27: W2 at 8.178 ns **not met**: setup slack -0.067 ns, hold slack 0.041 ns.
+- 2026-12-26 03:19: Wrote `fit_soc.sv` and added `soc` to `build_fit.tcl`. It compiles and
+  elaborates in Vivado's simulator without warnings, and the script runs to the end with
+  Libero's commands stubbed out. Not run in Libero yet.
 - 2026-12-26 03:16: Started W2 at 8.178 ns.
 - 2026-12-26 03:16: W2 at 20 ns **met**: setup slack 11.822 ns, hold slack 0.035 ns.
   Synthesis 2 min, place and route 7 min, timing reports 1 min. No latches, undriven nets,

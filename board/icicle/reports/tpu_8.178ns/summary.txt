@@ -1,0 +1,51 @@
+Build:     tpu_8.178ns
+Libero:    2026.1.0.17
+Synplify:  Synplify Pro (R) Y-2026.03M, Build 112R, May 25 2026
+Revisions: Athena 5636539, chilliTPU e7b14b5, athena-tpu a488ce1
+
+Clock target: 8.178 ns
+Result: NOT MET
+Worst setup slack: -0.067 ns (slow_lv_ht)
+Worst hold slack:  0.041 ns (fast_hv_lt)
+Slack per corner (setup / hold, ns):
+  slow_lv_ht: -0.067 / 0.049
+  slow_lv_lt: 0.441 / 0.046
+  fast_hv_lt: 3.655 / 0.041
+
+Resource      Used    Total  Percent
+4LUT         33664   254196    13.24
+DFF          26899   254196    10.58
+LSRAM          164      812    20.20
+uSRAM          130     2352     5.53
+Math           168      784    21.43
+
+Five worst setup paths (ns):
+  1. dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK -> dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][3]:SLn
+     slack -0.067, delay 7.935 = logic 3.557 + routing 4.378
+  2. dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK -> dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][1]:SLn
+     slack -0.067, delay 7.935 = logic 3.557 + routing 4.378
+  3. dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK -> dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][6]:SLn
+     slack -0.066, delay 7.934 = logic 3.557 + routing 4.377
+  4. dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK -> dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][5]:SLn
+     slack -0.066, delay 7.934 = logic 3.557 + routing 4.377
+  5. dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK -> dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][4]:SLn
+     slack -0.063, delay 7.931 = logic 3.557 + routing 4.374
+
+Synthesis warnings: 376
+  BN132: 165, first: "c:\fpga\chillitpu\rtl\skew_buf.sv":56:2:56:10|Removing sequential instance dut.g_mt.u_core.g_tenant[1].u_skew.valid_delay[3][0] because it is equivalent to instance dut.g_mt.u_core.g_tenant[1].u_skew.valid_delay[2][0]. To keep th
+  FX107: 85, first: "c:\fpga\chillitpu\rtl\mt_top.sv":184:2:184:10|RAM list\[0\][31:0] (in view: work.mt_top(verilog)) does not have a read/write conflict check. Possible simulation mismatch. To resolve a read/write conflict, either set syn_ramstyle 
+  CG100: 72, first: "C:\fpga\build\tpu_8.178ns\component\syn_comps.v":21:13:21:25|User defined pragma syn_black_box detected
+  CL169: 20, first: "C:\fpga\chilliTPU\rtl\tenant_ctrl.sv":438:2:438:10|Pruning unused register np.rot[1:0]. Make sure that there are no unused intermediate registers.
+  CL271: 18, first: "C:\fpga\chilliTPU\rtl\tenant_ctrl.sv":284:2:284:10|Pruning unused bits 15 to 12 of L.nt[15:0]. If this is not the intended behavior, drive the inputs with valid values, or inputs from the top level.
+  CL260: 8, first: "C:\fpga\chilliTPU\rtl\tenant_ctrl.sv":193:4:193:12|Pruning register bit 13 of g_sid[3].sid_target[3][13:0]. If this is not the intended behavior, drive the input with valid values, or an input from the top level.
+  CL246: 6, first: "C:\fpga\chilliTPU\rtl\tenant_ctrl.sv":65:38:65:41|Input port bits 15 to 12 of q_nt[15:0] are unused. Assign logic for all port bits or change the input port size.
+  CL279: 2, first: "C:\fpga\chilliTPU\rtl\tenant_ctrl.sv":284:2:284:10|Pruning register bits 1 to 0 of ktrows[11:0]. If this is not the intended behavior, drive the inputs with valid values, or inputs from the top level.
+
+Searched for in the synthesis warnings, Microchip's cell library left out (count, first few):
+  latches: 0
+  black boxes: 0
+  undriven nets: 0
+  ignored initial: 0
+  combinational loops: 0
+  RAMs turned into registers: 0
+  timing tool on loops: No combinational loops were detected in the design.

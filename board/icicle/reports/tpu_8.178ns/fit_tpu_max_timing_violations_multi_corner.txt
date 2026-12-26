@@ -1,0 +1,181 @@
+Timing Violation Report Max Delay Analysis
+
+SmartTime Version 2026.1
+Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)
+Date: Sat Dec 26 03:27:07 2026
+
+
+Design: fit_tpu
+Family: PolarFireSoC
+Die: MPFS250T
+Package: FCVG484
+Temperature Range: 0 - 100 C
+Voltage Range: 1.0185 - 1.0815 V
+Speed Grade: STD
+Design State: Post-Layout
+Data source: Production
+Multi Corner Report Operating Conditions: slow_lv_lt,fast_hv_lt,slow_lv_ht
+
+
+Path 1
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][3]:SLn
+  Delay (ns):              7.935
+  Slack (ns):             -0.067
+  Arrival (ns):           11.785
+  Required (ns):          11.718
+  Operating Conditions: slow_lv_ht
+
+Path 2
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][1]:SLn
+  Delay (ns):              7.935
+  Slack (ns):             -0.067
+  Arrival (ns):           11.785
+  Required (ns):          11.718
+  Operating Conditions: slow_lv_ht
+
+Path 3
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][6]:SLn
+  Delay (ns):              7.934
+  Slack (ns):             -0.066
+  Arrival (ns):           11.784
+  Required (ns):          11.718
+  Operating Conditions: slow_lv_ht
+
+Path 4
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][5]:SLn
+  Delay (ns):              7.934
+  Slack (ns):             -0.066
+  Arrival (ns):           11.784
+  Required (ns):          11.718
+  Operating Conditions: slow_lv_ht
+
+Path 5
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][4]:SLn
+  Delay (ns):              7.931
+  Slack (ns):             -0.063
+  Arrival (ns):           11.781
+  Required (ns):          11.718
+  Operating Conditions: slow_lv_ht
+
+Path 6
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][2]:SLn
+  Delay (ns):              7.929
+  Slack (ns):             -0.061
+  Arrival (ns):           11.779
+  Required (ns):          11.718
+  Operating Conditions: slow_lv_ht
+
+Path 7
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][0]:SLn
+  Delay (ns):              7.929
+  Slack (ns):             -0.061
+  Arrival (ns):           11.779
+  Required (ns):          11.718
+  Operating Conditions: slow_lv_ht
+
+Path 8
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][3]:SLn
+  Delay (ns):              7.933
+  Slack (ns):             -0.059
+  Arrival (ns):           11.777
+  Required (ns):          11.718
+  Operating Conditions: slow_lv_ht
+
+Path 9
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][1]:SLn
+  Delay (ns):              7.933
+  Slack (ns):             -0.059
+  Arrival (ns):           11.777
+  Required (ns):          11.718
+  Operating Conditions: slow_lv_ht
+
+Path 10
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][6]:SLn
+  Delay (ns):              7.932
+  Slack (ns):             -0.058
+  Arrival (ns):           11.776
+  Required (ns):          11.718
+  Operating Conditions: slow_lv_ht
+
+Path 11
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][5]:SLn
+  Delay (ns):              7.932
+  Slack (ns):             -0.058
+  Arrival (ns):           11.776
+  Required (ns):          11.718
+  Operating Conditions: slow_lv_ht
+
+Path 12
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][4]:SLn
+  Delay (ns):              7.929
+  Slack (ns):             -0.055
+  Arrival (ns):           11.773
+  Required (ns):          11.718
+  Operating Conditions: slow_lv_ht
+
+Path 13
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][2]:SLn
+  Delay (ns):              7.927
+  Slack (ns):             -0.053
+  Arrival (ns):           11.771
+  Required (ns):          11.718
+  Operating Conditions: slow_lv_ht
+
+Path 14
+  From: dut/g_mt.u_core/g_out[0].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[0].u_slice/u_out/out_data[1][0]:SLn
+  Delay (ns):              7.927
+  Slack (ns):             -0.053
+  Arrival (ns):           11.771
+  Required (ns):          11.718
+  Operating Conditions: slow_lv_ht
+
+Path 15
+  From: dut/g_mt.u_core/g_out[2].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[2].u_slice/u_out/out_data[2][4]:SLn
+  Delay (ns):              7.880
+  Slack (ns):             -0.016
+  Arrival (ns):           11.741
+  Required (ns):          11.725
+  Operating Conditions: slow_lv_ht
+
+Path 16
+  From: dut/g_mt.u_core/g_out[2].u_slice/u_out/WideMult_1_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[2].u_slice/u_out/out_data[2][2]:SLn
+  Delay (ns):              7.880
+  Slack (ns):             -0.016
+  Arrival (ns):           11.741
+  Required (ns):          11.725
+  Operating Conditions: slow_lv_ht
+
+Path 17
+  From: dut/g_mt.u_core/g_out[2].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[2].u_slice/u_out/out_data[2][4]:SLn
+  Delay (ns):              7.881
+  Slack (ns):             -0.016
+  Arrival (ns):           11.741
+  Required (ns):          11.725
+  Operating Conditions: slow_lv_ht
+
+Path 18
+  From: dut/g_mt.u_core/g_out[2].u_slice/u_out/WideMult_0_0/MACC_PHYS_INST/INST_MACC_IP:CLK
+  To:   dut/g_mt.u_core/g_out[2].u_slice/u_out/out_data[2][2]:SLn
+  Delay (ns):              7.881
+  Slack (ns):             -0.016
+  Arrival (ns):           11.741
+  Required (ns):          11.725
+  Operating Conditions: slow_lv_ht
+
