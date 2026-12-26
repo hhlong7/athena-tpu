@@ -1,0 +1,19 @@
+********************************************************************
+Delay Instance Report - Date: Sat Dec 26 03:36:31 2026
+Product: Designer
+Release: 2026.1
+Version: 2026.1.0.17
+Design Name: fit_tpu
+Family: PolarFireSoC
+Die: MPFS250T
+Package: FCVG484
+********************************************************************
+
+Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)
+
+
++------+---------------+------------+-------------+-----------------+-----------+
+| Type | Instance Name | Param Name | Delay Value | PDC Option Name | Editable? |
++------+---------------+------------+-------------+-----------------+-----------+
++------+---------------+------------+-------------+-----------------+-----------+
+
