@@ -49,10 +49,18 @@ module tb_soc;
         void'($value$plusargs("MEM_LATENCY=%d", mem_latency));
         void'($value$plusargs("MEM_JITTER=%d", mem_jitter));
     end
+`ifdef ONCHIP_RAM     // the synthesizable on-chip memory instead of the model
+    assign mem_errors = 0;
+    axi_sram #(.BYTES(256 * 1024), .FILE("XMem.mem")) MEM (
+        .clk(clk), .rst(rst),
+        .awaddr(m_axi_awaddr), .awlen(m_axi_awlen), .awsize(m_axi_awsize), .awburst(m_axi_awburst), .awvalid(m_axi_awvalid), .wdata(m_axi_wdata), .wstrb(m_axi_wstrb), .wlast(m_axi_wlast), .wvalid(m_axi_wvalid), .bready(m_axi_bready), .araddr(m_axi_araddr), .arlen(m_axi_arlen), .arsize(m_axi_arsize), .arburst(m_axi_arburst), .arvalid(m_axi_arvalid), .rready(m_axi_rready), .awready(m_axi_awready), .wready(m_axi_wready), .bresp(m_axi_bresp), .bvalid(m_axi_bvalid), .arready(m_axi_arready), .rdata(m_axi_rdata), .rresp(m_axi_rresp), .rlast(m_axi_rlast), .rvalid(m_axi_rvalid)
+    );
+`else
     axi_ram #(.BYTES(256 * 1024), .FILE("XMem.mem")) MEM (
         .clk(clk), .rst(rst), .latency(mem_latency), .jitter(mem_jitter), .errors(mem_errors),
         .awaddr(m_axi_awaddr), .awlen(m_axi_awlen), .awsize(m_axi_awsize), .awburst(m_axi_awburst), .awvalid(m_axi_awvalid), .wdata(m_axi_wdata), .wstrb(m_axi_wstrb), .wlast(m_axi_wlast), .wvalid(m_axi_wvalid), .bready(m_axi_bready), .araddr(m_axi_araddr), .arlen(m_axi_arlen), .arsize(m_axi_arsize), .arburst(m_axi_arburst), .arvalid(m_axi_arvalid), .rready(m_axi_rready), .awready(m_axi_awready), .wready(m_axi_wready), .bresp(m_axi_bresp), .bvalid(m_axi_bvalid), .arready(m_axi_arready), .rdata(m_axi_rdata), .rresp(m_axi_rresp), .rlast(m_axi_rlast), .rvalid(m_axi_rvalid)
     );
+`endif
 
     athena_tpu_soc #(.TPU_VARIANT(TPU_VARIANT)) dut (.*);
 

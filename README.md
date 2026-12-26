@@ -46,7 +46,9 @@ takes about a minute.
 | `ordering` | loads, stores, atomics and timer interrupts against chilliTPU's bus |
 | `lenet-delay`, `memory-delay`, `matmul-delay`, `ordering-delay` | the same with random waits on the buses |
 | `matmul-m2`, `matmul-paper` | the matrix multiplies on chilliTPU's other two variants |
-| `bridge`, `memory-port` | each bus port alone, with random accesses |
+| `lenet-sram`, `memory-sram` | the same with the on-chip memory `rtl/axi_sram.sv` as external memory |
+| `bridge`, `memory-port`, `sram` | each bus port and the on-chip memory alone, with random accesses |
+| `memory-port-sram` | the external memory port against the on-chip memory |
 
 ## LeNet-5 results
 
@@ -74,6 +76,8 @@ cycles to return the first word:
   cycles to the first word the speedup is 10.0x, 11.2x and 12.4x: the C version
   reads its weights from external memory on every digit, so slow memory hurts it
   more.
+- **With the on-chip memory** that can be built without DDR (`lenet-sram`) it is
+  10.2x: 180,025 against 1,831,316 cycles.
 - **With random waits on both buses** (`lenet-delay`) it is 6.7x.
 - **The C version** is a plain loop unrolled by the compiler, the fastest of the
   three versions tried, on a core with no vector instructions.
@@ -106,6 +110,8 @@ LeNet above, the same layer is 6.2x faster.
 
 - `rtl/axi4_master.sv` is Athena's external memory port: a cache miss is one
   8-word burst, a store is one word. One transaction at a time.
+- `rtl/axi_sram.sv` is a 256 KB on-chip memory with an AXI4 port. It takes the
+  place of DDR in the first board builds.
 - `rtl/axil_master.sv` turns one device access into one AXI4-Lite transaction. A
   store is finished only when its write response arrives, so a later load cannot
   reach chilliTPU before the store has taken effect.

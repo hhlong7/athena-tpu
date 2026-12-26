@@ -134,9 +134,19 @@ Each build needs a small wrapper, `board/icicle/fit_<name>.sv`:
   `otter_prepare_mem` in `RV32IMACZ/tools/vivado/otter_common.tcl` does exactly this
   and uses no Vivado commands, so copy it.
 
-**W3 needs a file that does not exist yet:** a synthesizable AXI4 memory to stand in
-for DDR (`tb/axi_ram.sv` is simulation only). The Mac agent will write it. Do W1 and
-W2 first, then ask for it in `STATUS.md`.
+**W3 details**
+
+- `rtl/axi_sram.sv` is the on-chip memory that stands in for DDR. In the wrapper,
+  connect its port to the `m_axi_*` pins of `athena_tpu_soc`, name for name, and
+  leave `FILE` empty. Both resets are active high. `tb/axi_ram.sv` is simulation
+  only; do not use it.
+- It must become LSRAM. As a check, Yosys maps it to 64 of Xilinx's 36 Kbit block
+  RAMs, about 60 LUTs and about 64 flip-flops. If Libero gives thousands of either,
+  the memory was not recognized: report it.
+- If the FPGA runs out of LSRAM, build with `BYTES` set to `128 * 1024`. LeNet-5
+  still fits. Report both results.
+- Feed `io_rdata` from the shift register. The memory files are the same as for W1.
+- Do W1 and W2 first. Start W3 at the slower of the two clocks they met.
 
 **Clock targets.** Start W1 at 40 ns (25 MHz) and W2 at 20 ns (50 MHz). Then:
 

@@ -1,7 +1,8 @@
 `timescale 1ns / 1ps
 // Random test of axi4_master against axi_ram: single reads, line bursts and
 // byte-strobed writes from a driver that follows the core's XMEM rules, checked
-// against a model, with memory from fast to slow and irregular.
+// against a model, with memory from fast to slow and irregular. With ONCHIP_RAM
+// the memory is rtl/axi_sram.sv, which has one fixed speed.
 module tb_axi4_master;
     logic clk = 0, rst = 1;
     always #5 clk = ~clk;
@@ -23,7 +24,12 @@ module tb_axi4_master;
         .m_axi_bready(bready), .m_axi_araddr(araddr), .m_axi_arlen(arlen), .m_axi_arsize(arsize), .m_axi_arburst(arburst),
         .m_axi_arvalid(arvalid), .m_axi_arready(arready), .m_axi_rdata(axi_rdata), .m_axi_rresp(rresp), .m_axi_rlast(rlast),
         .m_axi_rvalid(axi_rvalid), .m_axi_rready(rready));
+`ifdef ONCHIP_RAM                     // the synthesizable memory in place of the model
+    assign ram_errors = 0;
+    axi_sram #(.BYTES(8192)) RAM (.*, .wdata(axi_wdata), .wstrb(axi_wstrb), .rdata(axi_rdata), .rvalid(axi_rvalid));
+`else
     axi_ram #(.BYTES(8192)) RAM (.*, .errors(ram_errors), .wdata(axi_wdata), .wstrb(axi_wstrb), .rdata(axi_rdata), .rvalid(axi_rvalid));
+`endif
 
     logic [31:0] model [0:2047];
 

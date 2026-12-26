@@ -12,17 +12,19 @@ LDFLAGS := -nostartfiles -Wl,--gc-sections -T sw/link.ld -Wl,--no-warn-rwx-segme
 
 ATHENA_RTL := $(addprefix $(ATHENA)/,$(shell grep '^rtl/' $(ATHENA)/rtl.f))
 TPU_RTL    := $(addprefix $(TPU)/,$(shell grep '^rtl/' $(TPU)/tb/mt_top/files.f))
-SOC_RTL    := rtl/axil_master.sv rtl/axi4_master.sv rtl/athena_tpu_soc.sv
+SOC_RTL    := rtl/axil_master.sv rtl/axi4_master.sv rtl/axi_sram.sv rtl/athena_tpu_soc.sv
 RTL        := $(ATHENA_RTL) $(TPU_RTL) $(SOC_RTL)
 TB         := tb/axil_delay.sv tb/axi_ram.sv tb/tb_soc.sv
 VFLAGS     := --binary --timing -O3 -j 4 -Wno-fatal -Wno-lint -Wno-style --quiet --x-initial unique
 
-.PHONY: all test bridge memory-port lenet lenet-delay memory memory-delay matmul ordering ordering-delay matmul-delay matmul-m2 matmul-paper lint clean
+.PHONY: all test bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet lenet-delay memory memory-delay matmul ordering ordering-delay matmul-delay matmul-m2 matmul-paper lint clean
 all: test
-test: bridge memory-port lenet memory lenet-delay memory-delay matmul ordering matmul-delay ordering-delay matmul-m2 matmul-paper
+test: bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet memory lenet-delay memory-delay matmul ordering matmul-delay ordering-delay matmul-m2 matmul-paper
 
-# ---- simulators: <default>, _delay (random AXI waits), _m2 and _paper (other TPU variants)
+# ---- simulators: <default>, _delay (random AXI waits), _sram (on-chip external memory),
+#      _m2 and _paper (other TPU variants)
 SIM_FLAGS_delay := +define+SIM_AXI_DELAY
+SIM_FLAGS_sram  := +define+ONCHIP_RAM
 SIM_FLAGS_m2    := -GTPU_VARIANT=0
 SIM_FLAGS_paper := -GTPU_VARIANT=1
 $(BUILD)/soc_%/sim: $(RTL) $(TB)
@@ -37,6 +39,14 @@ $(BUILD)/bridge/sim: rtl/axil_master.sv tb/tb_axil_master.sv
 $(BUILD)/memory-port/sim: rtl/axi4_master.sv tb/axi_ram.sv tb/tb_axi4_master.sv
 	@mkdir -p $(@D)
 	verilator $(VFLAGS) --top-module tb_axi4_master -Mdir $(@D) $^ -o sim > $(@D)/build.log 2>&1 || { tail -30 $(@D)/build.log; exit 1; }
+
+$(BUILD)/memory-port-sram/sim: rtl/axi4_master.sv rtl/axi_sram.sv tb/tb_axi4_master.sv
+	@mkdir -p $(@D)
+	verilator $(VFLAGS) +define+ONCHIP_RAM --top-module tb_axi4_master -Mdir $(@D) $^ -o sim > $(@D)/build.log 2>&1 || { tail -30 $(@D)/build.log; exit 1; }
+
+$(BUILD)/sram/sim: rtl/axi_sram.sv tb/tb_axi_sram.sv
+	@mkdir -p $(@D)
+	verilator $(VFLAGS) --top-module tb_axi_sram -Mdir $(@D) $^ -o sim > $(@D)/build.log 2>&1 || { tail -30 $(@D)/build.log; exit 1; }
 
 # ---- programs
 $(BUILD)/lenet_data.h: scripts/make_lenet.py
@@ -64,6 +74,12 @@ bridge: $(BUILD)/bridge/sim
 	@$< $(SIM_ARGS) > $(BUILD)/bridge/log.txt; echo "== $@"; grep -v '^- ' $(BUILD)/bridge/log.txt; grep -q '^PASS' $(BUILD)/bridge/log.txt
 memory-port: $(BUILD)/memory-port/sim
 	@$< $(SIM_ARGS) > $(BUILD)/memory-port/log.txt; echo "== $@"; grep -v '^- ' $(BUILD)/memory-port/log.txt; grep -q '^PASS' $(BUILD)/memory-port/log.txt
+memory-port-sram sram: %: $(BUILD)/%/sim
+	@$< $(SIM_ARGS) > $(BUILD)/$@/log.txt; echo "== $@"; grep -v '^- ' $(BUILD)/$@/log.txt; grep -q '^PASS' $(BUILD)/$@/log.txt
+lenet-sram: $(BUILD)/soc_sram/sim $(BUILD)/lenet.mem
+	$(call run,soc_sram,lenet)
+memory-sram: $(BUILD)/soc_sram/sim $(BUILD)/memory.mem
+	$(call run,soc_sram,memory)
 lenet: $(BUILD)/soc_std/sim $(BUILD)/lenet.mem
 	$(call run,soc_std,lenet)
 lenet-delay: $(BUILD)/soc_delay/sim $(BUILD)/lenet.mem
