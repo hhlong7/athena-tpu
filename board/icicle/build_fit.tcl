@@ -111,8 +111,10 @@ foreach tool {SYNTHESIZE PLACEROUTE VERIFYTIMING} {
     organize_tool_files -tool $tool -file $sdc -module ${top}::work -input_type {constraint}
 }
 
+# OTTER_ASIC_SYNTH only skips Athena's power-up initial blocks and simulation checks.
+# Without it Synplify stops at the "static int" in REG_FILE.sv line 35.
 configure_tool -name {SYNTHESIZE} \
-    -params {SYNPLIFY_OPTIONS:set_option -hdl_define -set SYNTHESIS}
+    -params {SYNPLIFY_OPTIONS:set_option -hdl_define -set "SYNTHESIS OTTER_ASIC_SYNTH"}
 configure_tool -name {PLACEROUTE} \
     -params {TDPR:true} -params {REPAIR_MIN_DELAY:true} -params {MULTI_PASS_LAYOUT:false}
 configure_tool -name {VERIFYTIMING} \

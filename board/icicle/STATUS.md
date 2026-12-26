@@ -2,12 +2,18 @@
 
 Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGENT.md).
 
-**Now:** setup is finished. W1 (Athena) at 40 ns is running since 2026-12-25 23:10.
+**Now:** W1 (Athena) at 40 ns is running since 2026-12-25 23:11, second try. The first
+try stopped at a syntax error in synthesis. This one has compiled Athena without errors.
 
 **Blocked on:** nothing.
 
-**Needs from the Mac:** nothing. The W3 memory (`3031a6b`) has been read; W3 comes
-after W1 and W2.
+**Needs from the Mac** (not blocking): Synplify rejects `RV32IMACZ/rtl/core/REG_FILE.sv`
+line 35, `static int i = 0;` at the start of an unnamed `initial` block:
+`@E: CG285 REG_FILE.sv:35:4:35:9|Expecting statement`. Please write the loop as
+`for (int i = 0; ...)`, as `FP_REG_FILE.sv` does. Until then the build defines
+`OTTER_ASIC_SYNTH`, which skips that block, the other three power-up `initial` blocks
+(`FP_REG_FILE`, `BranchPredictor`, `ReorderBuffer`) and two simulation-only checks.
+`OTTER_ASIC` and `OTTER_L2` are not defined.
 
 **Needs from Long:** permission to install `pyyaml`, which `gen_regs.py` needs (W2 only).
 
@@ -36,6 +42,11 @@ after W1 and W2.
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-25 23:11: Started W1 at 40 ns again, with `OTTER_ASIC_SYNTH` defined. Compiling
+  passed; still running at 23:13.
+- 2026-12-25 23:10: W1 at 40 ns **failed** in synthesis, before any area or timing:
+  `@E: CG285 REG_FILE.sv:35:4:35:9|Expecting statement`, `1 syntax errors`. Log:
+  [reports/athena_40ns_failed1](reports/athena_40ns_failed1).
 - 2026-12-25 23:10: Started W1 at 40 ns.
 - 2026-12-25 23:10: Libero is installed and licensed. Ran `build_fit.tcl` on a tiny stand-in
   design (an 11-bit shift register and a 2048 x 32 ROM, not Athena). Synthesis, place
