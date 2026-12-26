@@ -1,0 +1,199 @@
+Timing Violation Report Max Delay Analysis
+
+SmartTime Version 2026.1
+Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)
+Date: Sat Dec 26 03:03:03 2026
+
+
+Design: fit_athena
+Family: PolarFireSoC
+Die: MPFS250T
+Package: FCVG484
+Temperature Range: 0 - 100 C
+Voltage Range: 1.0185 - 1.0815 V
+Speed Grade: STD
+Design State: Post-Layout
+Data source: Production
+Multi Corner Report Operating Conditions: slow_lv_lt,fast_hv_lt,slow_lv_ht
+
+
+Path 1
+  From: dut/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   dut/OTTER_LSU/ld.size[0]:SLn
+  Delay (ns):             16.579
+  Slack (ns):             -0.210
+  Arrival (ns):           20.291
+  Required (ns):          20.081
+  Operating Conditions: slow_lv_ht
+
+Path 2
+  From: dut/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   dut/OTTER_LSU/ld.addr[0]:SLn
+  Delay (ns):             16.580
+  Slack (ns):             -0.210
+  Arrival (ns):           20.292
+  Required (ns):          20.082
+  Operating Conditions: slow_lv_ht
+
+Path 3
+  From: dut/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   dut/OTTER_LSU/ld.addr[3]:SLn
+  Delay (ns):             16.532
+  Slack (ns):             -0.199
+  Arrival (ns):           20.244
+  Required (ns):          20.045
+  Operating Conditions: slow_lv_ht
+
+Path 4
+  From: dut/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   dut/OTTER_LSU/ld.tag[2]:SLn
+  Delay (ns):             16.528
+  Slack (ns):             -0.195
+  Arrival (ns):           20.240
+  Required (ns):          20.045
+  Operating Conditions: slow_lv_ht
+
+Path 5
+  From: dut/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   dut/OTTER_LSU/ld.addr[4]:SLn
+  Delay (ns):             16.528
+  Slack (ns):             -0.195
+  Arrival (ns):           20.240
+  Required (ns):          20.045
+  Operating Conditions: slow_lv_ht
+
+Path 6
+  From: dut/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   dut/OTTER_LSU/ld.tag[1]:SLn
+  Delay (ns):             16.500
+  Slack (ns):             -0.166
+  Arrival (ns):           20.212
+  Required (ns):          20.046
+  Operating Conditions: slow_lv_ht
+
+Path 7
+  From: dut/OTTER_LSU/MEMQ/slots[2].tag[0]:CLK
+  To:   dut/OTTER_LSU/ld.size[0]:SLn
+  Delay (ns):             16.452
+  Slack (ns):             -0.082
+  Arrival (ns):           20.163
+  Required (ns):          20.081
+  Operating Conditions: slow_lv_ht
+
+Path 8
+  From: dut/OTTER_LSU/MEMQ/slots[2].tag[0]:CLK
+  To:   dut/OTTER_LSU/ld.addr[0]:SLn
+  Delay (ns):             16.453
+  Slack (ns):             -0.082
+  Arrival (ns):           20.164
+  Required (ns):          20.082
+  Operating Conditions: slow_lv_ht
+
+Path 9
+  From: dut/OTTER_LSU/MEMQ/slots[2].tag[0]:CLK
+  To:   dut/OTTER_LSU/ld.addr[3]:SLn
+  Delay (ns):             16.405
+  Slack (ns):             -0.071
+  Arrival (ns):           20.116
+  Required (ns):          20.045
+  Operating Conditions: slow_lv_ht
+
+Path 10
+  From: dut/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   dut/OTTER_LSU/ld.addr_fast[17]:SLn
+  Delay (ns):             16.421
+  Slack (ns):             -0.069
+  Arrival (ns):           20.133
+  Required (ns):          20.064
+  Operating Conditions: slow_lv_ht
+
+Path 11
+  From: dut/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   dut/OTTER_LSU/ld.tag[0]:SLn
+  Delay (ns):             16.420
+  Slack (ns):             -0.068
+  Arrival (ns):           20.132
+  Required (ns):          20.064
+  Operating Conditions: slow_lv_ht
+
+Path 12
+  From: dut/OTTER_LSU/MEMQ/slots[2].tag[0]:CLK
+  To:   dut/OTTER_LSU/ld.tag[2]:SLn
+  Delay (ns):             16.401
+  Slack (ns):             -0.067
+  Arrival (ns):           20.112
+  Required (ns):          20.045
+  Operating Conditions: slow_lv_ht
+
+Path 13
+  From: dut/OTTER_LSU/MEMQ/slots[2].tag[0]:CLK
+  To:   dut/OTTER_LSU/ld.addr[4]:SLn
+  Delay (ns):             16.401
+  Slack (ns):             -0.067
+  Arrival (ns):           20.112
+  Required (ns):          20.045
+  Operating Conditions: slow_lv_ht
+
+Path 14
+  From: dut/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   dut/OTTER_LSU/ld.addr_fast[26]:SLn
+  Delay (ns):             16.416
+  Slack (ns):             -0.064
+  Arrival (ns):           20.128
+  Required (ns):          20.064
+  Operating Conditions: slow_lv_ht
+
+Path 15
+  From: dut/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   dut/OTTER_LSU/ld.addr_8_rep1:EN
+  Delay (ns):             16.347
+  Slack (ns):             -0.063
+  Arrival (ns):           20.059
+  Required (ns):          19.996
+  Operating Conditions: slow_lv_ht
+
+Path 16
+  From: dut/OTTER_ROB/head_rep[2]:CLK
+  To:   dut/OTTER_LSU/ld.size[0]:SLn
+  Delay (ns):             16.429
+  Slack (ns):             -0.059
+  Arrival (ns):           20.140
+  Required (ns):          20.081
+  Operating Conditions: slow_lv_ht
+
+Path 17
+  From: dut/OTTER_ROB/head_rep[2]:CLK
+  To:   dut/OTTER_LSU/ld.addr[0]:SLn
+  Delay (ns):             16.430
+  Slack (ns):             -0.059
+  Arrival (ns):           20.141
+  Required (ns):          20.082
+  Operating Conditions: slow_lv_ht
+
+Path 18
+  From: dut/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   dut/OTTER_LSU/ld.addr_14_rep1:EN
+  Delay (ns):             16.329
+  Slack (ns):             -0.050
+  Arrival (ns):           20.041
+  Required (ns):          19.991
+  Operating Conditions: slow_lv_ht
+
+Path 19
+  From: dut/OTTER_ROB/head_rep[2]:CLK
+  To:   dut/OTTER_LSU/ld.addr[3]:SLn
+  Delay (ns):             16.382
+  Slack (ns):             -0.048
+  Arrival (ns):           20.093
+  Required (ns):          20.045
+  Operating Conditions: slow_lv_ht
+
+Path 20
+  From: dut/OTTER_ROB/head_rep[2]:CLK
+  To:   dut/OTTER_LSU/ld.addr[4]:SLn
+  Delay (ns):             16.378
+  Slack (ns):             -0.044
+  Arrival (ns):           20.089
+  Required (ns):          20.045
+  Operating Conditions: slow_lv_ht
+

@@ -2,17 +2,17 @@
 
 Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGENT.md).
 
-**Now:** W1 (Athena) met 16.726 ns (59.8 MHz), the fastest target met so far. The fourth
-and last allowed run, at 16.523 ns (16.726 - 0.203), is running since 2026-12-26 02:08.
-W2 (chilliTPU) is ready to build and starts when W1 is done.
+**Now:** W1 (Athena) is done: the fastest target it met is **16.726 ns (59.8 MHz)**. The
+fourth and last allowed run, at 16.523 ns, missed by 0.210 ns. W2 (chilliTPU) at 20 ns is
+running since 2026-12-26 03:04, its first time in Libero.
 
 **Blocked on:** nothing.
 
 **Needs from the Mac:** nothing. Both changes in Athena `5636539` work in Synplify, in a
 small test of the two files alone (without `OTTER_ASIC_SYNTH`): `REG_FILE.sv` compiles, and
 all 64 LSRAM of two `imem` copies have contents that match the bank files by number of ones.
-All W1 runs stay on `c147adb`; `5636539` is pulled after them and checked in a full Athena
-synthesis then.
+All W1 runs used `c147adb`. `5636539` is pulled now, and is checked in the next full
+synthesis that contains Athena.
 
 **Needs from Long:** nothing.
 
@@ -23,13 +23,14 @@ synthesis then.
 | Libero version | 2026.1 (2026.1.0.17) |
 | Synplify version | Y-2026.03M, build 112R |
 | License accepts `MPFS250T` | yes: synthesis, place and route and timing ran on it |
-| Athena revision | `c147adb` (branch `ext-mem`) |
+| Athena revision | W1: `c147adb`; from now on `5636539` (branch `ext-mem`) |
 | chilliTPU revision | `e7b14b5`; `gen_regs.py` has been run |
 
 ## Results after place and route
 
 | Build | Target | Met? | Setup slack | Hold slack | 4LUT | Flip-flops | LSRAM | uSRAM | Math | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| W1 athena | 16.523 ns | **not met** | -0.210 ns | 0.066 ns | 75036 (29.52%) | 27877 (10.97%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_16.523ns](reports/athena_16.523ns/summary.txt) |
 | W1 athena | 16.726 ns | **met** | 0.203 ns | 0.064 ns | 75120 (29.55%) | 27877 (10.97%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_16.726ns](reports/athena_16.726ns/summary.txt) |
 | W1 athena | 17.677 ns | **met** | 0.951 ns | 0.061 ns | 75114 (29.55%) | 27877 (10.97%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_17.677ns](reports/athena_17.677ns/summary.txt) |
 | W1 athena | 40 ns | **met** | 22.323 ns | 0.059 ns | 74927 (29.48%) | 27742 (10.91%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_40ns](reports/athena_40ns/summary.txt) |
@@ -55,12 +56,17 @@ synthesis then.
   (`OTTER_IMEM/ram_2_1_ram_2_0_0`, `A_ADDR[4]`). 16.026 ns, of which 4.445 logic and 11.581
   routing. The five worst paths all go from the program counter to `OTTER_IMEM`. At
   17.677 ns and 40 ns the worst paths ended in the register `OTTER_LSU/out_q.value` instead, coming
-  from the reorder buffer's head pointer through the memory queue (`OTTER_LSU/MEMQ`).
+  from the reorder buffer's head pointer through the memory queue (`OTTER_LSU/MEMQ`). At
+  16.523 ns (not met) the worst paths go from the same head pointer to the `OTTER_LSU/ld`
+  register: 16.579 ns, of which 4.273 logic and 12.306 routing.
 
 ## Log
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-26 03:04: Started W2 at 20 ns.
+- 2026-12-26 03:04: W1 at 16.523 ns **not met**: setup slack -0.210 ns, hold slack 0.066 ns.
+  W1 is finished after four runs.
 - 2026-12-26 02:08: Started W1 at 16.523 ns.
 - 2026-12-26 02:08: W1 at 16.726 ns **met**: setup slack 0.203 ns, hold slack 0.064 ns.
 - 2026-12-26 00:53: Started W1 at 16.726 ns.
