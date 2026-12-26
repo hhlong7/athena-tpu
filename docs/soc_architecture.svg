@@ -1,33 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1424" width="2200" height="1424" font-family="Helvetica, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9Z"/></marker></defs><rect width="2200" height="1424" fill="#fff"/><rect x="270" y="58" width="200" height="268" fill="#fff" stroke="#000" stroke-width="2" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1716" width="2200" height="1716" font-family="Helvetica, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9Z"/></marker></defs><rect width="2200" height="1716" fill="#fff"/><rect x="270" y="58" width="200" height="268" fill="#fff" stroke="#000" stroke-width="2" />
 <rect x="287.40999999999997" y="68" width="165.18" height="27" fill="#e4e4e4" stroke="#000" stroke-width="1" />
 <text x="370" y="86" font-size="17" text-anchor="middle"  >ATHENA_TPU_SOC</text>
-<polyline points="225,128 270,128" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
-<text x="218" y="133" font-size="16" text-anchor="end"  >CLK</text>
-<polyline points="225,166 270,166" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
-<text x="218" y="171" font-size="16" text-anchor="end"  >RST</text>
-<polyline points="225,204 270,204" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
-<text x="218" y="209" font-size="16" text-anchor="end"  >IO_RDATA</text>
-<path d="M243 211L251 197" stroke="#000" stroke-width="1.5"/>
-<text x="247" y="195" font-size="13" text-anchor="middle"  >32</text>
-<polyline points="225,262 270,262" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
-<text x="218" y="267" font-size="16" text-anchor="end"  >M_AXI (in)</text>
-<path d="M270 119l14 9l-14 9" fill="none" stroke="#000" stroke-width="1.6"/>
-<polyline points="470,128 515,128" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
-<text x="522" y="133" font-size="16" text-anchor="start"  >IO_RD</text>
-<polyline points="470,158 515,158" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
-<text x="522" y="163" font-size="16" text-anchor="start"  >IO_WR</text>
-<polyline points="470,192 515,192" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
-<text x="522" y="197" font-size="16" text-anchor="start"  >IO_ADDR</text>
-<path d="M488 199L496 185" stroke="#000" stroke-width="1.5"/>
-<text x="492" y="183" font-size="13" text-anchor="middle"  >32</text>
-<polyline points="470,226 515,226" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
-<text x="522" y="231" font-size="16" text-anchor="start"  >IO_WDATA</text>
-<path d="M488 233L496 219" stroke="#000" stroke-width="1.5"/>
-<text x="492" y="217" font-size="13" text-anchor="middle"  >32</text>
-<polyline points="470,262 515,262" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
-<text x="522" y="267" font-size="16" text-anchor="start"  >M_AXI (out)</text>
-<polyline points="470,298 515,298" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
-<text x="522" y="303" font-size="16" text-anchor="start"  >BUS_ERROR</text>
+<polyline points="225,118 270,118" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="218" y="123" font-size="16" text-anchor="end"  >CLK</text>
+<polyline points="225,147 270,147" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="218" y="152" font-size="16" text-anchor="end"  >RST</text>
+<polyline points="225,176 270,176" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="218" y="181" font-size="16" text-anchor="end"  >HOLD</text>
+<polyline points="225,205 270,205" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="218" y="210" font-size="16" text-anchor="end"  >LOAD (in)</text>
+<polyline points="225,234 270,234" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="218" y="239" font-size="16" text-anchor="end"  >IO_RDATA</text>
+<path d="M243 241L251 227" stroke="#000" stroke-width="1.5"/>
+<text x="247" y="225" font-size="13" text-anchor="middle"  >32</text>
+<polyline points="225,263 270,263" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="218" y="268" font-size="16" text-anchor="end"  >M_AXI (in)</text>
+<path d="M270 109l14 9l-14 9" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="470,118 515,118" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="522" y="123" font-size="16" text-anchor="start"  >IO_RD</text>
+<polyline points="470,147 515,147" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="522" y="152" font-size="16" text-anchor="start"  >IO_WR</text>
+<polyline points="470,176 515,176" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="522" y="181" font-size="16" text-anchor="start"  >IO_ADDR</text>
+<path d="M488 183L496 169" stroke="#000" stroke-width="1.5"/>
+<text x="492" y="167" font-size="13" text-anchor="middle"  >32</text>
+<polyline points="470,205 515,205" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="522" y="210" font-size="16" text-anchor="start"  >IO_WDATA</text>
+<path d="M488 212L496 198" stroke="#000" stroke-width="1.5"/>
+<text x="492" y="196" font-size="13" text-anchor="middle"  >32</text>
+<polyline points="470,234 515,234" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="522" y="239" font-size="16" text-anchor="start"  >LOAD (out)</text>
+<polyline points="470,263 515,263" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="522" y="268" font-size="16" text-anchor="start"  >M_AXI (out)</text>
+<polyline points="470,292 515,292" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="522" y="297" font-size="16" text-anchor="start"  >BUS_ERROR</text>
 <rect x="680" y="58" width="330" height="268" fill="#fff" stroke="#000" stroke-width="2" />
 <text x="696" y="84" font-size="17" text-anchor="start" font-weight="bold" >address</text>
 <text x="818" y="84" font-size="17" text-anchor="start" font-weight="bold" >goes to</text>
@@ -43,8 +49,8 @@
 <text x="696" y="230" font-size="15" text-anchor="start"  style="font-family:Menlo,Courier,monospace">0x8000_0000</text>
 <text x="818" y="230" font-size="15" text-anchor="start"  >external memory</text>
 <polyline points="692,246 998,246" fill="none" stroke="#000" stroke-width="1.2" />
-<text x="696" y="270" font-size="14" text-anchor="start"  >CLK and RST reach every block.</text>
-<text x="696" y="290" font-size="14" text-anchor="start"  >chilliTPU gets RST inverted (rst_n).</text>
+<text x="696" y="270" font-size="14" text-anchor="start"  >CLK reaches every block. Resets: bottom left.</text>
+<text x="696" y="290" font-size="14" text-anchor="start"  >chilliTPU gets its reset inverted (rst_n).</text>
 <text x="696" y="310" font-size="14" text-anchor="start"  >AXI wires show the payload width.</text>
 <rect x="60" y="58" width="90" height="32" fill="#d2d2d2" stroke="#000" stroke-width="2" />
 <text x="105.0" y="80.0" font-size="17" text-anchor="middle"  >CLK</text>
@@ -248,14 +254,14 @@
 <polyline points="1010,1240 990,1240" fill="none" stroke="#000" stroke-width="1.7" />
 <path d="M990 1240L980 1229H886V1251H980Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
 <text x="930" y="1244" font-size="12" text-anchor="middle"  >IOBUS_READY</text>
-<polyline points="480,1340 1010,1340" fill="none" stroke="#000" stroke-width="1.7" />
-<text x="1003" y="1335" font-size="13" text-anchor="end"  >XMEM request: ADDR, WDATA, WSTRB, WE, BURST</text>
-<polyline points="1010,1366 480,1366" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
-<text x="1003" y="1361" font-size="13" text-anchor="end"  >XMEM reply: RDATA, RVALID, READY, IDLE</text>
-<path d="M536 1347L544 1333" stroke="#000" stroke-width="1.5"/>
-<text x="540" y="1331" font-size="13" text-anchor="middle"  >32</text>
-<path d="M536 1373L544 1359" stroke="#000" stroke-width="1.5"/>
-<text x="540" y="1357" font-size="13" text-anchor="middle"  >32</text>
+<polyline points="1010,1338 480,1338" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="776" y="1333" font-size="12" text-anchor="end"  >XMEM reply: RDATA, RVALID, READY, IDLE</text>
+<polyline points="480,1368 1010,1368" fill="none" stroke="#000" stroke-width="1.7" />
+<text x="776" y="1363" font-size="12" text-anchor="end"  >XMEM request: ADDR, WDATA, WSTRB, WE, BURST</text>
+<path d="M956 1345L964 1331" stroke="#000" stroke-width="1.5"/>
+<text x="960" y="1329" font-size="13" text-anchor="middle"  >32</text>
+<path d="M956 1375L964 1361" stroke="#000" stroke-width="1.5"/>
+<text x="960" y="1359" font-size="13" text-anchor="middle"  >32</text>
 <path d="M465 1360" />
 <rect x="1130" y="672" width="190" height="236" fill="#fff" stroke="#000" stroke-width="2" />
 <rect x="1182.06" y="742" width="85.88" height="49" fill="#e4e4e4" stroke="#000" stroke-width="1" />
@@ -388,15 +394,24 @@
 <text x="1497" y="853" font-size="14" text-anchor="start"  >R</text>
 <path d="M1381 855L1389 841" stroke="#000" stroke-width="1.5"/>
 <text x="1385" y="839" font-size="13" text-anchor="middle"  >32</text>
-<rect x="1130" y="1268" width="190" height="132" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1130" y="1268" width="190" height="152" fill="#fff" stroke="#000" stroke-width="2" />
 <rect x="1183.89" y="1276" width="82.22" height="47" fill="#e4e4e4" stroke="#000" stroke-width="1" />
 <text x="1225.0" y="1294" font-size="17" text-anchor="middle"  >AXI4_</text>
 <text x="1225.0" y="1314" font-size="17" text-anchor="middle"  >MASTER</text>
 <text x="1225.0" y="1341" font-size="13" text-anchor="middle"  >reads 1 or 8 words</text>
 <text x="1225.0" y="1358" font-size="13" text-anchor="middle"  >writes 1 word</text>
-<path d="M1130 1378l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
-<polyline points="1010,1340 1130,1340" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
-<polyline points="1130,1366 1010,1366" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M1130 1398l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1130,1338 1010,1338" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M1040 1352L1066 1366V1418L1040 1432Z" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1045" y="1375" font-size="14" text-anchor="start"  >0</text>
+<text x="1045" y="1419" font-size="14" text-anchor="start"  >1</text>
+<polyline points="1010,1368 1040,1368" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="1066,1392 1130,1392" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1088 1399L1096 1385" stroke="#000" stroke-width="1.5"/>
+<text x="1092" y="1383" font-size="13" text-anchor="middle"  >32</text>
+<polyline points="1053,1425 1053,1450" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M1053 1450L1063 1439H1110.6V1461H1063Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1085.8" y="1455" font-size="15" text-anchor="middle"  >hold</text>
 <text x="1500" y="1208" font-size="15" text-anchor="middle" font-weight="bold" >AXI4</text>
 <rect x="1720" y="1196" width="420" height="190" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="9 6"/>
 <rect x="1871.2" y="1212" width="117.6" height="30" fill="#e4e4e4" stroke="#000" stroke-width="1" />
@@ -429,7 +444,7 @@
 <text x="1727" y="1377" font-size="13" text-anchor="start"  >R</text>
 <path d="M1476 1378L1484 1366" stroke="#000" stroke-width="1.5"/>
 <text x="1490" y="1369" font-size="12" text-anchor="start"  >32</text>
-<path d="M1590 1222V1398" stroke="#000" stroke-width="2.4" stroke-dasharray="10 7"/>
+<path d="M1590 1222V1690" stroke="#000" stroke-width="2.4" stroke-dasharray="10 7"/>
 <text x="1580" y="1240" font-size="14" text-anchor="end"  >inside the SoC</text>
 <text x="1600" y="1240" font-size="14" text-anchor="start"  >outside</text>
 <text x="1580" y="1262" font-size="14" text-anchor="end"  >pins: m_axi_*</text>
@@ -592,4 +607,77 @@
 <polyline points="2012,1098 2040,1098" fill="none" stroke="#000" stroke-width="1.7" />
 <path d="M2040 1098L2050 1087H2138V1109H2050Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
 <text x="2093.0" y="1103" font-size="15" text-anchor="middle"  >buf_addr</text>
-<text x="50" y="1414" font-size="14" text-anchor="start"  >Signals between blocks follow athena_tpu_soc.sv. The insides of Athena and chilliTPU are simplified.</text></svg>
+<rect x="1130" y="1494" width="190" height="150" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1183.89" y="1502" width="82.22" height="47" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1225.0" y="1520" font-size="17" text-anchor="middle"  >LOAD</text>
+<text x="1225.0" y="1540" font-size="17" text-anchor="middle"  >DECODE</text>
+<text x="1225.0" y="1567" font-size="13" text-anchor="middle"  >addr[31] = 1:</text>
+<text x="1225.0" y="1584" font-size="13" text-anchor="middle"  >external memory</text>
+<text x="1225.0" y="1601" font-size="13" text-anchor="middle"  >addr[31:16] = 0:</text>
+<text x="1225.0" y="1618" font-size="13" text-anchor="middle"  >Athena, on-chip</text>
+<path d="M1130 1622l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<rect x="1720" y="1452" width="220" height="216" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="9 6"/>
+<rect x="1765.1" y="1500" width="129.8" height="28" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1830" y="1519" font-size="18" text-anchor="middle"  >SOC_LOADER</text>
+<text x="1830" y="1552" font-size="14" text-anchor="middle"  >4 bytes = 1 word</text>
+<text x="1830" y="1572" font-size="14" text-anchor="middle"  >reads back a CRC-32</text>
+<text x="1830" y="1592" font-size="14" text-anchor="middle"  >GO sets HOLD = 0</text>
+<rect x="2050" y="1500" width="110" height="120" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="2105" y="1536" font-size="16" text-anchor="middle" font-weight="bold" >LAPTOP</text>
+<text x="2105" y="1562" font-size="13" text-anchor="middle"  >icicle_run</text>
+<text x="2105" y="1578" font-size="13" text-anchor="middle"  >.py</text>
+<text x="2105" y="1604" font-size="13" text-anchor="middle"  >LeNet file</text>
+<polyline points="2050,1540 1940,1540" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1995" y="1532" font-size="12" text-anchor="middle"  >UART_RXD</text>
+<polyline points="1940,1582 2050,1582" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1995" y="1574" font-size="12" text-anchor="middle"  >UART_TXD</text>
+<text x="1995" y="1614" font-size="13" text-anchor="middle"  >over USB</text>
+<rect x="1360" y="1458" width="80" height="32" fill="#d2d2d2" stroke="#000" stroke-width="2" />
+<text x="1400.0" y="1480.0" font-size="17" text-anchor="middle"  >HOLD</text>
+<polyline points="1720,1474 1440,1474" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="1720,1538 1320,1538" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1696 1545L1704 1531" stroke="#000" stroke-width="1.5"/>
+<text x="1700" y="1529" font-size="13" text-anchor="middle"  >32</text>
+<text x="1332" y="1532" font-size="13" text-anchor="start"  >LOAD_REQ, WE, ADDR, WDATA</text>
+<polyline points="1320,1594 1720,1594" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1696 1601L1704 1587" stroke="#000" stroke-width="1.5"/>
+<text x="1700" y="1585" font-size="13" text-anchor="middle"  >32</text>
+<text x="1332" y="1588" font-size="13" text-anchor="start"  >LOAD_READY, RVALID, RDATA</text>
+<text x="1580" y="1682" font-size="14" text-anchor="end"  >pins: hold, load_*</text>
+<text x="1600" y="1682" font-size="14" text-anchor="start"  >in icicle_top</text>
+<polyline points="1130,1518 1022,1518 1022,1412 1040,1412" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1086 1525L1094 1511" stroke="#000" stroke-width="1.5"/>
+<text x="1090" y="1509" font-size="13" text-anchor="middle"  >32</text>
+<text x="1016" y="1470" font-size="13" text-anchor="end"  >to external</text>
+<text x="1016" y="1486" font-size="13" text-anchor="end"  >memory</text>
+<circle cx="1117" cy="1338" r="4.2"/>
+<polyline points="1117,1338 1117,1548 1130,1548" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="1130,1580 840,1580 840,1318" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1086 1587L1094 1573" stroke="#000" stroke-width="1.5"/>
+<text x="1090" y="1571" font-size="13" text-anchor="middle"  >32</text>
+<text x="852" y="1572" font-size="13" text-anchor="start"  >Athena LOAD_WE, RE, ADDR, DATA</text>
+<polyline points="800,1318 800,1620 1130,1620" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1086 1627L1094 1613" stroke="#000" stroke-width="1.5"/>
+<text x="1090" y="1611" font-size="13" text-anchor="middle"  >32</text>
+<text x="852" y="1612" font-size="13" text-anchor="start"  >Athena LOAD_RDATA</text>
+<text x="820" y="1311" font-size="12" text-anchor="middle"  >LOAD port</text>
+<rect x="50" y="1440" width="700" height="228" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="103.705" y="1450" width="92.59" height="27" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="150" y="1468" font-size="17" text-anchor="middle"  >LOADING</text>
+<text x="68" y="1504" font-size="14" text-anchor="start"  >1.  HOLD = 1: Athena and chilliTPU wait in reset, and the loader owns both memories.</text>
+<text x="68" y="1527" font-size="14" text-anchor="start"  >2.  Program code goes to the 64 KB memory; weights and digits go to AXI_SRAM.</text>
+<text x="68" y="1550" font-size="14" text-anchor="start"  >3.  The laptop checks a CRC-32 of both. Then HOLD = 0 and LeNet starts.</text>
+<polyline points="62,1566 738,1566" fill="none" stroke="#000" stroke-width="1.2" />
+<rect x="68" y="1578" width="70" height="28" fill="#d2d2d2" stroke="#000" stroke-width="2" />
+<text x="103.0" y="1598.0" font-size="17" text-anchor="middle"  >RST</text>
+<path d="M80.4 1625H128L138 1636L128 1647H80.4Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="105.2" y="1641" font-size="15" text-anchor="middle"  >hold</text>
+<path d="M176 1584Q196 1614 176 1644Q222 1644 240 1614Q222 1584 176 1584Z" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="138,1592 158,1592 158,1602 184,1602" fill="none" stroke="#000" stroke-width="1.7" />
+<polyline points="138,1636 158,1636 158,1626 184,1626" fill="none" stroke="#000" stroke-width="1.7" />
+<polyline points="240,1614 262,1614" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M262 1614L272 1603H344.8V1625H272Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="307.4" y="1619" font-size="15" text-anchor="middle"  >run_rst</text>
+<text x="366" y="1610" font-size="14" text-anchor="start"  >resets Athena, AXIL_MASTER and chilliTPU.</text>
+<text x="366" y="1630" font-size="14" text-anchor="start"  >The memory port, AXI_SRAM and the loader get RST only.</text>
+<text x="50" y="1700" font-size="14" text-anchor="start"  >Signals between blocks follow athena_tpu_soc.sv. The insides of Athena and chilliTPU are simplified.</text></svg>
