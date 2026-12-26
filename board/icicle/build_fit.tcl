@@ -99,6 +99,15 @@ foreach f $sources { create_links -hdl_source $f }
 build_design_hierarchy
 set_root -module ${top}::work
 
+# Libero leaves out a package that is only used as "dnn_pkg::NAME" and never imported,
+# as in chilliTPU, so give synthesis the whole list in its own order. Athena does not
+# need this and keeps Libero's order, so that its runs stay comparable.
+if {$build ne "athena"} {
+    set args {}
+    foreach f $sources { lappend args -file $f }
+    organize_sources {*}$args -mode new -module ${top}::work -tool synthesis -use_default false
+}
+
 # $readmemh looks in the folder synthesis runs in.
 if {$build ne "tpu"} {
     prepare_mem [file join $athena board zybo coremark.mem] [file join $project synthesis]

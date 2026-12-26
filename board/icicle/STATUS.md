@@ -4,7 +4,7 @@ Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGEN
 
 **Now:** W1 (Athena) is done: the fastest target it met is **16.726 ns (59.8 MHz)**. The
 fourth and last allowed run, at 16.523 ns, missed by 0.210 ns. W2 (chilliTPU) at 20 ns is
-running since 2026-12-26 03:04, its first time in Libero.
+running since 2026-12-26 03:06. A first try stopped at once because of the build script.
 
 **Blocked on:** nothing.
 
@@ -64,6 +64,12 @@ synthesis that contains Athena.
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-26 03:06: Started W2 at 20 ns again. Compiling passed this time.
+- 2026-12-26 03:04: W2 at 20 ns **failed** in synthesis, before any area or timing: 13 errors
+  like `@E: CG906 accum_mem.sv:34:23:34:29|Reference to unknown variable COLS`. Libero had
+  left `dnn_pkg.sv` out, because chilliTPU uses it as `dnn_pkg::NAME` and never imports it.
+  `build_fit.tcl` now gives synthesis the whole list in the order of chilliTPU's `files.f`.
+  No RTL change is needed. Log: [reports/tpu_20ns_failed1](reports/tpu_20ns_failed1).
 - 2026-12-26 03:04: Started W2 at 20 ns.
 - 2026-12-26 03:04: W1 at 16.523 ns **not met**: setup slack -0.210 ns, hold slack 0.066 ns.
   W1 is finished after four runs.
