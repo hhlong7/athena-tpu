@@ -1,0 +1,80 @@
+SmartTime Version 2026.1.0.17
+Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)
+Date: Sat Dec 26 04:35:08 2026 
+ Design              fit_soc            
+ Family              PolarFireSoC       
+ Die                 MPFS250T           
+ Package             FCVG484            
+ Temperature Range   0 - 100 C          
+ Voltage Range       1.0185 - 1.0815 V  
+ Speed Grade         STD                
+
+
+
+Coverage Summary
+
++---------------+---------------+---------------+---------------+
+| Type of check | Constrained   | UnConstrained | Total         |
++---------------+---------------+---------------+---------------+
+| Setup         |        112174 |             1 |        112175 |
+| Recovery      |             3 |             0 |             3 |
+| Output Setup  |             0 |             1 |             1 |
+| Total Setup   |        112177 |             2 |        112179 |
++---------------+---------------+---------------+---------------+
+| Hold          |        112174 |             1 |        112175 |
+| Removal       |             3 |             0 |             3 |
+| Output Hold   |             0 |             1 |             1 |
+| Total Hold    |        112177 |             2 |        112179 |
++---------------+---------------+---------------+---------------+
+
+Clock domain: clk
+
++---------------+---------------+---------------+---------------+
+| Type of check | Constrained   | UnConstrained | Total         |
++---------------+---------------+---------------+---------------+
+| Setup         |        112174 |             1 |        112175 |
+| Recovery      |             3 |             0 |             3 |
+| Output Setup  |             0 |             1 |             1 |
+| Total Setup   |        112177 |             2 |        112179 |
++---------------+---------------+---------------+---------------+
+| Hold          |        112174 |             1 |        112175 |
+| Removal       |             3 |             0 |             3 |
+| Output Hold   |             0 |             1 |             1 |
+| Total Hold    |        112177 |             2 |        112179 |
++---------------+---------------+---------------+---------------+
+
+Enhancement Suggestions
+
+ - Max input delay constraint missing on port:
+   si
+
+ - Min input delay constraint missing on port:
+   si
+
+
+ - Max output delay constraint missing on port:
+   so
+
+ - Min output delay constraint missing on port:
+   so
+
+
+ - Setup unconstrained for the following pin:
+   in_q[0]:D
+
+ - Hold unconstrained for the following pin:
+   in_q[0]:D
+
+
+
+Input to Output
++---------------+---------------+---------------+---------------+
+| Type of check | Constrained   | UnConstrained | Total         |
++---------------+---------------+---------------+---------------+
+| Output Setup  |             0 |             0 |             0 |
++---------------+---------------+---------------+---------------+
+| Output Hold   |             0 |             0 |             0 |
++---------------+---------------+---------------+---------------+
+
+
+

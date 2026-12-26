@@ -1,0 +1,61 @@
+Build:     soc_16.726ns
+Libero:    2026.1.0.17
+Synplify:  Synplify Pro (R) Y-2026.03M, Build 112R, May 25 2026
+Revisions: Athena 5636539, chilliTPU e7b14b5, athena-tpu b34bfcc
+
+Clock target: 16.726 ns
+Result: MET
+Worst setup slack: 1.385 ns (slow_lv_ht)
+Worst hold slack:  0.029 ns (slow_lv_lt)
+Slack per corner (setup / hold, ns):
+  slow_lv_ht: 1.385 / 0.029
+  slow_lv_lt: 2.706 / 0.029
+  fast_hv_lt: 7.974 / 0.031
+
+Resource      Used    Total  Percent
+4LUT        114071   254196    44.88
+DFF          59352   254196    23.35
+LSRAM          388      812    47.78
+uSRAM          281     2352    11.95
+Math           176      784    22.45
+
+Five worst setup paths (ns):
+  1. dut/CPU/pc_out[6]:CLK -> dut/CPU/pc_out[14]:D
+     slack 1.385, delay 15.248 = logic 4.449 + routing 10.799
+  2. dut/CPU/OTTER_ROB/head_rep_Z[2]:CLK -> dut/CPU/OTTER_LSU/ld.addr_fast[8]:SLn
+     slack 1.472, delay 15.012 = logic 3.906 + routing 11.106
+  3. dut/CPU/OTTER_ROB/head_rep_Z[2]:CLK -> dut/CPU/OTTER_LSU/ld.addr_fast[14]:SLn
+     slack 1.472, delay 15.011 = logic 3.906 + routing 11.105
+  4. dut/CPU/OTTER_ROB/head_rep_Z[2]:CLK -> dut/CPU/OTTER_LSU/ld.addr[31]:SLn
+     slack 1.472, delay 15.011 = logic 3.906 + routing 11.105
+  5. dut/CPU/OTTER_ROB/head_rep_Z[2]:CLK -> dut/CPU/OTTER_LSU/ld.addr[14]:SLn
+     slack 1.473, delay 15.011 = logic 3.906 + routing 11.105
+
+Synthesis warnings: 857
+  BN132: 293, first: "c:\fpga\chillitpu\rtl\skew_buf.sv":56:2:56:10|Removing sequential instance dut.TPU.g_mt.u_core.g_tenant[1].u_skew.valid_delay[3][0] because it is equivalent to instance dut.TPU.g_mt.u_core.g_tenant[1].u_skew.valid_delay[2][0]. To
+  FX107: 200, first: "c:\fpga\athena-tpu\rtl\axi_sram.sv":95:4:95:12|RAM mem[31:24] (in view: work.axi_sram(verilog)) does not have a read/write conflict check. Possible simulation mismatch. To resolve a read/write conflict, either set syn_ramstyle = 
+  CL169: 100, first: "C:\fpga\RV32IMACZ\rtl\mem\cache_tags.sv":114:12:114:20|Pruning unused register g_plru.node[31:0]. Make sure that there are no unused intermediate registers.
+  CG100: 72, first: "C:\fpga\build\soc_16.726ns\component\syn_comps.v":21:13:21:25|User defined pragma syn_black_box detected
+  CL279: 44, first: "C:\fpga\RV32IMACZ\rtl\core\BranchPredictor.sv":135:4:135:12|Pruning register bits 4 to 1 of btb_pc[0][31:0]. If this is not the intended behavior, drive the inputs with valid values, or inputs from the top level.
+  CG1336: 40, first: "C:\fpga\RV32IMACZ\rtl\mem\imem.sv":129:19:129:37|Reversed range for array ram
+  CL246: 36, first: "C:\fpga\athena-tpu\rtl\axi_sram.sv":28:24:28:29|Input port bits 1 to 0 of awaddr[31:0] are unused. Assign logic for all port bits or change the input port size.
+  CL260: 24, first: "C:\fpga\RV32IMACZ\rtl\core\BranchPredictor.sv":135:4:135:12|Pruning register bit 1 of btb_pc[2][31:0]. If this is not the intended behavior, drive the input with valid values, or an input from the top level.
+  CL271: 21, first: "C:\fpga\RV32IMACZ\rtl\exec\IntMultiplier.sv":47:4:47:12|Pruning unused bits 65 to 64 of s2_product[65:0]. If this is not the intended behavior, drive the inputs with valid values, or inputs from the top level.
+  CL247: 14, first: "C:\fpga\RV32IMACZ\rtl\core\CSR_FILE.sv":47:23:47:29|Input port bit 0 of trap_pc[31:0] is unused
+  CG532: 9, first: "C:\fpga\RV32IMACZ\rtl\mem\imem.sv":123:4:123:10|Within an initial block, only Verilog force statements and memory initialization statements and initialization of entire variable are recognized, and all other content is ignored. S
+  BN114: 2, first: |Removing instance CP_fanout_cell_fit_soc_verilog_inst (in view: work.mt_top_Z3_acp(verilog)) because it does not drive other instances.
+  CL265: 2, first: "C:\fpga\RV32IMACZ\rtl\exec\IntDivider.sv":51:4:51:12|Removing unused bit 32 of rem_q[32:0]. Either assign all bits or reduce the width of the signal.
+
+Searched for in the synthesis warnings, Microchip's cell library left out (count, first few):
+  latches: 0
+  black boxes: 0
+  undriven nets: 0
+  ignored initial: 9
+    CG532 "C:\fpga\RV32IMACZ\rtl\mem\imem.sv":123:4:123:10|Within an initial block, only Verilog force statements and memory initialization statements and initialization 
+    CG532 "C:\fpga\RV32IMACZ\rtl\mem\imem.sv":123:4:123:10|Within an initial block, only Verilog force statements and memory initialization statements and initialization 
+    CG532 "C:\fpga\RV32IMACZ\rtl\mem\imem.sv":123:4:123:10|Within an initial block, only Verilog force statements and memory initialization statements and initialization 
+  combinational loops: 0
+  RAMs turned into registers: 2
+    CL246 "C:\fpga\athena-tpu\rtl\axi_sram.sv":28:24:28:29|Input port bits 1 to 0 of awaddr[31:0] are unused. Assign logic for all port bits or change the input port size
+    CL246 "C:\fpga\athena-tpu\rtl\axi_sram.sv":42:24:42:29|Input port bits 1 to 0 of araddr[31:0] are unused. Assign logic for all port bits or change the input port size
+  timing tool on loops: No combinational loops were detected in the design.

@@ -2,17 +2,16 @@
 
 Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGENT.md).
 
-**Now:** W1 and W2 are done. Fastest targets met: Athena **16.726 ns (59.8 MHz)**, chilliTPU
-**8.245 ns (121.3 MHz)**. W3 (both, with 256 KB of on-chip memory) at 16.726 ns, the slower
-of the two, is running since 2026-12-26 03:38. It uses Athena `5636539`.
+**Now:** W1, W2 and W3 are done. Fastest targets met: Athena **16.726 ns (59.8 MHz)**,
+chilliTPU **8.245 ns (121.3 MHz)**, both together with 256 KB of on-chip memory
+**16.726 ns (59.8 MHz)**, one run, with 1.385 ns of setup slack. All of these are for the
+chip `MPFS250T`. Next: the board build (section 6), for the kit's own chip, `MPFS250T_ES`.
 
 **Blocked on:** nothing.
 
-**Needs from the Mac:** nothing. Both changes in Athena `5636539` work in Synplify, in a
-small test of the two files alone (without `OTTER_ASIC_SYNTH`): `REG_FILE.sv` compiles, and
-all 64 LSRAM of two `imem` copies have contents that match the bank files by number of ones.
-All W1 runs used `c147adb`. `5636539` is pulled now, and is checked in the next full
-synthesis that contains Athena.
+**Needs from the Mac:** nothing. Both changes in Athena `5636539` also work in the full
+synthesis of W3: `REG_FILE.sv` compiles, and all 64 LSRAM of the instruction memory have
+contents.
 
 **Needs from Long:** nothing.
 
@@ -30,6 +29,7 @@ synthesis that contains Athena.
 
 | Build | Target | Met? | Setup slack | Hold slack | 4LUT | Flip-flops | LSRAM | uSRAM | Math | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| W3 soc | 16.726 ns | **met** | 1.385 ns | 0.029 ns | 114071 (44.88%) | 59352 (23.35%) | 388 (47.78%) | 281 (11.95%) | 176 (22.45%) | [soc_16.726ns](reports/soc_16.726ns/summary.txt) |
 | W2 tpu | 8.245 ns | **met** | 0.221 ns | 0.028 ns | 33555 (13.20%) | 26892 (10.58%) | 164 (20.20%) | 130 (5.53%) | 168 (21.43%) | [tpu_8.245ns](reports/tpu_8.245ns/summary.txt) |
 | W2 tpu | 8.178 ns | **not met** | -0.067 ns | 0.041 ns | 33664 (13.24%) | 26899 (10.58%) | 164 (20.20%) | 130 (5.53%) | 168 (21.43%) | [tpu_8.178ns](reports/tpu_8.178ns/summary.txt) |
 | W2 tpu | 20 ns | **met** | 11.822 ns | 0.035 ns | 33193 (13.06%) | 26842 (10.56%) | 164 (20.20%) | 130 (5.53%) | 168 (21.43%) | [tpu_20ns](reports/tpu_20ns/summary.txt) |
@@ -40,12 +40,16 @@ synthesis that contains Athena.
 
 ## Questions to answer
 
-- Do both designs fit together? By their sum, yes. **This is a sum of two separate builds,
-  not a build of both**, and it leaves out W3's on-chip memory. Athena at 16.726 ns plus
-  chilliTPU at 8.245 ns: 4LUT 108675 (42.75%), flip-flops 54769 (21.55%), LSRAM 260 (32.02%),
-  uSRAM 281 (11.95%), Math 176 (22.45%).
-- Does Libero keep `$readmemh` contents? **Only partly**, going by the netlist from
-  synthesis (`fit_athena.vm`) of the 40 ns run:
+- Do both designs fit together? **Yes**, built together in W3 with the 256 KB on-chip memory
+  `axi_sram`: 4LUT 44.88%, flip-flops 23.35%, LSRAM 47.78%, uSRAM 11.95%, Math 22.45% of
+  `MPFS250T`. `axi_sram` became 128 LSRAM.
+- Which path limits both together? From one bit of the program counter to another
+  (`CPU/pc_out[6]` to `CPU/pc_out[14]`): 15.248 ns, of which 4.449 logic and 10.799 routing.
+  It is inside Athena, as are the next four.
+- Does Libero keep `$readmemh` contents? **Yes since Athena `5636539`**: in the netlist of W3
+  all 64 LSRAM of the instruction memory and all 32 of the data memory have `INIT` values.
+  With `c147adb` **only partly**, going by the netlist from synthesis (`fit_athena.vm`) of
+  the W1 run at 40 ns:
   - Data memory (`otter_memory_v1_07.sv`, 32 LSRAM): kept. Every block has `INIT` values,
     and the number of ones in each bit column equals that of `Test_All.mem`.
   - Instruction memory (`imem.sv`, 64 LSRAM: `OTTER_IMEM` and `OTTER_IMEM_PREFETCH`):
@@ -73,6 +77,11 @@ synthesis that contains Athena.
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-26 06:07: W3 at 16.726 ns **met**: setup slack 1.385 ns, hold slack 0.029 ns.
+  Synthesis 6 min, place and route 43 min, timing reports 98 min (another Libero run was
+  going on for part of that). No latches, black boxes, undriven nets or combinational loops
+  were reported. Synplify gives 200 `FX107` warnings, the first for `axi_sram`: a RAM has no
+  check for reading and writing the same address in one cycle.
 - 2026-12-26 03:38: Started W3 at 16.726 ns.
 - 2026-12-26 03:38: W2 at 8.245 ns **met**: setup slack 0.221 ns, hold slack 0.028 ns. W2 is
   finished after three runs. The fourth would have been at 8.024 ns, below the 8.178 ns

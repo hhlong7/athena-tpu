@@ -1,0 +1,583 @@
+Timing Report Min Delay Analysis
+
+SmartTime Version 2026.1
+Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)
+Date: Sat Dec 26 05:07:56 2026
+
+
+Design: fit_soc
+Family: PolarFireSoC
+Die: MPFS250T
+Package: FCVG484
+Temperature Range: 0 - 100 C
+Voltage Range: 1.0185 - 1.0815 V
+Speed Grade: STD
+Design State: Post-Layout
+Data source: Production
+Operating Conditions: fast_hv_lt
+
+
+-----------------------------------------------------
+SUMMARY
+
+Clock Domain:               clk
+Required Period (ns):       16.726
+Required Frequency (MHz):   59.787
+External Hold (ns):         0.549
+Min Clock-To-Out (ns):      5.252
+
+                            Input to Output
+Min Delay (ns):             N/A
+
+END SUMMARY
+-----------------------------------------------------
+
+Clock Domain clk
+
+SET Register to Register
+
+Path 1
+  From: dut/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[3].pe_inst/psum_out[1]:CLK
+  To:   dut/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[0][0][1]:D
+  Delay (ns):              0.178
+  Slack (ns):              0.031
+  Arrival (ns):            2.248
+  Required (ns):           2.217
+  Hold (ns):               0.062
+
+Path 2
+  From: dut/TPU/u_bus/wr_data_Z[17]:CLK
+  To:   dut/TPU/fields[0].work[17]:D
+  Delay (ns):              0.184
+  Slack (ns):              0.038
+  Arrival (ns):            2.253
+  Required (ns):           2.215
+  Hold (ns):               0.062
+
+Path 3
+  From: dut/CPU/OTTER_LSU/at_addr[4]:CLK
+  To:   dut/CPU/OTTER_LSU/atomic_commit_addr_Z[4]:D
+  Delay (ns):              0.182
+  Slack (ns):              0.039
+  Arrival (ns):            2.218
+  Required (ns):           2.179
+  Hold (ns):               0.062
+
+Path 4
+  From: dut/TPU/g_mt.u_core/u_array/row_loop[10].col_loop[2].pe_inst/w_shadow_2[2]:CLK
+  To:   dut/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[2].pe_inst/w_shadow[2]:D
+  Delay (ns):              0.185
+  Slack (ns):              0.039
+  Arrival (ns):            2.261
+  Required (ns):           2.222
+  Hold (ns):               0.062
+
+Path 5
+  From: dut/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[3].pe_inst/psum_out[14]:CLK
+  To:   dut/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[0][0][14]:D
+  Delay (ns):              0.183
+  Slack (ns):              0.039
+  Arrival (ns):            2.253
+  Required (ns):           2.214
+  Hold (ns):               0.062
+
+
+Expanded Path 1
+  From: dut/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[3].pe_inst/psum_out[1]:CLK
+  To: dut/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[0][0][1]:D
+  data arrival time                                   2.248
+  data required time                         -        2.217
+  slack                                               0.031
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     0.833          cell: ADLIB:IOPAD_IN
+  0.833                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.157          net: clk_ibuf/YIN
+  0.990                        clk_cZ/U0_IOBA:A (r)
+               +     0.109          cell: ADLIB:ICB_CLKINT
+  1.099                        clk_cZ/U0_IOBA:Y (r)
+               +     0.277          net: clk_ibuf_Z
+  1.376                        clk_cZ:A (r)
+               +     0.100          cell: ADLIB:GB
+  1.476                        clk_cZ:Y (r)
+               +     0.262          net: clk_cZ/U0_Y
+  1.738                        clk_cZ/U0_RGB1_RGB5:A (r)
+               +     0.035          cell: ADLIB:RGB
+  1.773                        clk_cZ/U0_RGB1_RGB5:Y (f)
+               +     0.297          net: clk_cZ/U0_RGB1_RGB5_rgb_net_1
+  2.070                        dut/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[3].pe_inst/psum_out[1]:CLK (r)
+               +     0.069          cell: ADLIB:SLE
+  2.139                        dut/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[3].pe_inst/psum_out[1]:Q (f)
+               +     0.109          net: dut/TPU/g_mt.u_core/psum[257]
+  2.248                        dut/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[0][0][1]:D (f)
+                                    
+  2.248                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     0.960          cell: ADLIB:IOPAD_IN
+  0.960                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.173          net: clk_ibuf/YIN
+  1.133                        clk_cZ/U0_IOBA:A (r)
+               +     0.126          cell: ADLIB:ICB_CLKINT
+  1.259                        clk_cZ/U0_IOBA:Y (r)
+               +     0.304          net: clk_ibuf_Z
+  1.563                        clk_cZ:A (r)
+               +     0.110          cell: ADLIB:GB
+  1.673                        clk_cZ:Y (r)
+               +     0.291          net: clk_cZ/U0_Y
+  1.964                        clk_cZ/U0_RGB1_RGB2:A (r)
+               +     0.039          cell: ADLIB:RGB
+  2.003                        clk_cZ/U0_RGB1_RGB2:Y (f)
+               +     0.354          net: clk_cZ/U0_RGB1_RGB2_rgb_net_1
+  2.357                        dut/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[0][0][1]:CLK (r)
+               +    -0.202          
+  2.155                        clock reconvergence pessimism
+               +     0.062          Library hold time: ADLIB:SLE
+  2.217                        dut/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[0][0][1]:D
+                                    
+  2.217                        data required time
+
+
+
+Expanded Path 2
+  From: dut/TPU/u_bus/wr_data_Z[17]:CLK
+  To: dut/TPU/fields[0].work[17]:D
+  data arrival time                                   2.253
+  data required time                         -        2.215
+  slack                                               0.038
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     0.833          cell: ADLIB:IOPAD_IN
+  0.833                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.157          net: clk_ibuf/YIN
+  0.990                        clk_cZ/U0_IOBA:A (r)
+               +     0.109          cell: ADLIB:ICB_CLKINT
+  1.099                        clk_cZ/U0_IOBA:Y (r)
+               +     0.277          net: clk_ibuf_Z
+  1.376                        clk_cZ/U0_GB0:A (r)
+               +     0.100          cell: ADLIB:GB
+  1.476                        clk_cZ/U0_GB0:Y (r)
+               +     0.253          net: clk_cZ/U0_gbs_1
+  1.729                        clk_cZ/U0_RGB1_RGB15:A (r)
+               +     0.035          cell: ADLIB:RGB
+  1.764                        clk_cZ/U0_RGB1_RGB15:Y (f)
+               +     0.305          net: clk_cZ/U0_RGB1_RGB15_rgb_net_1
+  2.069                        dut/TPU/u_bus/wr_data_Z[17]:CLK (r)
+               +     0.069          cell: ADLIB:SLE
+  2.138                        dut/TPU/u_bus/wr_data_Z[17]:Q (f)
+               +     0.115          net: dut/TPU/wr_data[17]
+  2.253                        dut/TPU/fields[0].work[17]:D (f)
+                                    
+  2.253                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     0.960          cell: ADLIB:IOPAD_IN
+  0.960                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.173          net: clk_ibuf/YIN
+  1.133                        clk_cZ/U0_IOBA:A (r)
+               +     0.126          cell: ADLIB:ICB_CLKINT
+  1.259                        clk_cZ/U0_IOBA:Y (r)
+               +     0.304          net: clk_ibuf_Z
+  1.563                        clk_cZ/U0_GB0:A (r)
+               +     0.110          cell: ADLIB:GB
+  1.673                        clk_cZ/U0_GB0:Y (r)
+               +     0.280          net: clk_cZ/U0_gbs_1
+  1.953                        clk_cZ/U0_RGB1_RGB12:A (r)
+               +     0.039          cell: ADLIB:RGB
+  1.992                        clk_cZ/U0_RGB1_RGB12:Y (f)
+               +     0.362          net: clk_cZ/U0_RGB1_RGB12_rgb_net_1
+  2.354                        dut/TPU/fields[0].work[17]:CLK (r)
+               +    -0.201          
+  2.153                        clock reconvergence pessimism
+               +     0.062          Library hold time: ADLIB:SLE
+  2.215                        dut/TPU/fields[0].work[17]:D
+                                    
+  2.215                        data required time
+
+
+
+Expanded Path 3
+  From: dut/CPU/OTTER_LSU/at_addr[4]:CLK
+  To: dut/CPU/OTTER_LSU/atomic_commit_addr_Z[4]:D
+  data arrival time                                   2.218
+  data required time                         -        2.179
+  slack                                               0.039
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     0.833          cell: ADLIB:IOPAD_IN
+  0.833                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.157          net: clk_ibuf/YIN
+  0.990                        clk_cZ/U0_IOBA:A (r)
+               +     0.109          cell: ADLIB:ICB_CLKINT
+  1.099                        clk_cZ/U0_IOBA:Y (r)
+               +     0.277          net: clk_ibuf_Z
+  1.376                        clk_cZ/U0_GB0:A (r)
+               +     0.100          cell: ADLIB:GB
+  1.476                        clk_cZ/U0_GB0:Y (r)
+               +     0.250          net: clk_cZ/U0_gbs_1
+  1.726                        clk_cZ/U0_RGB1_RGB19:A (r)
+               +     0.035          cell: ADLIB:RGB
+  1.761                        clk_cZ/U0_RGB1_RGB19:Y (f)
+               +     0.275          net: clk_cZ/U0_RGB1_RGB19_rgb_net_1
+  2.036                        dut/CPU/OTTER_LSU/at_addr[4]:CLK (r)
+               +     0.069          cell: ADLIB:SLE
+  2.105                        dut/CPU/OTTER_LSU/at_addr[4]:Q (f)
+               +     0.113          net: dut/CPU/OTTER_LSU/at_addr_Z[4]
+  2.218                        dut/CPU/OTTER_LSU/atomic_commit_addr_Z[4]:D (f)
+                                    
+  2.218                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     0.960          cell: ADLIB:IOPAD_IN
+  0.960                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.173          net: clk_ibuf/YIN
+  1.133                        clk_cZ/U0_IOBA:A (r)
+               +     0.126          cell: ADLIB:ICB_CLKINT
+  1.259                        clk_cZ/U0_IOBA:Y (r)
+               +     0.304          net: clk_ibuf_Z
+  1.563                        clk_cZ/U0_GB0:A (r)
+               +     0.110          cell: ADLIB:GB
+  1.673                        clk_cZ/U0_GB0:Y (r)
+               +     0.277          net: clk_cZ/U0_gbs_1
+  1.950                        clk_cZ/U0_RGB1_RGB15:A (r)
+               +     0.039          cell: ADLIB:RGB
+  1.989                        clk_cZ/U0_RGB1_RGB15:Y (f)
+               +     0.329          net: clk_cZ/U0_RGB1_RGB15_rgb_net_1
+  2.318                        dut/CPU/OTTER_LSU/atomic_commit_addr_Z[4]:CLK (r)
+               +    -0.201          
+  2.117                        clock reconvergence pessimism
+               +     0.062          Library hold time: ADLIB:SLE
+  2.179                        dut/CPU/OTTER_LSU/atomic_commit_addr_Z[4]:D
+                                    
+  2.179                        data required time
+
+
+
+Expanded Path 4
+  From: dut/TPU/g_mt.u_core/u_array/row_loop[10].col_loop[2].pe_inst/w_shadow_2[2]:CLK
+  To: dut/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[2].pe_inst/w_shadow[2]:D
+  data arrival time                                   2.261
+  data required time                         -        2.222
+  slack                                               0.039
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     0.833          cell: ADLIB:IOPAD_IN
+  0.833                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.157          net: clk_ibuf/YIN
+  0.990                        clk_cZ/U0_IOBA:A (r)
+               +     0.109          cell: ADLIB:ICB_CLKINT
+  1.099                        clk_cZ/U0_IOBA:Y (r)
+               +     0.277          net: clk_ibuf_Z
+  1.376                        clk_cZ/U0_GB0:A (r)
+               +     0.100          cell: ADLIB:GB
+  1.476                        clk_cZ/U0_GB0:Y (r)
+               +     0.256          net: clk_cZ/U0_gbs_1
+  1.732                        clk_cZ/U0_RGB1_RGB12:A (r)
+               +     0.035          cell: ADLIB:RGB
+  1.767                        clk_cZ/U0_RGB1_RGB12:Y (f)
+               +     0.309          net: clk_cZ/U0_RGB1_RGB12_rgb_net_1
+  2.076                        dut/TPU/g_mt.u_core/u_array/row_loop[10].col_loop[2].pe_inst/w_shadow_2[2]:CLK (r)
+               +     0.069          cell: ADLIB:SLE
+  2.145                        dut/TPU/g_mt.u_core/u_array/row_loop[10].col_loop[2].pe_inst/w_shadow_2[2]:Q (f)
+               +     0.116          net: dut/TPU/g_mt.u_core/u_array/w_link_11__2_[2]
+  2.261                        dut/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[2].pe_inst/w_shadow[2]:D (f)
+                                    
+  2.261                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     0.960          cell: ADLIB:IOPAD_IN
+  0.960                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.173          net: clk_ibuf/YIN
+  1.133                        clk_cZ/U0_IOBA:A (r)
+               +     0.126          cell: ADLIB:ICB_CLKINT
+  1.259                        clk_cZ/U0_IOBA:Y (r)
+               +     0.304          net: clk_ibuf_Z
+  1.563                        clk_cZ/U0_GB0:A (r)
+               +     0.110          cell: ADLIB:GB
+  1.673                        clk_cZ/U0_GB0:Y (r)
+               +     0.282          net: clk_cZ/U0_gbs_1
+  1.955                        clk_cZ/U0_RGB1_RGB9:A (r)
+               +     0.039          cell: ADLIB:RGB
+  1.994                        clk_cZ/U0_RGB1_RGB9:Y (f)
+               +     0.367          net: clk_cZ/U0_RGB1_RGB9_rgb_net_1
+  2.361                        dut/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[2].pe_inst/w_shadow[2]:CLK (r)
+               +    -0.201          
+  2.160                        clock reconvergence pessimism
+               +     0.062          Library hold time: ADLIB:SLE
+  2.222                        dut/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[2].pe_inst/w_shadow[2]:D
+                                    
+  2.222                        data required time
+
+
+
+Expanded Path 5
+  From: dut/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[3].pe_inst/psum_out[14]:CLK
+  To: dut/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[0][0][14]:D
+  data arrival time                                   2.253
+  data required time                         -        2.214
+  slack                                               0.039
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     0.833          cell: ADLIB:IOPAD_IN
+  0.833                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.157          net: clk_ibuf/YIN
+  0.990                        clk_cZ/U0_IOBA:A (r)
+               +     0.109          cell: ADLIB:ICB_CLKINT
+  1.099                        clk_cZ/U0_IOBA:Y (r)
+               +     0.277          net: clk_ibuf_Z
+  1.376                        clk_cZ:A (r)
+               +     0.100          cell: ADLIB:GB
+  1.476                        clk_cZ:Y (r)
+               +     0.262          net: clk_cZ/U0_Y
+  1.738                        clk_cZ/U0_RGB1_RGB5:A (r)
+               +     0.035          cell: ADLIB:RGB
+  1.773                        clk_cZ/U0_RGB1_RGB5:Y (f)
+               +     0.297          net: clk_cZ/U0_RGB1_RGB5_rgb_net_1
+  2.070                        dut/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[3].pe_inst/psum_out[14]:CLK (r)
+               +     0.069          cell: ADLIB:SLE
+  2.139                        dut/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[3].pe_inst/psum_out[14]:Q (f)
+               +     0.114          net: dut/TPU/g_mt.u_core/psum[270]
+  2.253                        dut/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[0][0][14]:D (f)
+                                    
+  2.253                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     0.960          cell: ADLIB:IOPAD_IN
+  0.960                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.173          net: clk_ibuf/YIN
+  1.133                        clk_cZ/U0_IOBA:A (r)
+               +     0.126          cell: ADLIB:ICB_CLKINT
+  1.259                        clk_cZ/U0_IOBA:Y (r)
+               +     0.304          net: clk_ibuf_Z
+  1.563                        clk_cZ:A (r)
+               +     0.110          cell: ADLIB:GB
+  1.673                        clk_cZ:Y (r)
+               +     0.291          net: clk_cZ/U0_Y
+  1.964                        clk_cZ/U0_RGB1_RGB2:A (r)
+               +     0.039          cell: ADLIB:RGB
+  2.003                        clk_cZ/U0_RGB1_RGB2:Y (f)
+               +     0.351          net: clk_cZ/U0_RGB1_RGB2_rgb_net_1
+  2.354                        dut/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[0][0][14]:CLK (r)
+               +    -0.202          
+  2.152                        clock reconvergence pessimism
+               +     0.062          Library hold time: ADLIB:SLE
+  2.214                        dut/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[0][0][14]:D
+                                    
+  2.214                        data required time
+
+
+END SET Register to Register
+
+----------------------------------------------------
+
+SET External Hold
+
+Path 1
+  From: si
+  To:   in_q[0]:D
+  Delay (ns):              1.800
+  Arrival (ns):            1.800
+  Hold (ns):               0.055
+  External Hold (ns):      0.549
+
+
+Expanded Path 1
+  From: si
+  To: in_q[0]:D
+  data arrival time                                   1.800
+  data required time                         -          N/C
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        si (r)
+               +     0.000          net: si
+  0.000                        si_ibuf/U_IOPAD:PAD (r)
+               +     0.342          cell: ADLIB:IOPAD_IN
+  0.342                        si_ibuf/U_IOPAD:Y (r)
+               +     0.000          net: si_ibuf/YIN
+  0.342                        si_ibuf/U_IOIN:YIN (r)
+               +     0.120          cell: ADLIB:IOIN_IB_E
+  0.462                        si_ibuf/U_IOIN:Y (r)
+               +     1.338          net: si_c
+  1.800                        in_q[0]:D (r)
+                                    
+  1.800                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          clk
+               +     0.000          Clock source
+  N/C                          clk (r)
+               +     0.000          net: clk
+  N/C                          clk_ibuf/U_IOPAD:PAD (r)
+               +     0.960          cell: ADLIB:IOPAD_IN
+  N/C                          clk_ibuf/U_IOPAD:Y (r)
+               +     0.173          net: clk_ibuf/YIN
+  N/C                          clk_cZ/U0_IOBA:A (r)
+               +     0.126          cell: ADLIB:ICB_CLKINT
+  N/C                          clk_cZ/U0_IOBA:Y (r)
+               +     0.304          net: clk_ibuf_Z
+  N/C                          clk_cZ/U0_GB0:A (r)
+               +     0.110          cell: ADLIB:GB
+  N/C                          clk_cZ/U0_GB0:Y (r)
+               +     0.280          net: clk_cZ/U0_gbs_1
+  N/C                          clk_cZ/U0_RGB1_RGB12:A (r)
+               +     0.039          cell: ADLIB:RGB
+  N/C                          clk_cZ/U0_RGB1_RGB12:Y (f)
+               +     0.302          net: clk_cZ/U0_RGB1_RGB12_rgb_net_1
+  N/C                          in_q[0]:CLK (r)
+               +     0.055          Library hold time: ADLIB:SLE
+  N/C                          in_q[0]:D
+
+
+END SET External Hold
+
+----------------------------------------------------
+
+SET Clock to Output
+
+Path 1
+  From: so_Z:CLK
+  To:   so
+  Delay (ns):              3.189
+  Arrival (ns):            5.252
+  Clock to Out (ns):       5.252
+
+
+Expanded Path 1
+  From: so_Z:CLK
+  To: so
+  data arrival time                                   5.252
+  data required time                         -          N/C
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        clk
+               +     0.000          Clock source
+  0.000                        clk (r)
+               +     0.000          net: clk
+  0.000                        clk_ibuf/U_IOPAD:PAD (r)
+               +     0.833          cell: ADLIB:IOPAD_IN
+  0.833                        clk_ibuf/U_IOPAD:Y (r)
+               +     0.157          net: clk_ibuf/YIN
+  0.990                        clk_cZ/U0_IOBA:A (r)
+               +     0.109          cell: ADLIB:ICB_CLKINT
+  1.099                        clk_cZ/U0_IOBA:Y (r)
+               +     0.277          net: clk_ibuf_Z
+  1.376                        clk_cZ/U0_GB0:A (r)
+               +     0.100          cell: ADLIB:GB
+  1.476                        clk_cZ/U0_GB0:Y (r)
+               +     0.256          net: clk_cZ/U0_gbs_1
+  1.732                        clk_cZ/U0_RGB1_RGB12:A (r)
+               +     0.035          cell: ADLIB:RGB
+  1.767                        clk_cZ/U0_RGB1_RGB12:Y (f)
+               +     0.296          net: clk_cZ/U0_RGB1_RGB12_rgb_net_1
+  2.063                        so_Z:CLK (r)
+               +     0.065          cell: ADLIB:SLE
+  2.128                        so_Z:Q (r)
+               +     1.473          net: so_c
+  3.601                        so_obuf/U_IOTRI:D (r)
+               +     0.261          cell: ADLIB:IOTRI_OB_EB
+  3.862                        so_obuf/U_IOTRI:DOUT (r)
+               +     0.000          net: so_obuf/DOUT
+  3.862                        so_obuf/U_IOPAD:D (r)
+               +     1.390          cell: ADLIB:IOPAD_TRI
+  5.252                        so_obuf/U_IOPAD:PAD (r)
+               +     0.000          net: so
+  5.252                        so (r)
+                                    
+  5.252                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          clk
+                                    
+  N/C                          so (r)
+
+
+END SET Clock to Output
+
+----------------------------------------------------
+
+SET Register to Asynchronous
+
+No Path 
+
+END SET Register to Asynchronous
+
+----------------------------------------------------
+
+SET External Removal
+
+No Path 
+
+END SET External Removal
+
+----------------------------------------------------
+
+SET Asynchronous to Register
+
+No Path 
+
+END SET Asynchronous to Register
+
+----------------------------------------------------
+
+Path set Pin to Pin
+
+SET Input to Output
+
+No Path 
+
+END SET Input to Output
+
+----------------------------------------------------
+
