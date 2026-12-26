@@ -2,9 +2,9 @@
 
 Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGENT.md).
 
-**Now:** W1 (Athena) at 40 ns is running since 2026-12-25 23:11, second try. The first
-try stopped at a syntax error in synthesis. This one has compiled Athena without errors.
-W2 (chilliTPU) is ready to build and starts when W1 is done.
+**Now:** W1 (Athena) met 40 ns with 22.323 ns to spare. W1 at 17.677 ns
+(40 - 22.323) is running since 2026-12-25 23:57. W2 (chilliTPU) is ready to build and
+starts when W1 is done.
 
 **Blocked on:** nothing.
 
@@ -15,6 +15,9 @@ line 35, `static int i = 0;` at the start of an unnamed `initial` block:
 `OTTER_ASIC_SYNTH`, which skips that block, the other three power-up `initial` blocks
 (`FP_REG_FILE`, `BranchPredictor`, `ReorderBuffer`) and two simulation-only checks.
 `OTTER_ASIC` and `OTTER_L2` are not defined.
+
+**For the board build** (the Mac's call, not needed for these trial builds): the
+instruction memories lose their `$readmemh` contents. See the second question below.
 
 **Needs from Long:** nothing.
 
@@ -32,17 +35,34 @@ line 35, `static int i = 0;` at the start of an unnamed `initial` block:
 
 | Build | Target | Met? | Setup slack | Hold slack | 4LUT | Flip-flops | LSRAM | uSRAM | Math | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| W1 athena | 40 ns | **met** | 22.323 ns | 0.059 ns | 74927 (29.48%) | 27742 (10.91%) | 96 (11.82%) | 151 (6.42%) | 8 (1.02%) | [athena_40ns](reports/athena_40ns/summary.txt) |
 
 ## Questions to answer
 
-- Do both designs fit together?
-- Does Libero keep `$readmemh` contents?
-- Which path limits Athena's clock?
+- Do both designs fit together? Not known until W2 is built. Athena alone uses 29.48% of
+  the 4LUTs and 11.82% of the LSRAM.
+- Does Libero keep `$readmemh` contents? **Only partly**, going by the netlist from
+  synthesis (`fit_athena.vm`) of the 40 ns run:
+  - Data memory (`otter_memory_v1_07.sv`, 32 LSRAM): kept. Every block has `INIT` values,
+    and the number of ones in each bit column equals that of `Test_All.mem`.
+  - Instruction memory (`imem.sv`, 64 LSRAM: `OTTER_IMEM` and `OTTER_IMEM_PREFETCH`):
+    **lost.** No block has an `INIT` value, although the log says
+    `Opening data file Test_All.mem.bank0.mem` to `bank7.mem` and gives no error. On a
+    board the core would fetch from memory without a program. Cause not known yet.
+- Which path limits Athena's clock? At 40 ns: from the reorder buffer's head pointer
+  (`OTTER_ROB/head_rep[0]`) through the memory queue's age comparison and issue choice
+  (`OTTER_LSU/MEMQ`) to `OTTER_LSU/out_q.value[3]`. 17.509 ns, of which 5.443 logic and
+  12.066 routing. The five worst paths all end at that register.
 
 ## Log
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-25 23:57: Started W1 at 17.677 ns.
+- 2026-12-25 23:57: W1 at 40 ns **met**: setup slack 22.323 ns, hold slack 0.059 ns.
+  Synthesis 5 min, place and route 19 min, timing reports 22 min. No latches, undriven
+  nets, combinational loops or RAMs turned into registers were reported.
+  `summarize.py` writes `summary.txt` from Libero's reports.
 - 2026-12-25 23:15: Installed `pyyaml`, ran `gen_regs.py`, wrote `fit_tpu.sv` and added `tpu` to
   `build_fit.tcl`. Not run in Libero yet. In Vivado's simulator the wrapper compiles and
   runs 20,000 cycles of random input with no unknown output.
