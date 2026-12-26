@@ -79,6 +79,14 @@ contents.
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-26 07:05: Synthesis of the board build passed (11 min); place and route is running.
+  - Synplify has the 65 MHz PLL clock (15.385 ns), so the constraints reached it.
+  - 388 LSRAM of 812 (47%): `axi_sram` 128, Athena's data memory 32, instruction memories 64,
+    chilliTPU 164. None has contents, as intended.
+  - Synplify put chilliTPU's delay lines (`skew_buf.sv`) into uRAM, with 44 address
+    flip-flops (`SLE_INIT`) that have no reset and no start value. I simulated that
+    block's netlist (tenant 0) against the RTL's delays: 2,400 random starts, with short
+    resets in between, and no difference on any checked cycle. They do not rely on a power-up value.
 - 2026-12-26 06:24: Started the board build at 65 MHz again.
 - 2026-12-26 06:20: The board build at 65 MHz stopped before synthesis, on a mistake in a check I had
   added to `build_board.tcl` (`bad option "-multiply_by (\d+)"`). Fixed.
