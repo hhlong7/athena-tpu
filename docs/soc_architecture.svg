@@ -1,0 +1,595 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1424" width="2200" height="1424" font-family="Helvetica, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9Z"/></marker></defs><rect width="2200" height="1424" fill="#fff"/><rect x="270" y="58" width="200" height="268" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="287.40999999999997" y="68" width="165.18" height="27" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="370" y="86" font-size="17" text-anchor="middle"  >ATHENA_TPU_SOC</text>
+<polyline points="225,128 270,128" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="218" y="133" font-size="16" text-anchor="end"  >CLK</text>
+<polyline points="225,166 270,166" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="218" y="171" font-size="16" text-anchor="end"  >RST</text>
+<polyline points="225,204 270,204" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="218" y="209" font-size="16" text-anchor="end"  >IO_RDATA</text>
+<path d="M243 211L251 197" stroke="#000" stroke-width="1.5"/>
+<text x="247" y="195" font-size="13" text-anchor="middle"  >32</text>
+<polyline points="225,262 270,262" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="218" y="267" font-size="16" text-anchor="end"  >M_AXI (in)</text>
+<path d="M270 119l14 9l-14 9" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="470,128 515,128" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="522" y="133" font-size="16" text-anchor="start"  >IO_RD</text>
+<polyline points="470,158 515,158" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="522" y="163" font-size="16" text-anchor="start"  >IO_WR</text>
+<polyline points="470,192 515,192" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="522" y="197" font-size="16" text-anchor="start"  >IO_ADDR</text>
+<path d="M488 199L496 185" stroke="#000" stroke-width="1.5"/>
+<text x="492" y="183" font-size="13" text-anchor="middle"  >32</text>
+<polyline points="470,226 515,226" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="522" y="231" font-size="16" text-anchor="start"  >IO_WDATA</text>
+<path d="M488 233L496 219" stroke="#000" stroke-width="1.5"/>
+<text x="492" y="217" font-size="13" text-anchor="middle"  >32</text>
+<polyline points="470,262 515,262" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="522" y="267" font-size="16" text-anchor="start"  >M_AXI (out)</text>
+<polyline points="470,298 515,298" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="522" y="303" font-size="16" text-anchor="start"  >BUS_ERROR</text>
+<rect x="680" y="58" width="330" height="268" fill="#fff" stroke="#000" stroke-width="2" />
+<text x="696" y="84" font-size="17" text-anchor="start" font-weight="bold" >address</text>
+<text x="818" y="84" font-size="17" text-anchor="start" font-weight="bold" >goes to</text>
+<polyline points="692,94 998,94" fill="none" stroke="#000" stroke-width="1.2" />
+<text x="696" y="122" font-size="15" text-anchor="start"  style="font-family:Menlo,Courier,monospace">0x0000_0000</text>
+<text x="818" y="122" font-size="15" text-anchor="start"  >program and data, 64 KB</text>
+<text x="696" y="149" font-size="15" text-anchor="start"  style="font-family:Menlo,Courier,monospace">0x0200_xxxx</text>
+<text x="818" y="149" font-size="15" text-anchor="start"  >timer, inside Athena</text>
+<text x="696" y="176" font-size="15" text-anchor="start"  style="font-family:Menlo,Courier,monospace">0x1100_xxxx</text>
+<text x="818" y="176" font-size="15" text-anchor="start"  >console (IO bus)</text>
+<text x="696" y="203" font-size="15" text-anchor="start"  style="font-family:Menlo,Courier,monospace">0x1200_0xxx</text>
+<text x="818" y="203" font-size="15" text-anchor="start"  >chilliTPU, 4 KB</text>
+<text x="696" y="230" font-size="15" text-anchor="start"  style="font-family:Menlo,Courier,monospace">0x8000_0000</text>
+<text x="818" y="230" font-size="15" text-anchor="start"  >external memory</text>
+<polyline points="692,246 998,246" fill="none" stroke="#000" stroke-width="1.2" />
+<text x="696" y="270" font-size="14" text-anchor="start"  >CLK and RST reach every block.</text>
+<text x="696" y="290" font-size="14" text-anchor="start"  >chilliTPU gets RST inverted (rst_n).</text>
+<text x="696" y="310" font-size="14" text-anchor="start"  >AXI wires show the payload width.</text>
+<rect x="60" y="58" width="90" height="32" fill="#d2d2d2" stroke="#000" stroke-width="2" />
+<text x="105.0" y="80.0" font-size="17" text-anchor="middle"  >CLK</text>
+<rect x="60" y="104" width="90" height="32" fill="#d2d2d2" stroke="#000" stroke-width="2" />
+<text x="105.0" y="126.0" font-size="17" text-anchor="middle"  >RST</text>
+<text x="1230" y="150" font-size="30" text-anchor="middle" font-weight="bold" >Athena + chilliTPU</text>
+<text x="1230" y="184" font-size="19" text-anchor="middle"  >one system-on-chip</text>
+<text x="1230" y="214" font-size="15" text-anchor="middle"  >AXI4-Lite to the accelerator, AXI4 to memory</text>
+<rect x="50" y="372" width="960" height="1018" fill="none" stroke="#000" stroke-width="3" />
+<rect x="81.1" y="382" width="373.8" height="30" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="268" y="403" font-size="20" text-anchor="middle"  >ATHENA  (OTTER_MCU, XMEM = 1)</text>
+<text x="505" y="405" font-size="15" text-anchor="start"  >out-of-order RV32IMAC + F subset, two instructions per cycle</text>
+<path d="M190 482L216 496V560L190 574Z" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="195" y="511" font-size="14" text-anchor="start"  >0</text>
+<text x="195" y="555" font-size="14" text-anchor="start"  >1</text>
+<path d="M87.19999999999999 495H160L170 506L160 517H87.19999999999999Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="124.6" y="511" font-size="15" text-anchor="middle"  >pc_next</text>
+<polyline points="87.19999999999999,506" fill="none" stroke="#000" stroke-width="1.7" />
+<polyline points="170,506 190,506" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M78.8 539H160L170 550L160 561H78.8Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="120.4" y="555" font-size="15" text-anchor="middle"  >redirect</text>
+<polyline points="170,550 190,550" fill="none" stroke="#000" stroke-width="1.7" />
+<polyline points="203,568 203,614" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M203 614L213 603H344.6V625H213Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="277.8" y="619" font-size="15" text-anchor="middle"  >redirect_valid</text>
+<polyline points="216,528 250,528" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M228 535L236 521" stroke="#000" stroke-width="1.5"/>
+<text x="232" y="519" font-size="13" text-anchor="middle"  >32</text>
+<rect x="250" y="462" width="90" height="124" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="272.8" y="472" width="44.4" height="30" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="295.0" y="493" font-size="20" text-anchor="middle"  >PC</text>
+<path d="M250 564l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="340,528 400,528" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M381 535L389 521" stroke="#000" stroke-width="1.5"/>
+<text x="385" y="519" font-size="13" text-anchor="middle"  >32</text>
+<circle cx="362" cy="528" r="4.2"/>
+<text x="350" y="520" font-size="13" text-anchor="start"  >PC</text>
+<rect x="400" y="462" width="150" height="160" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="428.4" y="472" width="93.2" height="53" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="475.0" y="493" font-size="20" text-anchor="middle"  >INSTR</text>
+<text x="475.0" y="516" font-size="20" text-anchor="middle"  >MEMORY</text>
+<text x="475.0" y="543" font-size="14" text-anchor="middle"  >2 copies</text>
+<text x="475.0" y="561" font-size="14" text-anchor="middle"  >of 64 KB</text>
+<path d="M400 600l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="550,528 610,528" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M574 535L582 521" stroke="#000" stroke-width="1.5"/>
+<text x="578" y="519" font-size="13" text-anchor="middle"  >2 x 256</text>
+<rect x="610" y="462" width="140" height="124" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="627.3" y="472" width="105.39999999999999" height="30" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="680.0" y="493" font-size="20" text-anchor="middle"  >I-CACHE</text>
+<text x="680.0" y="520" font-size="14" text-anchor="middle"  >16 lines</text>
+<text x="680.0" y="538" font-size="14" text-anchor="middle"  >of 32 bytes</text>
+<path d="M610 564l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="750,528 810,528" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M774 535L782 521" stroke="#000" stroke-width="1.5"/>
+<text x="778" y="519" font-size="13" text-anchor="middle"  >2 x 32</text>
+<text x="778" y="550" font-size="13" text-anchor="middle"  >instr</text>
+<rect x="810" y="462" width="175" height="160" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="850.9" y="472" width="93.2" height="53" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="897.5" y="493" font-size="20" text-anchor="middle"  >DECODE</text>
+<text x="897.5" y="516" font-size="20" text-anchor="middle"  >RENAME</text>
+<text x="897.5" y="543" font-size="14" text-anchor="middle"  >2 per cycle</text>
+<text x="897.5" y="561" font-size="14" text-anchor="middle"  >64-entry table</text>
+<path d="M810 600l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="362,528 362,662 610,662" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M476 669L484 655" stroke="#000" stroke-width="1.5"/>
+<text x="480" y="653" font-size="13" text-anchor="middle"  >32</text>
+<rect x="610" y="630" width="140" height="82" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="638.89" y="644" width="82.22" height="47" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="680.0" y="662" font-size="17" text-anchor="middle"  >BRANCH</text>
+<text x="680.0" y="682" font-size="17" text-anchor="middle"  >PRED</text>
+<path d="M610 690l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="750,662 772,662" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M772 662L782 651H854.8V673H782Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="817.4" y="667" font-size="15" text-anchor="middle"  >pc_next</text>
+<polyline points="475,434 475,462" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="485" y="449" font-size="13" text-anchor="start"  >stores (keeps both copies current)</text>
+<polyline points="940,622 940,728 150,728 150,776" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="598,728 598,776" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<circle cx="598" cy="728" r="4.2"/>
+<text x="300" y="720" font-size="14" text-anchor="start"  >dispatch, up to 2 instructions per cycle</text>
+<rect x="75" y="776" width="160" height="176" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="102.30000000000001" y="786" width="105.39999999999999" height="53" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="155.0" y="807" font-size="20" text-anchor="middle"  >REORDER</text>
+<text x="155.0" y="830" font-size="20" text-anchor="middle"  >BUFFER</text>
+<text x="155.0" y="857" font-size="14" text-anchor="middle"  >16 entries</text>
+<text x="155.0" y="875" font-size="14" text-anchor="middle"  >commits 2 per cycle</text>
+<text x="155.0" y="893" font-size="14" text-anchor="middle"  >in program order</text>
+<path d="M75 930l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="235,850 300,850" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M262 857L270 843" stroke="#000" stroke-width="1.5"/>
+<text x="266" y="841" font-size="13" text-anchor="middle"  >2 x 32</text>
+<text x="266" y="872" font-size="13" text-anchor="middle"  >commit</text>
+<rect x="300" y="776" width="160" height="176" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="315.1" y="786" width="129.8" height="30" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="380.0" y="807" font-size="20" text-anchor="middle"  >REG FILES</text>
+<text x="380.0" y="834" font-size="14" text-anchor="middle"  >x0 - x31</text>
+<text x="380.0" y="852" font-size="14" text-anchor="middle"  >f0 - f31</text>
+<path d="M300 930l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="460,850 518,850" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M483 857L491 843" stroke="#000" stroke-width="1.5"/>
+<text x="487" y="841" font-size="13" text-anchor="middle"  >4 x 32</text>
+<text x="489" y="872" font-size="12" text-anchor="middle"  >operands</text>
+<rect x="518" y="776" width="165" height="176" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="530.11" y="786" width="140.78" height="49" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="600.5" y="805" font-size="18" text-anchor="middle"  >RESERVATION</text>
+<text x="600.5" y="826" font-size="18" text-anchor="middle"  >STATIONS</text>
+<text x="600.5" y="853" font-size="14" text-anchor="middle"  >ALU 8, branch 4</text>
+<text x="600.5" y="871" font-size="14" text-anchor="middle"  >2 for each other unit</text>
+<path d="M518 930l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="683,850 752,850" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="714" y="842" font-size="13" text-anchor="middle"  >issue</text>
+<path d="M740 772L880 820V908L740 956V896L770 864L740 832Z" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="0" y="0" width="0" height="0"/>
+<polyline points="683,850 757,850" fill="none" stroke="#000" stroke-width="0" />
+<rect x="788.975" y="832" width="74.05" height="25" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="826" y="848" font-size="15" text-anchor="middle"  >EXECUTE</text>
+<text x="826" y="874" font-size="12" text-anchor="middle"  >2 ALU, branch,</text>
+<text x="826" y="889" font-size="12" text-anchor="middle"  >mul, div, FP</text>
+<polyline points="880,882 915,882 915,986 150,986 150,952" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="598,986 598,952" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<circle cx="598" cy="986" r="4.2"/>
+<path d="M696 993L704 979" stroke="#000" stroke-width="1.5"/>
+<text x="700" y="977" font-size="13" text-anchor="middle"  >3 x 32</text>
+<text x="300" y="979" font-size="14" text-anchor="start"  >common data buses (results)</text>
+<polyline points="880,846 895,846" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M895 846L905 835H986.2V857H905Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="944.6" y="851" font-size="15" text-anchor="middle"  >redirect</text>
+<rect x="230" y="1112" width="250" height="262" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="271.8" y="1122" width="166.4" height="53" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="355.0" y="1143" font-size="20" text-anchor="middle"  >LOAD / STORE</text>
+<text x="355.0" y="1166" font-size="20" text-anchor="middle"  >UNIT</text>
+<text x="355.0" y="1193" font-size="14" text-anchor="middle"  >memory queue 8</text>
+<text x="355.0" y="1211" font-size="14" text-anchor="middle"  >store queue 4</text>
+<text x="355.0" y="1229" font-size="14" text-anchor="middle"  >store buffer 4</text>
+<path d="M230 1352l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<rect x="262" y="1246" width="150" height="72" fill="#fff" stroke="#000" stroke-width="1.6" />
+<rect x="290.705" y="1254" width="92.59" height="27" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="337" y="1272" font-size="17" text-anchor="middle"  >D-CACHE</text>
+<text x="337" y="1304" font-size="13" text-anchor="middle"  >16 lines of 32 bytes</text>
+<polyline points="420,1112 420,986" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<circle cx="420" cy="986" r="4.2"/>
+<path d="M416 1067L424 1053" stroke="#000" stroke-width="1.5"/>
+<text x="429" y="1065" font-size="13" text-anchor="start"  >32</text>
+<text x="410" y="1096" font-size="13" text-anchor="end"  >load result</text>
+<path d="M108.8 1139H190L200 1150L190 1161H108.8Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="150.4" y="1155" font-size="15" text-anchor="middle"  >dispatch</text>
+<polyline points="200,1150 230,1150" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M125.6 1179H190L200 1190L190 1201H125.6Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="158.8" y="1195" font-size="15" text-anchor="middle"  >commit</text>
+<polyline points="200,1190 230,1190" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M68 1219H190L200 1230L190 1241H68Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="130.0" y="1235" font-size="15" text-anchor="middle"  >IOBUS_READY</text>
+<polyline points="200,1230 230,1230" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="690" y="1100" width="190" height="218" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="721.32" y="1106" width="127.36" height="26" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="785.0" y="1123" font-size="16" text-anchor="middle"  >DATA MEMORY</text>
+<path d="M690 1296l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<text x="808" y="1246" font-size="14" text-anchor="middle"  >64 KB</text>
+<text x="808" y="1264" font-size="14" text-anchor="middle"  >+ timer</text>
+<polyline points="480,1146 690,1146" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="697" y="1151" font-size="13" text-anchor="start"  >ADDR</text>
+<circle cx="540" cy="1146" r="4.2"/>
+<polyline points="540,1146 540,1016 1010,1016" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M658 1153L666 1139" stroke="#000" stroke-width="1.5"/>
+<text x="662" y="1137" font-size="13" text-anchor="middle"  >32</text>
+<polyline points="480,1172 690,1172" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="697" y="1177" font-size="13" text-anchor="start"  >DIN</text>
+<circle cx="566" cy="1172" r="4.2"/>
+<polyline points="566,1172 566,1040 1010,1040" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M658 1179L666 1165" stroke="#000" stroke-width="1.5"/>
+<text x="662" y="1163" font-size="13" text-anchor="middle"  >32</text>
+<polyline points="480,1198 690,1198" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="697" y="1203" font-size="13" text-anchor="start"  >SIZE</text>
+<circle cx="592" cy="1198" r="4.2"/>
+<polyline points="592,1198 592,1064 1010,1064" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M658 1205L666 1191" stroke="#000" stroke-width="1.5"/>
+<text x="662" y="1189" font-size="13" text-anchor="middle"  >2</text>
+<polyline points="480,1224 690,1224" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="697" y="1229" font-size="13" text-anchor="start"  >RDEN</text>
+<circle cx="618" cy="1224" r="4.2"/>
+<polyline points="618,1224 618,1088 1010,1088" fill="none" stroke="#000" stroke-width="1.7" />
+<polyline points="480,1250 690,1250" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="697" y="1255" font-size="13" text-anchor="start"  >WE</text>
+<polyline points="690,1276 480,1276" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="697" y="1281" font-size="13" text-anchor="start"  >DOUT</text>
+<path d="M658 1283L666 1269" stroke="#000" stroke-width="1.5"/>
+<text x="662" y="1267" font-size="13" text-anchor="middle"  >32</text>
+<text x="1003" y="1011" font-size="13" text-anchor="end"  >IOBUS_ADDR</text>
+<text x="1003" y="1035" font-size="13" text-anchor="end"  >IOBUS_OUT</text>
+<text x="1003" y="1059" font-size="13" text-anchor="end"  >IOBUS_SIZE</text>
+<text x="1003" y="1083" font-size="13" text-anchor="end"  >IOBUS_RD</text>
+<polyline points="880,1152 1010,1152" fill="none" stroke="#000" stroke-width="1.7" />
+<text x="873" y="1157" font-size="13" text-anchor="end"  >IO_WR</text>
+<text x="1003" y="1147" font-size="13" text-anchor="end"  >IOBUS_WR</text>
+<polyline points="1010,1206 880,1206" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="873" y="1211" font-size="13" text-anchor="end"  >IO_IN</text>
+<text x="1003" y="1200" font-size="13" text-anchor="end"  >IOBUS_IN</text>
+<path d="M908 1213L916 1199" stroke="#000" stroke-width="1.5"/>
+<text x="912" y="1197" font-size="13" text-anchor="middle"  >32</text>
+<polyline points="1010,1240 990,1240" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M990 1240L980 1229H886V1251H980Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="930" y="1244" font-size="12" text-anchor="middle"  >IOBUS_READY</text>
+<polyline points="480,1340 1010,1340" fill="none" stroke="#000" stroke-width="1.7" />
+<text x="1003" y="1335" font-size="13" text-anchor="end"  >XMEM request: ADDR, WDATA, WSTRB, WE, BURST</text>
+<polyline points="1010,1366 480,1366" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1003" y="1361" font-size="13" text-anchor="end"  >XMEM reply: RDATA, RVALID, READY, IDLE</text>
+<path d="M536 1347L544 1333" stroke="#000" stroke-width="1.5"/>
+<text x="540" y="1331" font-size="13" text-anchor="middle"  >32</text>
+<path d="M536 1373L544 1359" stroke="#000" stroke-width="1.5"/>
+<text x="540" y="1357" font-size="13" text-anchor="middle"  >32</text>
+<path d="M465 1360" />
+<rect x="1130" y="672" width="190" height="236" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1182.06" y="742" width="85.88" height="49" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1225.0" y="761" font-size="18" text-anchor="middle"  >AXIL_</text>
+<text x="1225.0" y="782" font-size="18" text-anchor="middle"  >MASTER</text>
+<text x="1225.0" y="809" font-size="13" text-anchor="middle"  >IDLE</text>
+<text x="1225.0" y="826" font-size="13" text-anchor="middle"  >WRITE / READ</text>
+<text x="1225.0" y="843" font-size="13" text-anchor="middle"  >DONE</text>
+<path d="M1130 886l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<rect x="1130" y="984" width="190" height="190" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1181.57" y="1022" width="96.86" height="49" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1230" y="1041" font-size="18" text-anchor="middle"  >ADDRESS</text>
+<text x="1230" y="1062" font-size="18" text-anchor="middle"  >DECODE</text>
+<polyline points="1010,1016 1130,1016" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1096 1023L1104 1009" stroke="#000" stroke-width="1.5"/>
+<text x="1100" y="1007" font-size="13" text-anchor="middle"  >20</text>
+<text x="1137" y="1021" font-size="13" text-anchor="start"  >addr</text>
+<circle cx="1034" cy="1016" r="4.2"/>
+<polyline points="1034,1016 1034,408 1090,408" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<circle cx="1034" cy="716" r="4.2"/>
+<polyline points="1034,716 1130,716" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1092 723L1100 709" stroke="#000" stroke-width="1.5"/>
+<text x="1096" y="707" font-size="13" text-anchor="middle"  >12</text>
+<text x="1137" y="721" font-size="13" text-anchor="start"  >addr</text>
+<polyline points="1010,1040 1054,1040 1054,452 1090,452" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<circle cx="1054" cy="748" r="4.2"/>
+<polyline points="1054,748 1130,748" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1092 755L1100 741" stroke="#000" stroke-width="1.5"/>
+<text x="1096" y="739" font-size="13" text-anchor="middle"  >32</text>
+<text x="1137" y="753" font-size="13" text-anchor="start"  >wdata</text>
+<polyline points="1010,1064 1074,1064 1074,780 1130,780" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1092 787L1100 773" stroke="#000" stroke-width="1.5"/>
+<text x="1096" y="771" font-size="13" text-anchor="middle"  >2</text>
+<text x="1137" y="785" font-size="13" text-anchor="start"  >size</text>
+<polyline points="1010,1088 1130,1088" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1137" y="1093" font-size="13" text-anchor="start"  >rd</text>
+<polyline points="1010,1152 1130,1152" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1137" y="1157" font-size="13" text-anchor="start"  >wr</text>
+<path d="M1068 415L1076 401" stroke="#000" stroke-width="1.5"/>
+<text x="1072" y="399" font-size="13" text-anchor="middle"  >32</text>
+<path d="M1068 459L1076 445" stroke="#000" stroke-width="1.5"/>
+<text x="1072" y="443" font-size="13" text-anchor="middle"  >32</text>
+<rect x="1090" y="392" width="140" height="32" fill="#d2d2d2" stroke="#000" stroke-width="2" />
+<text x="1160.0" y="414.0" font-size="17" text-anchor="middle"  >IO_ADDR</text>
+<rect x="1090" y="436" width="140" height="32" fill="#d2d2d2" stroke="#000" stroke-width="2" />
+<text x="1160.0" y="458.0" font-size="17" text-anchor="middle"  >IO_WDATA</text>
+<text x="1230" y="1098" font-size="14" text-anchor="middle"  >addr[31:12] =</text>
+<text x="1230" y="1116" font-size="14" text-anchor="middle"  >0x12000 ?</text>
+<text x="1230" y="1138" font-size="12" text-anchor="middle"  >yes: chilliTPU</text>
+<text x="1230" y="1153" font-size="12" text-anchor="middle"  >no: IO bus</text>
+<polyline points="1175,984 1175,908" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1183" y="952" font-size="13" text-anchor="start"  >req_rd</text>
+<polyline points="1262,984 1262,908" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1270" y="952" font-size="13" text-anchor="start"  >req_wr</text>
+<polyline points="1320,1020 1336,1020" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M1336 1020L1346 1009H1418.8V1031H1346Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1381.4" y="1025" font-size="15" text-anchor="middle"  >tpu_sel</text>
+<polyline points="1320,1076 1345,1076" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="1345" y="1060" width="88" height="32" fill="#d2d2d2" stroke="#000" stroke-width="2" />
+<text x="1389.0" y="1082.0" font-size="17" text-anchor="middle"  >IO_RD</text>
+<polyline points="1320,1136 1345,1136" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="1345" y="1120" width="88" height="32" fill="#d2d2d2" stroke="#000" stroke-width="2" />
+<text x="1389.0" y="1142.0" font-size="17" text-anchor="middle"  >IO_WR</text>
+<text x="1160" y="692" font-size="13" text-anchor="middle"  >rdata</text>
+<text x="1230" y="692" font-size="13" text-anchor="middle"  >ready</text>
+<rect x="1090" y="500" width="122" height="32" fill="#d2d2d2" stroke="#000" stroke-width="2" />
+<text x="1151.0" y="522.0" font-size="17" text-anchor="middle"  >IO_RDATA</text>
+<polyline points="1212,516 1260,516" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1234 523L1242 509" stroke="#000" stroke-width="1.5"/>
+<text x="1238" y="507" font-size="13" text-anchor="middle"  >32</text>
+<path d="M1260 496L1286 510V554L1260 568Z" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1265" y="521" font-size="14" text-anchor="start"  >0</text>
+<text x="1265" y="553" font-size="14" text-anchor="start"  >1</text>
+<polyline points="1160,672 1160,548 1260,548" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1156 647L1164 633" stroke="#000" stroke-width="1.5"/>
+<text x="1169" y="645" font-size="13" text-anchor="start"  >32</text>
+<polyline points="1286,532 1310,532" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M1310 532L1320 521H1409.6V543H1320Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1363.8" y="537" font-size="15" text-anchor="middle"  >bus_rdata</text>
+<text x="1298" y="525" font-size="12" text-anchor="start"  ></text>
+<path d="M1260 584L1286 598V642L1260 656Z" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1265" y="609" font-size="14" text-anchor="start"  >0</text>
+<text x="1265" y="641" font-size="14" text-anchor="start"  >1</text>
+<text x="1236" y="609" font-size="15" text-anchor="middle"  >1</text>
+<polyline points="1244,604 1260,604" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="1230,672 1230,636 1260,636" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="1286,620 1310,620" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M1310 620L1320 609H1409.6V631H1320Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1363.8" y="625" font-size="15" text-anchor="middle"  >bus_ready</text>
+<polyline points="1273,561 1273,574 1310,574" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M1310 574L1320 563H1392.8V585H1320Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1355.4" y="579" font-size="15" text-anchor="middle"  >tpu_sel</text>
+<polyline points="1273,574 1273,591" fill="none" stroke="#000" stroke-width="1.7" />
+<circle cx="1273" cy="574" r="4.2"/>
+<path d="M1040 1206L1050 1195H1134V1217H1050Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1095" y="1211" font-size="15" text-anchor="middle"  >bus_rdata</text>
+<polyline points="1040,1206 1010,1206" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M1040 1240L1050 1229H1134V1251H1050Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1095" y="1245" font-size="15" text-anchor="middle"  >bus_ready</text>
+<polyline points="1040,1240 1010,1240" fill="none" stroke="#000" stroke-width="1.7" />
+<rect x="1450" y="40" width="710" height="1132" fill="none" stroke="#000" stroke-width="3" />
+<rect x="1490" y="672" width="112" height="236" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1533.075" y="756" width="61.85" height="47" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1564" y="774" font-size="17" text-anchor="middle"  >AXIL_</text>
+<text x="1564" y="794" font-size="17" text-anchor="middle"  >REGS</text>
+<path d="M1490 886l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<text x="1385" y="684" font-size="15" text-anchor="middle" font-weight="bold" >AXI4-Lite</text>
+<polyline points="1320,712 1490,712" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1313" y="717" font-size="14" text-anchor="end"  >AW</text>
+<text x="1497" y="717" font-size="14" text-anchor="start"  >AW</text>
+<path d="M1381 719L1389 705" stroke="#000" stroke-width="1.5"/>
+<text x="1385" y="703" font-size="13" text-anchor="middle"  >12</text>
+<polyline points="1320,746 1490,746" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1313" y="751" font-size="14" text-anchor="end"  >W</text>
+<text x="1497" y="751" font-size="14" text-anchor="start"  >W</text>
+<path d="M1381 753L1389 739" stroke="#000" stroke-width="1.5"/>
+<text x="1385" y="737" font-size="13" text-anchor="middle"  >32</text>
+<polyline points="1490,780 1320,780" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1313" y="785" font-size="14" text-anchor="end"  >B</text>
+<text x="1497" y="785" font-size="14" text-anchor="start"  >B</text>
+<path d="M1381 787L1389 773" stroke="#000" stroke-width="1.5"/>
+<text x="1385" y="771" font-size="13" text-anchor="middle"  >2</text>
+<polyline points="1320,814 1490,814" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1313" y="819" font-size="14" text-anchor="end"  >AR</text>
+<text x="1497" y="819" font-size="14" text-anchor="start"  >AR</text>
+<path d="M1381 821L1389 807" stroke="#000" stroke-width="1.5"/>
+<text x="1385" y="805" font-size="13" text-anchor="middle"  >12</text>
+<polyline points="1490,848 1320,848" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1313" y="853" font-size="14" text-anchor="end"  >R</text>
+<text x="1497" y="853" font-size="14" text-anchor="start"  >R</text>
+<path d="M1381 855L1389 841" stroke="#000" stroke-width="1.5"/>
+<text x="1385" y="839" font-size="13" text-anchor="middle"  >32</text>
+<rect x="1130" y="1268" width="190" height="132" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1183.89" y="1276" width="82.22" height="47" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1225.0" y="1294" font-size="17" text-anchor="middle"  >AXI4_</text>
+<text x="1225.0" y="1314" font-size="17" text-anchor="middle"  >MASTER</text>
+<text x="1225.0" y="1341" font-size="13" text-anchor="middle"  >reads 1 or 8 words</text>
+<text x="1225.0" y="1358" font-size="13" text-anchor="middle"  >writes 1 word</text>
+<path d="M1130 1378l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1010,1340 1130,1340" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="1130,1366 1010,1366" fill="none" stroke="#000" stroke-width="1.7" />
+<text x="1500" y="1208" font-size="15" text-anchor="middle" font-weight="bold" >AXI4</text>
+<rect x="1720" y="1196" width="420" height="190" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="9 6"/>
+<rect x="1871.2" y="1212" width="117.6" height="30" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1930" y="1233" font-size="20" text-anchor="middle"  >AXI_SRAM</text>
+<text x="1945" y="1268" font-size="15" text-anchor="middle"  >256 KB on-chip memory</text>
+<text x="1945" y="1290" font-size="15" text-anchor="middle"  >weights, digits, expected outputs</text>
+<text x="1945" y="1322" font-size="15" text-anchor="middle"  >DDR takes this place later</text>
+<polyline points="1320,1284 1720,1284" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1313" y="1289" font-size="13" text-anchor="end"  >AW</text>
+<text x="1727" y="1289" font-size="13" text-anchor="start"  >AW</text>
+<path d="M1476 1290L1484 1278" stroke="#000" stroke-width="1.5"/>
+<text x="1490" y="1281" font-size="12" text-anchor="start"  >32</text>
+<polyline points="1320,1306 1720,1306" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1313" y="1311" font-size="13" text-anchor="end"  >W</text>
+<text x="1727" y="1311" font-size="13" text-anchor="start"  >W</text>
+<path d="M1476 1312L1484 1300" stroke="#000" stroke-width="1.5"/>
+<text x="1490" y="1303" font-size="12" text-anchor="start"  >32</text>
+<polyline points="1720,1328 1320,1328" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1313" y="1333" font-size="13" text-anchor="end"  >B</text>
+<text x="1727" y="1333" font-size="13" text-anchor="start"  >B</text>
+<path d="M1476 1334L1484 1322" stroke="#000" stroke-width="1.5"/>
+<text x="1490" y="1325" font-size="12" text-anchor="start"  >2</text>
+<polyline points="1320,1350 1720,1350" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1313" y="1355" font-size="13" text-anchor="end"  >AR</text>
+<text x="1727" y="1355" font-size="13" text-anchor="start"  >AR</text>
+<path d="M1476 1356L1484 1344" stroke="#000" stroke-width="1.5"/>
+<text x="1490" y="1347" font-size="12" text-anchor="start"  >32</text>
+<polyline points="1720,1372 1320,1372" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1313" y="1377" font-size="13" text-anchor="end"  >R</text>
+<text x="1727" y="1377" font-size="13" text-anchor="start"  >R</text>
+<path d="M1476 1378L1484 1366" stroke="#000" stroke-width="1.5"/>
+<text x="1490" y="1369" font-size="12" text-anchor="start"  >32</text>
+<path d="M1590 1222V1398" stroke="#000" stroke-width="2.4" stroke-dasharray="10 7"/>
+<text x="1580" y="1240" font-size="14" text-anchor="end"  >inside the SoC</text>
+<text x="1600" y="1240" font-size="14" text-anchor="start"  >outside</text>
+<text x="1580" y="1262" font-size="14" text-anchor="end"  >pins: m_axi_*</text>
+<rect x="1494.8" y="50" width="410.4" height="30" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1700" y="71" font-size="20" text-anchor="middle"  >chilliTPU  (mt_top, VARIANT = 2)</text>
+<text x="1470" y="102" font-size="15" text-anchor="start"  >two networks (A and B) share</text>
+<text x="1470" y="121" font-size="15" text-anchor="start"  >one 12 x 12 INT8 array</text>
+<rect x="1826" y="116" width="204" height="92" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1868.59" y="126" width="118.82" height="28" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1928.0" y="145" font-size="18" text-anchor="middle"  >W BUFFERS</text>
+<text x="1928.0" y="172" font-size="14" text-anchor="middle"  >A and B, 4 banks each</text>
+<path d="M1826 186l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<path d="M1708.8 147H1790L1800 158L1790 169H1708.8Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1750.4" y="163" font-size="15" text-anchor="middle"  >buf_data</text>
+<polyline points="1800,158 1826,158" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="1928,208 1928,300" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1924 257L1932 243" stroke="#000" stroke-width="1.5"/>
+<text x="1937" y="255" font-size="13" text-anchor="start"  >96</text>
+<text x="1918" y="255" font-size="13" text-anchor="end"  >weights</text>
+<rect x="1826" y="300" width="204" height="204" fill="#fff" stroke="#000" stroke-width="2.4" />
+<path d="M1843 300V504" stroke="#000" stroke-width="0.8"/><path d="M1826 317H2030" stroke="#000" stroke-width=".8"/>
+<path d="M1860 300V504" stroke="#000" stroke-width="0.8"/><path d="M1826 334H2030" stroke="#000" stroke-width=".8"/>
+<path d="M1877 300V504" stroke="#000" stroke-width="2.4"/><path d="M1826 351H2030" stroke="#000" stroke-width=".8"/>
+<path d="M1894 300V504" stroke="#000" stroke-width="0.8"/><path d="M1826 368H2030" stroke="#000" stroke-width=".8"/>
+<path d="M1911 300V504" stroke="#000" stroke-width="0.8"/><path d="M1826 385H2030" stroke="#000" stroke-width=".8"/>
+<path d="M1928 300V504" stroke="#000" stroke-width="2.4"/><path d="M1826 402H2030" stroke="#000" stroke-width=".8"/>
+<path d="M1945 300V504" stroke="#000" stroke-width="0.8"/><path d="M1826 419H2030" stroke="#000" stroke-width=".8"/>
+<path d="M1962 300V504" stroke="#000" stroke-width="0.8"/><path d="M1826 436H2030" stroke="#000" stroke-width=".8"/>
+<path d="M1979 300V504" stroke="#000" stroke-width="2.4"/><path d="M1826 453H2030" stroke="#000" stroke-width=".8"/>
+<path d="M1996 300V504" stroke="#000" stroke-width="0.8"/><path d="M1826 470H2030" stroke="#000" stroke-width=".8"/>
+<path d="M2013 300V504" stroke="#000" stroke-width="0.8"/><path d="M1826 487H2030" stroke="#000" stroke-width=".8"/>
+<rect x="1869.2" y="372" width="117.6" height="53" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1928" y="393" font-size="20" text-anchor="middle"  >SYSTOLIC</text>
+<text x="1928" y="416" font-size="20" text-anchor="middle"  >ARRAY</text>
+<text x="1851" y="293" font-size="13" text-anchor="middle"  >0</text>
+<text x="1896" y="293" font-size="13" text-anchor="middle"  >1</text>
+<text x="1959" y="293" font-size="13" text-anchor="middle"  >2</text>
+<text x="2004" y="293" font-size="13" text-anchor="middle"  >3</text>
+<text x="1820" y="293" font-size="13" text-anchor="end"  >slice</text>
+<rect x="1586" y="318" width="112" height="74" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1595.705" y="328" width="92.59" height="27" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1642.0" y="346" font-size="17" text-anchor="middle"  >X BUF A</text>
+<path d="M1586 370l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<path d="M1479.28 343H1556L1566 354L1556 365H1479.28Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1518.64" y="359" font-size="14" text-anchor="middle"  >buf_data</text>
+<polyline points="1566,354 1586,354" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="1734" y="318" width="56" height="74" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1737.36" y="328" width="49.28" height="22" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1762.0" y="341" font-size="12" text-anchor="middle"  >SKEW</text>
+<path d="M1734 370l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1698,354 1734,354" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1712 361L1720 347" stroke="#000" stroke-width="1.5"/>
+<text x="1716" y="345" font-size="13" text-anchor="middle"  >96</text>
+<rect x="1586" y="432" width="112" height="74" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1595.705" y="442" width="92.59" height="27" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1642.0" y="460" font-size="17" text-anchor="middle"  >X BUF B</text>
+<path d="M1586 484l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<path d="M1479.28 457H1556L1566 468L1556 479H1479.28Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1518.64" y="473" font-size="14" text-anchor="middle"  >buf_data</text>
+<polyline points="1566,468 1586,468" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="1734" y="432" width="56" height="74" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1737.36" y="442" width="49.28" height="22" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1762.0" y="455" font-size="12" text-anchor="middle"  >SKEW</text>
+<path d="M1734 484l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1698,468 1734,468" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1712 475L1720 461" stroke="#000" stroke-width="1.5"/>
+<text x="1716" y="459" font-size="13" text-anchor="middle"  >96</text>
+<polyline points="1790,354 1826,354" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1804 361L1812 347" stroke="#000" stroke-width="1.5"/>
+<text x="1808" y="345" font-size="13" text-anchor="middle"  >96</text>
+<polyline points="1790,468 1808,468 1808,522 1928,522 1928,504" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1700" y="540" font-size="13" text-anchor="middle"  >B enters at its first slice</text>
+<text x="1808" y="461" font-size="12" text-anchor="middle"  >96</text>
+<polyline points="2052,340 2030,340" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M2052 340L2062 329H2136V351H2062Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="2098.0" y="345" font-size="15" text-anchor="middle"  >adv</text>
+<polyline points="2052,380 2030,380" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M2052 380L2062 369H2136V391H2062Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="2098.0" y="385" font-size="15" text-anchor="middle"  >w_load</text>
+<polyline points="2052,420 2030,420" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M2052 420L2062 409H2136V431H2062Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="2098.0" y="425" font-size="15" text-anchor="middle"  >w_swap</text>
+<rect x="1826" y="566" width="204" height="132" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1846.63" y="576" width="162.74" height="28" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1928.0" y="595" font-size="18" text-anchor="middle"  >OUT_SLICE x 4</text>
+<text x="1928.0" y="622" font-size="14" text-anchor="middle"  >align, add up tiles,</text>
+<text x="1928.0" y="640" font-size="14" text-anchor="middle"  >add bias, ReLU,</text>
+<text x="1928.0" y="658" font-size="14" text-anchor="middle"  >scale and round to 8 bits</text>
+<path d="M1826 676l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1996,504 1996,566" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1992 547L2000 533" stroke="#000" stroke-width="1.5"/>
+<text x="2005" y="545" font-size="13" text-anchor="start"  >12 x 32</text>
+<rect x="2056" y="590" width="92" height="86" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="2072.48" y="600" width="59.04" height="45" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="2102.0" y="617" font-size="16" text-anchor="middle"  >BIAS</text>
+<text x="2102.0" y="636" font-size="16" text-anchor="middle"  >BUFS</text>
+<path d="M2056 654l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="2056,632 2030,632" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M2039 639L2047 625" stroke="#000" stroke-width="1.5"/>
+<text x="2043" y="621" font-size="13" text-anchor="middle"  >384</text>
+<polyline points="2102,712 2102,676" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="2060" y="712" width="84" height="22" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="2102" y="728" font-size="14" text-anchor="middle"  >buf_data</text>
+<rect x="1826" y="776" width="204" height="84" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1868.59" y="786" width="118.82" height="28" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1928.0" y="805" font-size="18" text-anchor="middle"  >Y BUFFERS</text>
+<text x="1928.0" y="832" font-size="14" text-anchor="middle"  >A and B, 4 banks each</text>
+<path d="M1826 838l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1928,698 1928,776" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1924 743L1932 729" stroke="#000" stroke-width="1.5"/>
+<text x="1937" y="741" font-size="13" text-anchor="start"  >96</text>
+<rect x="1652" y="590" width="130" height="318" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1663.08" y="600" width="107.84" height="26" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1717.0" y="617" font-size="16" text-anchor="middle"  >REGISTERS</text>
+<text x="1717.0" y="644" font-size="14" text-anchor="middle"  >CTRL</text>
+<text x="1717.0" y="662" font-size="14" text-anchor="middle"  >STATUS</text>
+<text x="1717.0" y="680" font-size="14" text-anchor="middle"  >MODE</text>
+<text x="1717.0" y="698" font-size="14" text-anchor="middle"  >CYCLES</text>
+<text x="1717.0" y="716" font-size="14" text-anchor="middle"  >BUF_ADDR</text>
+<text x="1717.0" y="734" font-size="14" text-anchor="middle"  >BUF_CMD</text>
+<text x="1717.0" y="752" font-size="14" text-anchor="middle"  >BUF_DATA0-11</text>
+<text x="1717.0" y="770" font-size="14" text-anchor="middle"  >layer settings</text>
+<path d="M1652 886l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1602,729 1652,729" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1622 736L1630 722" stroke="#000" stroke-width="1.5"/>
+<text x="1626" y="720" font-size="13" text-anchor="middle"  >32</text>
+<text x="1626" y="748" font-size="13" text-anchor="middle"  >write</text>
+<polyline points="1652,831 1602,831" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1622 838L1630 824" stroke="#000" stroke-width="1.5"/>
+<text x="1626" y="822" font-size="13" text-anchor="middle"  >32</text>
+<text x="1626" y="850" font-size="13" text-anchor="middle"  >read</text>
+<polyline points="1826,820 1782,820" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1800 827L1808 813" stroke="#000" stroke-width="1.5"/>
+<text x="1804" y="811" font-size="13" text-anchor="middle"  >96</text>
+<polyline points="1717,590 1717,566" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M1717 578" />
+<rect x="1640" y="553" width="84" height="22" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1682" y="569" font-size="14" text-anchor="middle"  >buf_data</text>
+<polyline points="1717,908 1717,956" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1727" y="938" font-size="13" text-anchor="start"  >start, layer list</text>
+<rect x="1652" y="956" width="360" height="190" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1761.61" y="966" width="140.78" height="28" fill="#e4e4e4" stroke="#000" stroke-width="1" />
+<text x="1832.0" y="985" font-size="18" text-anchor="middle"  >RUN CONTROL</text>
+<text x="1832.0" y="1012" font-size="14" text-anchor="middle"  >2 layer lists of up to 8 layers</text>
+<text x="1832.0" y="1030" font-size="14" text-anchor="middle"  >tenant_ctrl A and B: buffer addresses, timing</text>
+<text x="1832.0" y="1048" font-size="14" text-anchor="middle"  >part_ctrl: gives the 4 slices to A or B</text>
+<path d="M1652 1124l12 8l-12 8" fill="none" stroke="#000" stroke-width="1.6"/>
+<polyline points="1652,1080 1626,1080 1626,866 1652,866" fill="none" stroke="#000" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1618" y="1000" font-size="13" text-anchor="end"  >done,</text>
+<text x="1618" y="1016" font-size="13" text-anchor="end"  >cycles</text>
+<polyline points="2012,990 2040,990" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M2040 990L2050 979H2138V1001H2050Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="2093.0" y="995" font-size="15" text-anchor="middle"  >adv</text>
+<polyline points="2012,1026 2040,1026" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M2040 1026L2050 1015H2138V1037H2050Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="2093.0" y="1031" font-size="15" text-anchor="middle"  >w_load</text>
+<polyline points="2012,1062 2040,1062" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M2040 1062L2050 1051H2138V1073H2050Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="2093.0" y="1067" font-size="15" text-anchor="middle"  >w_swap</text>
+<polyline points="2012,1098 2040,1098" fill="none" stroke="#000" stroke-width="1.7" />
+<path d="M2040 1098L2050 1087H2138V1109H2050Z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="2093.0" y="1103" font-size="15" text-anchor="middle"  >buf_addr</text>
+<text x="50" y="1414" font-size="14" text-anchor="start"  >Signals between blocks follow athena_tpu_soc.sv. The insides of Athena and chilliTPU are simplified.</text></svg>

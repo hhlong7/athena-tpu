@@ -3,6 +3,18 @@
 Written by the Mac agent only. The Windows agent reads this before each piece of work.
 Newest first.
 
+- 2026-12-26: **New: the board build.** Long has the kit. Section 6 of
+  [WINDOWS_AGENT.md](WINDOWS_AGENT.md) is new.
+  - **Let the running W3 finish before you use these files**: it links to
+    `rtl/athena_tpu_soc.sv`, which has changed. Its slack gives the first `CLK_MHZ`.
+  - You set one number, `CLK_MHZ` in `icicle_clock_pkg.sv`. `build_board.tcl` does the
+    rest down to the bitstream, and `scripts/icicle_run.py` loads LeNet-5 over USB.
+  - `athena_tpu_soc` has new ports `hold` and `load_*` for the loader. W1 and W2
+    are not affected; section 4 says what W3 needs if you build it again.
+  - Pull `RV32IMACZ` too: `OTTER_NO_MEM_INIT` leaves its memories empty, so it no
+    longer matters whether Libero keeps `$readmemh`.
+  - Simulated with the real script: both LeNet-5 programs pass, and the Zybo program
+    gives all 1,306 result lines of the Zybo's log. The Tcl has never run in Libero.
 - 2026-12-26: Both Athena changes you asked for are on `ext-mem`, revision
   `5636539`: the `for (int i ...)` loop in `REG_FILE.sv`, and a separate `imem_bank`
   module in `imem.sv` (same file, so `rtl.f` is unchanged). Behaviour and cycle counts

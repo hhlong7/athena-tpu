@@ -7,7 +7,8 @@ LeNet-5.
 
 **In simulation, LeNet-5 runs 10.6 times faster with chilliTPU than on Athena
 alone** (180,531 against 1,922,120 clock cycles per digit), and every byte of
-every layer matches chilliTPU's Python model. Nothing here has run on a board yet.
+every layer matches chilliTPU's Python model. Nothing here has run on a board yet;
+the build for the PolarFire SoC Icicle Kit is [ready to try](#on-the-icicle-kit).
 
 ```mermaid
 flowchart LR
@@ -31,7 +32,7 @@ PyYAML. The two projects sit next to this folder:
 git clone https://github.com/hhlong7/athena-tpu
 git clone -b ext-mem https://github.com/hhlong7/athena-core RV32IMACZ
 git clone https://github.com/hhlong7/chiliTPU chilliTPU
-make -C chilliTPU vectors regs
+make -C chilliTPU vectors regs fw-vectors
 make -C athena-tpu -j4 test
 ```
 
@@ -41,6 +42,7 @@ takes about a minute.
 | Target | What it runs |
 | --- | --- |
 | `lenet` | LeNet-5 on four MNIST digits, with chilliTPU and again in C on Athena; checks every layer |
+| `zybo-lenet`, `zybo-lenet-m2`, `zybo-lenet-paper` | chilliTPU's own Zybo board program (two LeNet-5s at once), unchanged, on chilliTPU's three variants; must print what the Zybo printed |
 | `memory` | random loads, stores, atomics, device accesses and interrupts against external memory |
 | `matmul` | four single matrix multiplies, both ways |
 | `ordering` | loads, stores, atomics and timer interrupts against chilliTPU's bus |
@@ -49,6 +51,44 @@ takes about a minute.
 | `lenet-sram`, `memory-sram` | the same with the on-chip memory `rtl/axi_sram.sv` as external memory |
 | `bridge`, `memory-port`, `sram` | each bus port and the on-chip memory alone, with random accesses |
 | `memory-port-sram` | the external memory port against the on-chip memory |
+| `icicle` | the whole board design, loaded through a virtual serial port by the real `scripts/icicle_run.py`: loader tests, LeNet-5 and the Zybo program, with random power-up values |
+
+## On the Icicle Kit
+
+**Simulated only so far.** `board/icicle/icicle_top.sv` is the whole system for the
+kit's FPGA: the SoC, 256 KB of on-chip memory in place of DDR, and a loader on the USB
+serial port.
+
+1. Set the clock, one number in `board/icicle/icicle_clock_pkg.sv`.
+2. Build the bitstream in Libero with `board/icicle/build_board.tcl` and program it.
+3. Load LeNet-5 over USB, run it and get the comparison:
+
+```bash
+python scripts/icicle_run.py lenet --port COM5
+```
+
+The program is not part of the bitstream, so any program runs without a new build.
+`make icicle-programs` updates the ones in `board/icicle/programs`. Details are in
+[the build instructions](board/icicle/WINDOWS_AGENT.md#6-the-board-build).
+
+## The Zybo program with Athena in place of the Arm core
+
+chilliTPU's board program ran two LeNet-5s at once on a Zybo Z7-20, controlled by
+an Arm core. The same C file, compiled for Athena, gives the same result in
+simulation: every cycle count, and for the current design every output byte of
+every layer, equals the board's log.
+
+| chilliTPU variant | chilliTPU's cycles on the Zybo | chilliTPU's cycles in this SoC (simulation) |
+| --- | --- | --- |
+| baseline (`m2`) | 42,864 cycles | 42,864 |
+| paper's scheme | 30,216 | 30,216 |
+| current design | 15,662 | 15,662 |
+
+**This does not compare Athena with the Arm core.** The counter is inside chilliTPU
+and runs from START to DONE, after the processor has loaded everything, so it is the
+same whatever the processor. It shows that chilliTPU works unchanged in this SoC.
+The processor's own time was not recorded on the Zybo. The next section measures whole
+digits, with Athena preparing each layer.
 
 ## LeNet-5 results
 
@@ -115,7 +155,10 @@ LeNet above, the same layer is 6.2x faster.
 - `rtl/axil_master.sv` turns one device access into one AXI4-Lite transaction. A
   store is finished only when its write response arrives, so a later load cannot
   reach chilliTPU before the store has taken effect.
-- `rtl/athena_tpu_soc.sv` connects everything on one clock.
+- `rtl/athena_tpu_soc.sv` connects everything on one clock
+  ([drawing](docs/soc_architecture.pdf)).
+- `rtl/soc_loader.sv` holds Athena in reset while a computer writes a program into its
+  memories over a serial port, then carries what the program prints.
 - Athena gained two things for this: `IOBUS_READY`, which lets a device make the
   core wait, and the optional external memory port (`XMEM`). Both are described in
   its [architecture notes](https://github.com/hhlong7/athena-core/blob/ext-mem/docs/ARCHITECTURE.md).
@@ -138,5 +181,4 @@ LeNet above, the same layer is 6.2x faster.
 
 1. Matrix multiply through AXI4-Lite, in simulation. Done.
 2. Full LeNet-5 in simulation. Done.
-3. Athena alone on the PolarFire SoC Icicle Kit.
-4. Both together on the Icicle Kit.
+3. Both together on the PolarFire SoC Icicle Kit. Design and loader done in simulation.

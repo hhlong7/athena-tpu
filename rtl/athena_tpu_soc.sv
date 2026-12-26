@@ -11,12 +11,27 @@
 //   0x1200_0000  chilliTPU registers, 4 KB (chilliTPU docs/regmap.md)
 //   0x8000_0000  external data memory, cached, over m_axi_*
 //   others       the io_* bus: board devices, which answer in one cycle
+//
+//   hold keeps Athena and chilliTPU in reset while a loader reads and writes the
+//   two memories, one word per load_req, at the addresses above. A request is
+//   taken when load_ready is high; a read's word comes later with load_rvalid.
+//   Keep load_addr until then.
+//   Tie hold and load_* low when there is no loader.
 //////////////////////////////////////////////////////////////////////////////////
 module athena_tpu_soc #(
     parameter int TPU_VARIANT = 2
 ) (
     input  logic clk,
     input  logic rst,
+
+    input  logic        hold,
+    input  logic        load_req,
+    input  logic        load_we,
+    input  logic [31:0] load_addr,
+    input  logic [31:0] load_wdata,
+    output logic        load_ready,
+    output logic        load_rvalid,
+    output logic [31:0] load_rdata,
 
     output logic        io_rd,
     output logic        io_wr,
@@ -79,9 +94,37 @@ module athena_tpu_soc #(
 
     assign bus_error = tpu_bus_error || mem_bus_error;
 
+    // Loader: on-chip addresses go to Athena's LOAD_* port, external ones to the
+    // memory port. The memory port itself is not reset by hold, so a transaction
+    // in progress when hold rises still ends properly.
+    logic run_rst, load_x, load_ram, load_answer, load_ram_q;
+    logic [31:0] load_ram_rdata;
+
+    assign run_rst = rst || hold;
+    assign load_x = load_addr[31];
+    assign load_ram = hold && load_req && load_addr[31:16] == 16'b0;
+    assign load_ready = hold && (!load_x || x_ready);
+    assign load_rvalid = load_x ? x_rvalid : load_answer;
+    assign load_rdata = load_x ? x_rdata : load_ram_q ? load_ram_rdata : 32'b0;
+
+    always_ff @(posedge clk) begin
+        load_answer <= !rst && hold && load_req && !load_we && !load_x;
+        load_ram_q <= load_ram;
+    end
+
+    logic p_req, p_we, p_burst;
+    logic [31:0] p_addr, p_wdata;
+    logic [3:0] p_wstrb;
+    assign p_req = hold ? (load_req && load_x) : x_req;
+    assign p_we = hold ? load_we : x_we;
+    assign p_burst = !hold && x_burst;
+    assign p_addr = hold ? load_addr : x_addr;
+    assign p_wdata = hold ? load_wdata : x_wdata;
+    assign p_wstrb = hold ? 4'b1111 : x_wstrb;
+
     axi4_master MEMORY_PORT (
         .clk(clk), .rst(rst),
-        .req(x_req), .we(x_we), .burst(x_burst), .addr(x_addr), .wdata(x_wdata), .wstrb(x_wstrb),
+        .req(p_req), .we(p_we), .burst(p_burst), .addr(p_addr), .wdata(p_wdata), .wstrb(p_wstrb),
         .ready(x_ready), .rvalid(x_rvalid), .rdata(x_rdata), .idle(x_idle), .bus_error(mem_bus_error),
         .m_axi_awaddr(m_axi_awaddr),
         .m_axi_awlen(m_axi_awlen),
@@ -112,7 +155,7 @@ module athena_tpu_soc #(
 
     OTTER_MCU #(.XMEM(1'b1)) CPU (
         .CLK(clk),
-        .RESET(rst),
+        .RESET(run_rst),
         .INTR(1'b0),
         .IOBUS_IN(bus_rdata),
         .IOBUS_READY(bus_ready),
@@ -124,12 +167,12 @@ module athena_tpu_soc #(
         .XMEM_REQ(x_req), .XMEM_WE(x_we), .XMEM_BURST(x_burst), .XMEM_ADDR(x_addr),
         .XMEM_WDATA(x_wdata), .XMEM_WSTRB(x_wstrb), .XMEM_READY(x_ready),
         .XMEM_RVALID(x_rvalid), .XMEM_RDATA(x_rdata), .XMEM_IDLE(x_idle),
-        .LOAD_EN(1'b0),
-        .LOAD_WE(1'b0),
-        .LOAD_RE(1'b0),
-        .LOAD_ADDR(32'b0),
-        .LOAD_DATA(32'b0),
-        .LOAD_RDATA()
+        .LOAD_EN(hold),
+        .LOAD_WE(load_ram && load_we),
+        .LOAD_RE(load_ram && !load_we),
+        .LOAD_ADDR(load_addr),
+        .LOAD_DATA(load_wdata),
+        .LOAD_RDATA(load_ram_rdata)
     );
 
     logic [11:0] awaddr, araddr;
@@ -140,7 +183,7 @@ module athena_tpu_soc #(
     logic [1:0] bresp, rresp;
 
     axil_master #(.ADDR_W(12)) BRIDGE (
-        .clk(clk), .rst(rst),
+        .clk(clk), .rst(run_rst),
         .req_rd(bus_rd && tpu_sel), .req_wr(bus_wr && tpu_sel),
         .req_addr(bus_addr[11:0]), .req_wdata(bus_wdata), .req_size(bus_size),
         .ready(tpu_ready), .rdata(tpu_rdata), .bus_error(tpu_bus_error),
@@ -161,7 +204,7 @@ module athena_tpu_soc #(
 
 `ifdef SIM_AXI_DELAY
     axil_delay DELAY (
-        .clk(clk), .rst(rst),
+        .clk(clk), .rst(run_rst),
         .s_awaddr(awaddr), .s_awvalid(awvalid), .s_awready(awready),
         .s_wdata(wdata), .s_wstrb(wstrb), .s_wvalid(wvalid), .s_wready(wready),
         .s_bresp(bresp), .s_bvalid(bvalid), .s_bready(bready),
@@ -181,7 +224,7 @@ module athena_tpu_soc #(
 `endif
 
     mt_top #(.VARIANT(TPU_VARIANT)) TPU (
-        .clk(clk), .rst_n(!rst),
+        .clk(clk), .rst_n(!run_rst),
         .s_axi_awaddr(t_awaddr), .s_axi_awvalid(t_awvalid), .s_axi_awready(t_awready),
         .s_axi_wdata(t_wdata), .s_axi_wstrb(t_wstrb), .s_axi_wvalid(t_wvalid), .s_axi_wready(t_wready),
         .s_axi_bresp(t_bresp), .s_axi_bvalid(t_bvalid), .s_axi_bready(t_bready),

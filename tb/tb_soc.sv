@@ -62,7 +62,9 @@ module tb_soc;
     );
 `endif
 
-    athena_tpu_soc #(.TPU_VARIANT(TPU_VARIANT)) dut (.*);
+    athena_tpu_soc #(.TPU_VARIANT(TPU_VARIANT)) dut (
+        .hold(1'b0), .load_req(1'b0), .load_we(1'b0), .load_addr(32'b0), .load_wdata(32'b0),
+        .load_ready(), .load_rvalid(), .load_rdata(), .*);
 
     assign io_rdata = (io_addr == 32'h1100_0084) ? 32'd1 : 32'd0;
 

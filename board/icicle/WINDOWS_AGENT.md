@@ -4,9 +4,10 @@ You are a coding agent on Long's Windows laptop. Another agent, on Long's Mac,
 owns the RTL and the simulations. You own everything that needs Libero SoC. The two
 of you talk only through this repository, so **what is not pushed did not happen**.
 
-**Your goal now:** a trial build that answers three questions. Does Athena fit the
-FPGA on the PolarFire SoC Icicle Kit, does chilliTPU, and how fast does each run? No
-board is needed. Do not build a bitstream or program anything.
+**Your goal now:** LeNet-5 running on the PolarFire SoC Icicle Kit, on Athena and
+chilliTPU together. Long has the kit. The trial builds (sections 3 to 5) find how fast
+each part runs; the board build (section 6) makes the bitstream and runs LeNet-5. Let
+the W3 run you have started finish, then do section 6.
 
 Read first: this file, the [project README](../../README.md), then
 [STATUS.md](STATUS.md) and [MAC_NOTES.md](MAC_NOTES.md) for where things stand.
@@ -26,8 +27,9 @@ Read first: this file, the [project README](../../README.md), then
    and text reports under 1 MB each.
 6. Long does these, not you: create the Microchip account, request the license,
    accept license terms, install software. Tell Long what is needed and wait.
-7. Do not buy the board or tell Long to. This build is what decides whether it is
-   worth buying.
+7. Write to the kit only when Long says it is connected and that you may. Ask before
+   the first time: it replaces the FPGA design the kit came with. Never write the boot
+   memory (eNVM) or the eMMC.
 
 ## 2. Set up
 
@@ -95,7 +97,7 @@ Check each of these; they are the likely causes of trouble.
 - **LUT size.** PolarFire LUTs have 4 inputs and Xilinx's have 6, so expect more of
   them. Do not compare the two counts directly; use the percentage of the device.
 
-## 4. The three builds
+## 4. The trial builds
 
 Write one Tcl script, `board/icicle/build_fit.tcl`, that takes the build name and
 the clock period as arguments, creates the project, runs `SYNTHESIZE`, `PLACEROUTE`
@@ -119,7 +121,6 @@ Each build needs a small wrapper, `board/icicle/fit_<name>.sv`:
 | --- | --- | --- |
 | **W1** `athena` | `OTTER_MCU #(.XMEM(0))` | files in `RV32IMACZ/rtl.f`, in order |
 | **W2** `tpu` | chilliTPU's `mt_top`, default parameters | the `rtl/` lines of `chilliTPU/tb/mt_top/files.f`, in order |
-| **W3** `soc` | `athena_tpu_soc` with its `m_axi_*` pins on an on-chip memory | all of the above, then `athena-tpu/rtl/*.sv` |
 
 **W1 details**
 
@@ -134,19 +135,11 @@ Each build needs a small wrapper, `board/icicle/fit_<name>.sv`:
   `otter_prepare_mem` in `RV32IMACZ/tools/vivado/otter_common.tcl` does exactly this
   and uses no Vivado commands, so copy it.
 
-**W3 details**
-
-- `rtl/axi_sram.sv` is the on-chip memory that stands in for DDR. In the wrapper,
-  connect its port to the `m_axi_*` pins of `athena_tpu_soc`, name for name, and
-  leave `FILE` empty. Both resets are active high. `tb/axi_ram.sv` is simulation
-  only; do not use it.
-- It must become LSRAM. As a check, Yosys maps it to 64 of Xilinx's 36 Kbit block
-  RAMs, about 60 LUTs and about 64 flip-flops. If Libero gives thousands of either,
-  the memory was not recognized: report it.
-- If the FPGA runs out of LSRAM, build with `BYTES` set to `128 * 1024`. LeNet-5
-  still fits. Report both results.
-- Feed `io_rdata` from the shift register. The memory files are the same as for W1.
-- Do W1 and W2 first. Start W3 at the slower of the two clocks they met.
+**W3** `soc`: both designs with `axi_sram`, in `fit_soc.sv`. One finished run is enough:
+its slack gives the first clock for section 6, and further steps are done there, on the
+real top level. `athena_tpu_soc` has since gained the loader's ports. To build W3 again,
+tie `hold`, `load_req`, `load_we`, `load_addr` and `load_wdata` low in `fit_soc.sv`, and
+add `RV32IMACZ/board/uart.sv` to its sources.
 
 **Clock targets.** Start W1 at 40 ns (25 MHz) and W2 at 20 ns (50 MHz). Then:
 
@@ -175,7 +168,104 @@ In `board/icicle/reports/<build>_<period>ns/`, as text:
   values, combinational loops, and RAMs that became registers. Give a count and the
   first few of each kind, not the whole log.
 
-## 6. How to report
+## 6. The board build
+
+`icicle_top.sv` is the whole system: PLL, reset, Athena, chilliTPU, 256 KB of on-chip
+memory (`rtl/axi_sram.sv`) and a loader on the USB serial port. LeNet-5 is **not** in
+the bitstream. The computer sends it over USB, so one bitstream runs every program and
+no memory contents have to survive Libero.
+
+It passes in simulation, with the real loading script, with the macros below and with
+random power-up values. **None of the Tcl has run in Libero**: it was only checked with
+stand-ins for Libero's commands. Expect to fix something, most likely the two
+`create_and_configure_core` calls. You may edit every file in `board/icicle/`.
+
+### 6.1 Set the clock
+
+One number, in `icicle_clock_pkg.sv`:
+
+```systemverilog
+localparam int CLK_MHZ = 50;
+```
+
+The PLL, the timing constraints and the serial port all follow it. Whole MHz only.
+Take W3's result, rounded **down** to a whole MHz: 1000 / (period - setup slack). If W3
+met 16.726 ns, that is 59 or a little more. If W3 did not finish, start at 50, which W1
+and W2 both met alone. Then step as in section 4, and leave the file at the fastest
+value that met timing.
+
+### 6.2 Build
+
+Pull `athena-tpu` (`icicle`) and `RV32IMACZ` (`ext-mem`) first, when no build is
+running: projects link to the source files. Athena must have the
+`OTTER_NO_MEM_INIT` macro: `git -C ../../../RV32IMACZ grep OTTER_NO_MEM_INIT` must
+print lines from `imem.sv` and `otter_memory_v1_07.sv`.
+
+```powershell
+libero SCRIPT:build_board.tcl "SCRIPT_ARGS:build" LOGFILE:build_board.log
+```
+
+It stops with an error, and makes no bitstream, if timing is not met or if the clock in
+the timing report is not the one asked for. Check these once by hand:
+
+- The PLL's configured output is `CLK_MHZ`, and `*derived*.sdc` has a 20 ns clock on
+  `REF_CLK_50MHz` and the PLL output. If the constraints did not reach synthesis and
+  place and route, the slack means nothing.
+- `axi_sram`'s memory, Athena's data memory and both instruction memories became LSRAM.
+  If the FPGA runs out, set `BYTES` to `128 * 1024` in `icicle_top.sv`: LeNet-5 still
+  fits.
+- Pins and voltages in the pin report equal `icicle.pdc`. They come from Microchip's
+  reference design.
+- No flip-flop relies on a power-up value.
+
+Copy the area and timing into `STATUS.md` as for W1. `summarize.py` expects the names
+of the trial builds; extend it.
+
+### 6.3 Program the kit
+
+Ask Long first (rule 7). Long checks the label: `MPFS250T_ES` instead of `MPFS250T`
+means the older kit, which needs `-die MPFS250T_ES` and a new build.
+
+- Jumpers J9 and J24 closed (embedded FlashPro6). Micro-USB to **J33** for programming
+  and to **J11** for the serial ports, then power.
+
+```powershell
+libero SCRIPT:build_board.tcl "SCRIPT_ARGS:program" LOGFILE:program_board.log
+```
+
+LED0 then blinks. Microchip's original design can be put back with the job file from
+the releases of its icicle-kit-reference-design.
+
+### 6.4 Run LeNet-5
+
+From `C:\fpga\athena-tpu`, with `python -m pip install pyserial` done once:
+
+```powershell
+python scripts/icicle_run.py
+python scripts/icicle_run.py lenet --port COM5 --save board/icicle/results/lenet.txt
+python scripts/icicle_run.py zybo_lenet --port COM5 --save board/icicle/results/zybo_lenet.txt
+```
+
+The first line lists the ports; use the first of the kit's four (interface 0). Loading
+takes about 10 seconds. The script checks that the memory holds what was sent, runs the
+program and prints the comparison:
+
+- `lenet`: one digit with chilliTPU and in C on Athena alone. In simulation: about
+  180,000 against 1,831,300 cycles.
+- `zybo_lenet`: the program that ran on the Zybo. Every cycle count and output byte
+  must equal the Zybo's log.
+
+If a program fails or a count differs, push the saved output and say so in `STATUS.md`.
+Do not change `sw/` or `rtl/`.
+
+| Symptom | Look at |
+| --- | --- |
+| LED0 does not blink | PLL not locked, or `DEVICE_INIT_DONE` never high |
+| LED0 blinks, no answer | wrong one of the four ports; `UART_TXD` and `UART_RXD` swapped |
+| "does not hold what was sent" | memory mapping, hold time, or timing not really met |
+| LED3 on | the program failed, or an AXI error |
+
+## 7. How to report
 
 Two files, one writer each, so that they never conflict:
 
@@ -196,13 +286,10 @@ met 40 ns" with the percentage from the report.
 If you are blocked, try to solve it for about 30 minutes. Then push what you have
 with the error text, and carry on with another build if you can.
 
-## 7. Done when
+## 8. Done when
 
-- W1 and W2 each have a clock that met timing after place and route, or a clear
-  reason why they do not fit.
-- `STATUS.md` answers its three questions. Until W3 is built, "do both fit
-  together?" is the sum of W1 and W2; say that it is a sum.
-- Everything needed to repeat the builds is pushed: script, wrappers, constraints.
-
-Then stop and tell Long. The board work (clock, reset, UART, DDR) is planned after
-these results.
+- `icicle_top` met timing at a clock you can name, and the next step up did not.
+- LeNet-5 and the Zybo program both ended with PASS on the kit, and their output is in
+  `board/icicle/results/`.
+- `STATUS.md` says which revisions were built, the clock, the area, and the results.
+- Everything needed to repeat it is pushed.

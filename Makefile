@@ -17,9 +17,9 @@ RTL        := $(ATHENA_RTL) $(TPU_RTL) $(SOC_RTL)
 TB         := tb/axil_delay.sv tb/axi_ram.sv tb/tb_soc.sv
 VFLAGS     := --binary --timing -O3 -j 4 -Wno-fatal -Wno-lint -Wno-style --quiet --x-initial unique
 
-.PHONY: all test bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet lenet-delay memory memory-delay matmul ordering ordering-delay matmul-delay matmul-m2 matmul-paper lint clean
+.PHONY: all test bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet lenet-delay memory memory-delay matmul ordering ordering-delay matmul-delay matmul-m2 matmul-paper zybo-lenet zybo-lenet-m2 zybo-lenet-paper icicle icicle-ram icicle-xram icicle-control icicle-lenet icicle-zybo_lenet icicle-programs lint clean
 all: test
-test: bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet memory lenet-delay memory-delay matmul ordering matmul-delay ordering-delay matmul-m2 matmul-paper
+test: bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet memory lenet-delay memory-delay matmul ordering matmul-delay ordering-delay matmul-m2 matmul-paper zybo-lenet zybo-lenet-m2 zybo-lenet-paper icicle
 
 # ---- simulators: <default>, _delay (random AXI waits), _sram (on-chip external memory),
 #      _m2 and _paper (other TPU variants)
@@ -48,12 +48,32 @@ $(BUILD)/sram/sim: rtl/axi_sram.sv tb/tb_axi_sram.sv
 	@mkdir -p $(@D)
 	verilator $(VFLAGS) --top-module tb_axi_sram -Mdir $(@D) $^ -o sim > $(@D)/build.log 2>&1 || { tail -30 $(@D)/build.log; exit 1; }
 
+# The Icicle Kit board, built with the macros of the real build (build_board.tcl):
+# memories without contents, and no power-up values.
+ICICLE_RTL := $(ATHENA)/board/uart.sv board/icicle/icicle_clock_pkg.sv rtl/soc_loader.sv board/icicle/icicle_top.sv
+$(BUILD)/icicle/sim: $(RTL) $(ICICLE_RTL) tb/tb_icicle.sv tb/uart_pty.cpp
+	@mkdir -p $(@D)
+	verilator $(VFLAGS) +define+SYNTHESIS +define+OTTER_ASIC_SYNTH +define+OTTER_NO_MEM_INIT --top-module tb_icicle -Mdir $(@D) $(abspath $^) -o sim > $(@D)/build.log 2>&1 || { tail -30 $(@D)/build.log; exit 1; }
+icicle: icicle-ram icicle-xram icicle-control icicle-lenet icicle-zybo_lenet
+icicle-ram icicle-xram icicle-control: icicle-%: $(BUILD)/icicle/sim
+	@python3 tb/test_icicle.py $< $*
+icicle-lenet icicle-zybo_lenet: icicle-%: $(BUILD)/icicle/sim board/icicle/programs/%.bin
+	@python3 tb/test_icicle.py $< $*
+# What scripts/icicle_run.py loads. Kept in the repository, so that the computer at
+# the board needs no compiler.
+icicle-programs: board/icicle/programs/lenet.bin board/icicle/programs/zybo_lenet.bin
+board/icicle/programs/%.bin: $(BUILD)/%.mem
+	@mkdir -p $(@D)
+	cp $(BUILD)/$*.bin $@ && cp $(BUILD)/$*.xbin $(@D)/$*.xbin && chmod 644 $@ $(@D)/$*.xbin
+
 # ---- programs
 $(BUILD)/lenet_data.h: scripts/make_lenet.py
 	@mkdir -p $(@D)
 	python3 scripts/make_lenet.py $(TPU) $@
 $(BUILD)/lenet.elf: $(BUILD)/lenet_data.h
 $(BUILD)/memory.elf: CFLAGS += -fno-strict-aliasing   # reads one array at several sizes
+# chilliTPU's own board program; `make regs fw-vectors` there makes its headers.
+$(BUILD)/zybo_lenet.elf: $(TPU)/fw/src/main.c $(TPU)/fw/src/vectors_lenet.h
 $(BUILD)/vectors.h: scripts/make_vectors.py
 	@mkdir -p $(@D)
 	python3 scripts/make_vectors.py $(TPU)/vectors $@
@@ -68,7 +88,17 @@ $(BUILD)/%.mem: $(BUILD)/%.elf
 # ---- runs: $(call run,<simulator>,<program>)
 define run
 @mkdir -p $(BUILD)/run_$@ && cp $(BUILD)/$(2).mem $(BUILD)/run_$@/Test_All.mem && cp $(BUILD)/$(2).xmem $(BUILD)/run_$@/XMem.mem
-@cd $(BUILD)/run_$@ && ../$(1)/sim $(3) $(SIM_ARGS) > log.txt 2>&1; echo "== $@"; grep -v '^- ' log.txt; grep -q 'TB PASS' log.txt
+@cd $(BUILD)/run_$@ && ../$(1)/sim $(3) $(SIM_ARGS) > log.txt 2>&1; echo "== $@"; grep -vE '^(- |DUMP |Y )' log.txt; grep -q 'TB PASS' log.txt
+endef
+# The run must print what the Zybo printed (results/board/<design>.log): cycles and
+# every layer's output bytes (the older m2 and paper logs have only the cycles).
+BOARD_LINES = tr -d '\r' < $(1) | grep -E '^($(2)) '
+define same_as_board
+@$(call BOARD_LINES,$(TPU)/results/board/$(1).log,$(2)) > $(BUILD)/run_$@/board.txt; \
+ $(call BOARD_LINES,$(BUILD)/run_$@/log.txt,$(2)) > $(BUILD)/run_$@/soc.txt; \
+ test -s $(BUILD)/run_$@/board.txt && diff $(BUILD)/run_$@/board.txt $(BUILD)/run_$@/soc.txt > $(BUILD)/run_$@/diff.txt \
+ && echo "same as the Zybo log $(1).log: $$(grep -c . $(BUILD)/run_$@/board.txt) lines" \
+ || { echo "DIFFERS from the Zybo log $(1).log:"; head $(BUILD)/run_$@/diff.txt; exit 1; }
 endef
 bridge: $(BUILD)/bridge/sim
 	@$< $(SIM_ARGS) > $(BUILD)/bridge/log.txt; echo "== $@"; grep -v '^- ' $(BUILD)/bridge/log.txt; grep -q '^PASS' $(BUILD)/bridge/log.txt
@@ -84,6 +114,15 @@ lenet: $(BUILD)/soc_std/sim $(BUILD)/lenet.mem
 	$(call run,soc_std,lenet)
 lenet-delay: $(BUILD)/soc_delay/sim $(BUILD)/lenet.mem
 	$(call run,soc_delay,lenet,+MEM_LATENCY=20 +MEM_JITTER=4)
+zybo-lenet: $(BUILD)/soc_sram/sim $(BUILD)/zybo_lenet.mem
+	$(call run,soc_sram,zybo_lenet)
+	$(call same_as_board,ours,RESULT|DUMP|Y|PASS|FAIL)
+zybo-lenet-m2: $(BUILD)/soc_m2/sim $(BUILD)/zybo_lenet.mem
+	$(call run,soc_m2,zybo_lenet)
+	$(call same_as_board,m2,RESULT|PASS|FAIL)
+zybo-lenet-paper: $(BUILD)/soc_paper/sim $(BUILD)/zybo_lenet.mem
+	$(call run,soc_paper,zybo_lenet)
+	$(call same_as_board,paper,RESULT|PASS|FAIL)
 memory: $(BUILD)/soc_std/sim $(BUILD)/memory.mem
 	$(call run,soc_std,memory)
 memory-delay: $(BUILD)/soc_delay/sim $(BUILD)/memory.mem

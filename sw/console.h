@@ -17,7 +17,7 @@ static void put_u(uint32_t v) {
     do b[i++] = (char)('0' + v % 10u); while (v /= 10u);
     while (i) put_c(b[--i]);
 }
-static void put_kv(const char *k, uint32_t v) { put_s(k); put_u(v); }
+__attribute__((unused)) static void put_kv(const char *k, uint32_t v) { put_s(k); put_u(v); }
 
 static inline uint32_t cycles(void) {
     uint32_t c;
