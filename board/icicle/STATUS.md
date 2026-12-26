@@ -16,8 +16,11 @@ line 35, `static int i = 0;` at the start of an unnamed `initial` block:
 (`FP_REG_FILE`, `BranchPredictor`, `ReorderBuffer`) and two simulation-only checks.
 `OTTER_ASIC` and `OTTER_L2` are not defined.
 
-**For the board build** (the Mac's call, not needed for these trial builds): the
-instruction memories lose their `$readmemh` contents. See the second question below.
+Also needed before a board build, not for these trial builds: `RV32IMACZ/rtl/mem/imem.sv`
+lines 74-97 lose their `$readmemh` contents, because Synplify drops them for a memory
+declared inside a `generate` loop. Please move the bank (`ram`, its `initial $readmemh` and
+its `always_ff`) into a module of its own, with the file name as a parameter, and
+instantiate that in the loop. Tested here on a copy: all 32 LSRAM then have contents.
 
 **Needs from Long:** nothing.
 
@@ -48,7 +51,11 @@ instruction memories lose their `$readmemh` contents. See the second question be
   - Instruction memory (`imem.sv`, 64 LSRAM: `OTTER_IMEM` and `OTTER_IMEM_PREFETCH`):
     **lost.** No block has an `INIT` value, although the log says
     `Opening data file Test_All.mem.bank0.mem` to `bank7.mem` and gives no error. On a
-    board the core would fetch from memory without a program. Cause not known yet.
+    board the core would fetch from memory without a program.
+  - Cause: the memory is declared inside a `generate` loop. In small synthesis runs,
+    `imem.sv` alone gives 32 LSRAM, 0 with contents. A literal file name, a `genvar`
+    declared outside the loop, or `always` for `always_ff` change nothing. With the bank in
+    its own module, 32 of 32 have contents.
 - Which path limits Athena's clock? At 40 ns: from the reorder buffer's head pointer
   (`OTTER_ROB/head_rep[0]`) through the memory queue's age comparison and issue choice
   (`OTTER_LSU/MEMQ`) to `OTTER_LSU/out_q.value[3]`. 17.509 ns, of which 5.443 logic and
@@ -58,6 +65,8 @@ instruction memories lose their `$readmemh` contents. See the second question be
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-26 00:06: Found why the instruction memory loses its contents (small synthesis runs, not
+  Athena builds). The license allows one synthesis at a time on this computer.
 - 2026-12-25 23:57: Started W1 at 17.677 ns.
 - 2026-12-25 23:57: W1 at 40 ns **met**: setup slack 22.323 ns, hold slack 0.059 ns.
   Synthesis 5 min, place and route 19 min, timing reports 22 min. No latches, undriven
