@@ -58,7 +58,9 @@ out = [f"Build:     {run}",
        f"Worst setup slack: {setup} ns ({field('Operating Conditions:', smax)})",
        f"Worst hold slack:  {hold} ns ({field('Operating Conditions:', smin)})",
        ""]
-if not (rep / f"{top}_max_timing_{CORNERS[0]}.txt").exists():
+one = rep / f"{top}_max_timing_{CORNERS[0]}.txt"
+# A report that was switched off is a stub that says so.
+if not one.exists() or "This report was not generated" in one.read_text(errors="replace"):
     CORNERS = ()
     out[-1] = "Those are the worst of all three corners; single-corner reports were not made."
 else:

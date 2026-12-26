@@ -4,5 +4,5 @@
 // serial port. Timing constraints follow from the PLL. Change it here only, then
 // build again.
 package icicle_clock_pkg;
-    localparam int CLK_MHZ = 65;
+    localparam int CLK_MHZ = 58;
 endpackage

@@ -5,9 +5,9 @@ Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGEN
 **Now:** W1, W2 and W3 are done. Fastest targets met: Athena **16.726 ns (59.8 MHz)**,
 chilliTPU **8.245 ns (121.3 MHz)**, both together with 256 KB of on-chip memory
 **16.726 ns (59.8 MHz)**, one run, with 1.385 ns of setup slack. All of these are for the
-chip `MPFS250T`. **Running:** the board build `icicle_top` at 65 MHz for
-the kit's own chip, `MPFS250T_ES`, since 2026-12-26 06:24. 65 is 1000 / (16.726 - 1.385) = 65.2,
-rounded down.
+chip `MPFS250T`. The board build `icicle_top` is for the kit's own chip, `MPFS250T_ES`:
+**65 MHz was not met** (setup slack -1.673 ns). **Running:** 58 MHz, since 2026-12-26 08:39.
+58 is 1000 / (15.385 + 1.673) = 58.6, rounded down. There is no bitstream yet.
 
 **Blocked on:** nothing.
 
@@ -29,8 +29,12 @@ contents.
 
 ## Results after place and route
 
+`board` is for `MPFS250T_ES`, W1 to W3 are for `MPFS250T`. The timing report for
+`MPFS250T_ES` names the data source "Production".
+
 | Build | Target | Met? | Setup slack | Hold slack | 4LUT | Flip-flops | LSRAM | uSRAM | Math | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| board | 65 MHz (15.385 ns) | **not met** | -1.673 ns | 0.033 ns | 113962 (44.83%) | 59332 (23.34%) | 388 (47.78%) | 282 (11.99%) | 176 (22.45%) | [board_65MHz](reports/board_65MHz/summary.txt) |
 | W3 soc | 16.726 ns | **met** | 1.385 ns | 0.029 ns | 114071 (44.88%) | 59352 (23.35%) | 388 (47.78%) | 281 (11.95%) | 176 (22.45%) | [soc_16.726ns](reports/soc_16.726ns/summary.txt) |
 | W2 tpu | 8.245 ns | **met** | 0.221 ns | 0.028 ns | 33555 (13.20%) | 26892 (10.58%) | 164 (20.20%) | 130 (5.53%) | 168 (21.43%) | [tpu_8.245ns](reports/tpu_8.245ns/summary.txt) |
 | W2 tpu | 8.178 ns | **not met** | -0.067 ns | 0.041 ns | 33664 (13.24%) | 26899 (10.58%) | 164 (20.20%) | 130 (5.53%) | 168 (21.43%) | [tpu_8.178ns](reports/tpu_8.178ns/summary.txt) |
@@ -48,6 +52,12 @@ contents.
 - Which path limits both together? From one bit of the program counter to another
   (`CPU/pc_out[6]` to `CPU/pc_out[14]`): 15.248 ns, of which 4.449 logic and 10.799 routing.
   It is inside Athena, as are the next four.
+- Which path limits the board build? At 65 MHz (not met): from the store buffer's entry
+  count (`OTTER_LSU/STORE_BUFFER/count_q_fast[1]`) to the enable of the data cache's
+  replacement bits (`OTTER_LSU/DCACHE/TAGS/g_plru.tree[0]`): 16.685 ns, of which 5.732 logic
+  and 10.953 routing. On the way it goes through the store buffer's address compare,
+  `dcache_miss_start`, `x_addr[18]` and `tpu_sel` in `athena_tpu_soc`. The 20 worst paths all
+  go from the store buffer to `g_plru.tree`.
 - Does Libero keep `$readmemh` contents? **Yes since Athena `5636539`**: in the netlist of W3
   all 64 LSRAM of the instruction memory and all 32 of the data memory have `INIT` values.
   With `c147adb` **only partly**, going by the netlist from synthesis (`fit_athena.vm`) of
@@ -79,6 +89,14 @@ contents.
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-26 08:39: Started the board build at 58 MHz.
+- 2026-12-26 08:38: The board build at 65 MHz **was not met**: setup slack -1.673 ns, hold slack
+  0.033 ns (no hold violations). The script stopped there, so no bitstream was made.
+  - Synthesis 20 min, place and route 74 min, timing reports 40 min.
+  - The pin report has all 7 pins on the balls of `icicle.pdc`: Bank0 1.8 V, Bank1 3.3 V.
+  - No latches, undriven nets or combinational loops were reported. All 112,406 setup
+    checks inside the design are constrained; only the serial and LED pins are not.
+  - `summarize.py` now copes with single-corner reports that are switched off.
 - 2026-12-26 07:05: Synthesis of the board build passed (11 min); place and route is running.
   - Synplify has the 65 MHz PLL clock (15.385 ns), so the constraints reached it.
   - 388 LSRAM of 812 (47%): `axi_sram` 128, Athena's data memory 32, instruction memories 64,
