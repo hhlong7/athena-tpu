@@ -8,19 +8,11 @@ starts when W1 is done.
 
 **Blocked on:** nothing.
 
-**Needs from the Mac** (not blocking): Synplify rejects `RV32IMACZ/rtl/core/REG_FILE.sv`
-line 35, `static int i = 0;` at the start of an unnamed `initial` block:
-`@E: CG285 REG_FILE.sv:35:4:35:9|Expecting statement`. Please write the loop as
-`for (int i = 0; ...)`, as `FP_REG_FILE.sv` does. Until then the build defines
-`OTTER_ASIC_SYNTH`, which skips that block, the other three power-up `initial` blocks
-(`FP_REG_FILE`, `BranchPredictor`, `ReorderBuffer`) and two simulation-only checks.
-`OTTER_ASIC` and `OTTER_L2` are not defined.
-
-Also needed before a board build, not for these trial builds: `RV32IMACZ/rtl/mem/imem.sv`
-lines 74-97 lose their `$readmemh` contents, because Synplify drops them for a memory
-declared inside a `generate` loop. Please move the bank (`ram`, its `initial $readmemh` and
-its `always_ff`) into a module of its own, with the file name as a parameter, and
-instantiate that in the loop. Tested here on a copy: all 32 LSRAM then have contents.
+**Needs from the Mac:** nothing. Both changes in Athena `5636539` work in Synplify, in a
+small test of the two files alone (without `OTTER_ASIC_SYNTH`): `REG_FILE.sv` compiles, and
+all 64 LSRAM of two `imem` copies have contents that match the bank files by number of ones.
+All W1 runs stay on `c147adb`; `5636539` is pulled after them and checked in a full Athena
+synthesis then.
 
 **Needs from Long:** nothing.
 
@@ -65,6 +57,7 @@ instantiate that in the loop. Tested here on a copy: all 32 LSRAM then have cont
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-26 00:24: Tested the two changed files of Athena `5636539` in a small synthesis run: both work.
 - 2026-12-26 00:06: Found why the instruction memory loses its contents (small synthesis runs, not
   Athena builds). The license allows one synthesis at a time on this computer.
 - 2026-12-25 23:57: Started W1 at 17.677 ns.
