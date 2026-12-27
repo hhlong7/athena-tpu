@@ -1,0 +1,91 @@
+SmartTime Version 2026.1.0.17
+Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)
+Date: Sat Dec 26 15:55:39 2026 
+ Design              icicle_top         
+ Family              PolarFireSoC       
+ Die                 MPFS250T_ES        
+ Package             FCVG484            
+ Temperature Range   0 - 100 C          
+ Voltage Range       1.0185 - 1.0815 V  
+ Speed Grade         STD                
+
+
+
+Coverage Summary
+
++---------------+---------------+---------------+---------------+
+| Type of check | Constrained   | UnConstrained | Total         |
++---------------+---------------+---------------+---------------+
+| Setup         |        112413 |             0 |        112413 |
+| Recovery      |             0 |             0 |             0 |
+| Output Setup  |             0 |             5 |             5 |
+| Total Setup   |        112413 |             5 |        112418 |
++---------------+---------------+---------------+---------------+
+| Hold          |        112413 |             0 |        112413 |
+| Removal       |             0 |             0 |             0 |
+| Output Hold   |             0 |             5 |             5 |
+| Total Hold    |        112413 |             5 |        112418 |
++---------------+---------------+---------------+---------------+
+
+Clock domain: PLL/icicle_pll_0/pll_inst_0/OUT0
+
++---------------+---------------+---------------+---------------+
+| Type of check | Constrained   | UnConstrained | Total         |
++---------------+---------------+---------------+---------------+
+| Setup         |        112413 |             0 |        112413 |
+| Recovery      |             0 |             0 |             0 |
+| Output Setup  |             0 |             5 |             5 |
+| Total Setup   |        112413 |             5 |        112418 |
++---------------+---------------+---------------+---------------+
+| Hold          |        112413 |             0 |        112413 |
+| Removal       |             0 |             0 |             0 |
+| Output Hold   |             0 |             5 |             5 |
+| Total Hold    |        112413 |             5 |        112418 |
++---------------+---------------+---------------+---------------+
+
+Enhancement Suggestions
+
+ - Max input delay constraint missing on port:
+   UART_RXD
+
+ - Min input delay constraint missing on port:
+   UART_RXD
+
+
+ - Max output delay constraint missing on ports:
+   LED0, LED1, LED2, LED3, UART_TXD
+
+ - Min output delay constraint missing on ports:
+   LED0, LED1, LED2, LED3, UART_TXD
+
+
+
+
+Clock domain: REF_CLK_50MHz
+
++---------------+---------------+---------------+---------------+
+| Type of check | Constrained   | UnConstrained | Total         |
++---------------+---------------+---------------+---------------+
+| Setup         |             0 |             0 |             0 |
+| Recovery      |             0 |             0 |             0 |
+| Output Setup  |             0 |             0 |             0 |
+| Total Setup   |             0 |             0 |             0 |
++---------------+---------------+---------------+---------------+
+| Hold          |             0 |             0 |             0 |
+| Removal       |             0 |             0 |             0 |
+| Output Hold   |             0 |             0 |             0 |
+| Total Hold    |             0 |             0 |             0 |
++---------------+---------------+---------------+---------------+
+
+
+Input to Output
++---------------+---------------+---------------+---------------+
+| Type of check | Constrained   | UnConstrained | Total         |
++---------------+---------------+---------------+---------------+
+| Output Setup  |             0 |             0 |             0 |
++---------------+---------------+---------------+---------------+
+| Output Hold   |             0 |             0 |             0 |
++---------------+---------------+---------------+---------------+
+
+
+

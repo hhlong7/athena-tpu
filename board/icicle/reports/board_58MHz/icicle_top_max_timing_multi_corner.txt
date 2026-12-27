@@ -1,0 +1,1819 @@
+Timing Report Max Delay Analysis
+
+SmartTime Version 2026.1
+Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)
+Date: Sat Dec 26 15:56:14 2026
+
+
+Design: icicle_top
+Family: PolarFireSoC
+Die: MPFS250T_ES
+Package: FCVG484
+Temperature Range: 0 - 100 C
+Voltage Range: 1.0185 - 1.0815 V
+Speed Grade: STD
+Design State: Post-Layout
+Data source: Production
+Multi Corner Report Operating Conditions: slow_lv_lt,fast_hv_lt,slow_lv_ht
+
+
+-----------------------------------------------------
+SUMMARY
+
+Clock Domain:               PLL/icicle_pll_0/pll_inst_0/OUT0
+Required Period (ns):       17.241
+Required Frequency (MHz):   58.001
+Worst Slack (ns):           0.823
+Operating Conditions:       slow_lv_ht
+
+Clock Domain:               REF_CLK_50MHz
+Required Period (ns):       20.000
+Required Frequency (MHz):   50.000
+Worst Slack (ns):           
+Operating Conditions:       
+
+                            Input to Output
+Max Delay (ns):             N/A
+
+END SUMMARY
+-----------------------------------------------------
+
+Clock Domain PLL/icicle_pll_0/pll_inst_0/OUT0
+
+SET Register to Register
+
+Path 1
+  From: SOC/CPU/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/out_q.value[1]:D
+  Delay (ns):             16.205
+  Slack (ns):              0.823
+  Arrival (ns):           22.887
+  Required (ns):          23.710
+  Setup (ns):              0.000
+  Minimum Period (ns):    16.283
+  Operating Conditions: slow_lv_ht
+
+Path 2
+  From: SOC/CPU/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/out_q.value[2]:D
+  Delay (ns):             16.129
+  Slack (ns):              0.877
+  Arrival (ns):           22.811
+  Required (ns):          23.688
+  Setup (ns):              0.000
+  Minimum Period (ns):    16.229
+  Operating Conditions: slow_lv_ht
+
+Path 3
+  From: SOC/CPU/OTTER_ROB/head_rep_Z[1]:CLK
+  To:   SOC/CPU/OTTER_LSU/out_q.value[1]:D
+  Delay (ns):             16.143
+  Slack (ns):              0.885
+  Arrival (ns):           22.825
+  Required (ns):          23.710
+  Setup (ns):              0.000
+  Minimum Period (ns):    16.221
+  Operating Conditions: slow_lv_ht
+
+Path 4
+  From: SOC/CPU/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/out_q.value[12]:D
+  Delay (ns):             16.125
+  Slack (ns):              0.903
+  Arrival (ns):           22.807
+  Required (ns):          23.710
+  Setup (ns):              0.000
+  Minimum Period (ns):    16.203
+  Operating Conditions: slow_lv_ht
+
+Path 5
+  From: SOC/CPU/OTTER_ROB/head_rep_Z[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/out_q.value[9]:D
+  Delay (ns):             16.107
+  Slack (ns):              0.920
+  Arrival (ns):           22.789
+  Required (ns):          23.709
+  Setup (ns):              0.000
+  Minimum Period (ns):    16.186
+  Operating Conditions: slow_lv_ht
+
+
+Expanded Path 1
+  From: SOC/CPU/OTTER_ROB/head_rep_Z[0]:CLK
+  To: SOC/CPU/OTTER_LSU/out_q.value[1]:D
+  data required time                                 23.710
+  data arrival time                          -       22.887
+  slack                                               0.823
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.645          Clock generation
+  4.645                        
+               +     0.286          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  4.931                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.150          cell: ADLIB:ICB_CLKINT
+  5.081                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.416          net: PLL/icicle_pll_0/clkint_0_NET
+  5.497                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.168          cell: ADLIB:GB
+  5.665                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.412          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  6.077                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20:A (r)
+               +     0.056          cell: ADLIB:RGB
+  6.133                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20:Y (f)
+               +     0.549          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20_rgb_net_1
+  6.682                        SOC/CPU/OTTER_ROB/head_rep_Z[0]:CLK (r)
+               +     0.206          cell: ADLIB:SLE
+  6.888                        SOC/CPU/OTTER_ROB/head_rep_Z[0]:Q (r)
+               +     0.790          net: SOC/CPU/head_rep[0]
+  7.678                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO1:D (r)
+               +     0.149          cell: ADLIB:CFG4
+  7.827                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO1:Y (f)
+               +     0.143          net: SOC/CPU/OTTER_LSU/MEMQ/CO1_8
+  7.970                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO2:A (f)
+               +     0.070          cell: ADLIB:CFG3
+  8.040                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO2:Y (f)
+               +     0.150          net: SOC/CPU/OTTER_LSU/MEMQ/CO2_4
+  8.190                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.SUM[3]:A (f)
+               +     0.070          cell: ADLIB:CFG3
+  8.260                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.SUM[3]:Y (r)
+               +     0.565          net: SOC/CPU/OTTER_LSU/MEMQ/SUM[3]
+  8.825                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l1.n599:A (r)
+               +     0.143          cell: ADLIB:CFG4
+  8.968                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l1.n599:Y (f)
+               +     0.165          net: SOC/CPU/OTTER_LSU/MEMQ/n599
+  9.133                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNII85JV6:C (f)
+               +     0.152          cell: ADLIB:ARI1_CC
+  9.285                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNII85JV6:P (f)
+               +     0.017          net: NET_CC_CONFIG40986
+  9.302                        SOC/CPU/OTTER_LSU/MEMQ/_l2_l3.un1_tag_age_cry_0_CC_1:P[2] (f)
+               +     0.269          cell: ADLIB:CC_CONFIG
+  9.571                        SOC/CPU/OTTER_LSU/MEMQ/_l2_l3.un1_tag_age_cry_0_CC_1:CC[3] (r)
+               +     0.000          net: NET_CC_CONFIG40993
+  9.571                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIQSJD77:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  9.634                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIQSJD77:S (r)
+               +     0.289          net: SOC/CPU/OTTER_LSU/MEMQ/n_158[1]
+  9.923                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIOQ0FCU:B (r)
+               +     0.090          cell: ADLIB:ARI1_CC
+  10.013                       SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIOQ0FCU:P (r)
+               +     0.014          net: NET_CC_CONFIG2831
+  10.027                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l4.un1_tag_age_cry_0_CC_0:P[8] (r)
+               +     0.265          cell: ADLIB:CC_CONFIG
+  10.292                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l4.un1_tag_age_cry_0_CC_0:CC[9] (r)
+               +     0.000          net: NET_CC_CONFIG2838
+  10.292                       SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1__l2_l0.n592_RNIOQ0FCU_FCINST1:CC (r)
+               +     0.063          cell: ADLIB:FCEND_BUFF_CC
+  10.355                       SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1__l2_l0.n592_RNIOQ0FCU_FCINST1:CO (r)
+               +     0.457          net: SOC/CPU/OTTER_LSU/MEMQ/n_162[2]
+  10.812                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1._l2_l6.n627_RNIT98SOD1:A (r)
+               +     0.053          cell: ADLIB:ARI1_CC
+  10.865                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1._l2_l6.n627_RNIT98SOD1:P (r)
+               +     0.014          net: NET_CC_CONFIG41645
+  10.879                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l7.un1_tag_age_cry_0_CC_0:P[8] (r)
+               +     0.271          cell: ADLIB:CC_CONFIG
+  11.150                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l7.un1_tag_age_cry_0_CC_0:CC[9] (f)
+               +     0.000          net: NET_CC_CONFIG41652
+  11.150                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1__l2_l6.n627_RNIT98SOD1_FCINST1:CC (f)
+               +     0.049          cell: ADLIB:FCEND_BUFF_CC
+  11.199                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1__l2_l6.n627_RNIT98SOD1_FCINST1:CO (f)
+               +     0.240          net: SOC/CPU/OTTER_LSU/MEMQ/n_166[3]
+  11.439                       SOC/CPU/OTTER_LSU/MEMQ/first_18[2]:D (f)
+               +     0.049          cell: ADLIB:CFG4
+  11.488                       SOC/CPU/OTTER_LSU/MEMQ/first_18[2]:Y (r)
+               +     0.644          net: SOC/CPU/OTTER_LSU/MEMQ/first_18_Z[2]
+  12.132                       SOC/CPU/OTTER_LSU/MEMQ/i0_cZ[1]:A (r)
+               +     0.090          cell: ADLIB:CFG4
+  12.222                       SOC/CPU/OTTER_LSU/MEMQ/i0_cZ[1]:Y (r)
+               +     0.511          net: SOC/CPU/OTTER_LSU/MEMQ_i0[1]
+  12.733                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_wmux[85]:B (r)
+               +     0.095          cell: ADLIB:CFG4A
+  12.828                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_wmux[85]:Y (f)
+               +     0.065          net: SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_y0[85]
+  12.893                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_0[85]:A (f)
+               +     0.049          cell: ADLIB:CFG4A
+  12.942                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_0[85]:Y (r)
+               +     0.147          net: SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_y1[85]
+  13.089                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_3[85]:B (r)
+               +     0.090          cell: ADLIB:CFG4A
+  13.179                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_3[85]:Y (r)
+               +     0.553          net: SOC/CPU/OTTER_LSU/un1_MEMQ_1_i[85]
+  13.732                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_7[2]:D (r)
+               +     0.090          cell: ADLIB:CFG4A
+  13.822                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_7[2]:Y (r)
+               +     0.078          net: SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_y0_3[2]
+  13.900                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_8[2]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  13.953                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_8[2]:Y (r)
+               +     0.629          net: SOC/CPU/OTTER_LSU/N_2445
+  14.582                       SOC/CPU/OTTER_LSU/head_addr_cry_2_0:A (r)
+               +     0.051          cell: ADLIB:ARI1_CC
+  14.633                       SOC/CPU/OTTER_LSU/head_addr_cry_2_0:P (f)
+               +     0.016          net: NET_CC_CONFIG17310
+  14.649                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_0:P[5] (f)
+               +     0.220          cell: ADLIB:CC_CONFIG
+  14.869                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO17300
+  14.877                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_1:CI (r)
+               +     0.056          cell: ADLIB:CC_CONFIG
+  14.933                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_1:CC[0] (r)
+               +     0.000          net: NET_CC_CONFIG17341
+  14.933                       SOC/CPU/OTTER_LSU/head_addr_cry_9_0:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  14.996                       SOC/CPU/OTTER_LSU/head_addr_cry_9_0:S (r)
+               +     0.502          net: SOC/CPU/OTTER_LSU/head_addr[9]
+  15.498                       SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i:A (r)
+               +     0.090          cell: ADLIB:CFG2
+  15.588                       SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i:Y (r)
+               +     0.312          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i_Z
+  15.900                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux:C (r)
+               +     0.137          cell: ADLIB:CFG4A
+  16.037                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux:Y (r)
+               +     0.079          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_y0
+  16.116                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux_0:A (r)
+               +     0.077          cell: ADLIB:CFG4A
+  16.193                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux_0:Y (r)
+               +     0.150          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3399
+  16.343                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m35_1:B (r)
+               +     0.137          cell: ADLIB:CFG3
+  16.480                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m35_1:Y (r)
+               +     0.816          net: SOC/CPU/OTTER_LSU/N_3408
+  17.296                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36_RNO_10:C (r)
+               +     0.095          cell: ADLIB:ARI1_CC
+  17.391                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36_RNO_10:P (f)
+               +     0.015          net: NET_CC_CONFIG14407
+  17.406                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_0:P[8] (f)
+               +     0.224          cell: ADLIB:CC_CONFIG
+  17.630                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO14394
+  17.638                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_1:CI (r)
+               +     0.196          cell: ADLIB:CC_CONFIG
+  17.834                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_1:CC[8] (f)
+               +     0.000          net: NET_CC_CONFIG14458
+  17.834                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_FCINST1:CC (f)
+               +     0.049          cell: ADLIB:FCEND_BUFF_CC
+  17.883                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_FCINST1:CO (f)
+               +     0.258          net: SOC/CPU/OTTER_LSU/MEMQ/un1_head_addr_0_data_tmp[14]
+  18.141                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36:B (f)
+               +     0.049          cell: ADLIB:CFG4
+  18.190                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36:Y (r)
+               +     0.651          net: SOC/CPU/OTTER_LSU/_l2.sq_fwd_hit36
+  18.841                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_fwd_block_1_sqmuxa_1_0_a2:C (r)
+               +     0.051          cell: ADLIB:CFG3
+  18.892                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_fwd_block_1_sqmuxa_1_0_a2:Y (f)
+               +     0.065          net: SOC/CPU/OTTER_LSU/sq_fwd_block_1_sqmuxa_1
+  18.957                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1_RNO:C (f)
+               +     0.052          cell: ADLIB:CFG3
+  19.009                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1_RNO:Y (f)
+               +     0.076          net: SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_sqmuxa_2_s6
+  19.085                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1:D (f)
+               +     0.052          cell: ADLIB:CFG4
+  19.137                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1:Y (f)
+               +     0.231          net: SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_i_1
+  19.368                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_1_iv:A (f)
+               +     0.052          cell: ADLIB:CFG2
+  19.420                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_1_iv:Y (f)
+               +     0.240          net: SOC/CPU/OTTER_LSU/sq_fwd_block_1
+  19.660                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m:A (f)
+               +     0.092          cell: ADLIB:CFG3
+  19.752                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m:Y (r)
+               +     0.132          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m_Z
+  19.884                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_iv:C (r)
+               +     0.090          cell: ADLIB:CFG4
+  19.974                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_iv:Y (r)
+               +     0.093          net: SOC/CPU/OTTER_LSU/head_take
+  20.067                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take:C (r)
+               +     0.053          cell: ADLIB:CFG4
+  20.120                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take:Y (r)
+               +     0.611          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take_Z
+  20.731                       SOC/CPU/OTTER_LSU/DCACHE_FSM/completion114:A (r)
+               +     0.053          cell: ADLIB:CFG2
+  20.784                       SOC/CPU/OTTER_LSU/DCACHE_FSM/completion114:Y (r)
+               +     0.152          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/completion114_Z
+  20.936                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_6_sqmuxa_i:A (r)
+               +     0.051          cell: ADLIB:CFG3
+  20.987                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_6_sqmuxa_i:Y (f)
+               +     0.646          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3216
+  21.633                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_0[1]:C (f)
+               +     0.136          cell: ADLIB:CFG4
+  21.769                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_0[1]:Y (r)
+               +     0.070          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/value_18_3_iv_0[1]
+  21.839                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_2[1]:C (r)
+               +     0.090          cell: ADLIB:CFG4
+  21.929                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_2[1]:Y (r)
+               +     0.682          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/value_18_3_iv_2[1]
+  22.611                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_5[1]:D (r)
+               +     0.077          cell: ADLIB:CFG4
+  22.688                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_5[1]:Y (r)
+               +     0.088          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/value_18_3_iv_5[1]
+  22.776                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv[1]:C (r)
+               +     0.077          cell: ADLIB:CFG4
+  22.853                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv[1]:Y (r)
+               +     0.034          net: SOC/CPU/OTTER_LSU/out_q.value_18[1]
+  22.887                       SOC/CPU/OTTER_LSU/out_q.value[1]:D (r)
+                                    
+  22.887                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  17.241                       PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  17.241                       PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.192          Clock generation
+  21.433                       
+               +     0.260          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  21.693                       PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.130          cell: ADLIB:ICB_CLKINT
+  21.823                       PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.379          net: PLL/icicle_pll_0/clkint_0_NET
+  22.202                       PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.153          cell: ADLIB:GB
+  22.355                       PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.388          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  22.743                       PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB10:A (r)
+               +     0.050          cell: ADLIB:RGB
+  22.793                       PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB10:Y (f)
+               +     0.501          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB10_rgb_net_1
+  23.294                       SOC/CPU/OTTER_LSU/out_q.value[1]:CLK (r)
+               +     0.551          
+  23.845                       clock reconvergence pessimism
+               -     0.135          
+  23.710                       clock jitter
+               -     0.000          Library setup time: ADLIB:SLE
+  23.710                       SOC/CPU/OTTER_LSU/out_q.value[1]:D
+                                    
+  23.710                       data required time
+
+
+Operating Conditions : slow_lv_ht
+
+
+Expanded Path 2
+  From: SOC/CPU/OTTER_ROB/head_rep_Z[0]:CLK
+  To: SOC/CPU/OTTER_LSU/out_q.value[2]:D
+  data required time                                 23.688
+  data arrival time                          -       22.811
+  slack                                               0.877
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.645          Clock generation
+  4.645                        
+               +     0.286          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  4.931                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.150          cell: ADLIB:ICB_CLKINT
+  5.081                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.416          net: PLL/icicle_pll_0/clkint_0_NET
+  5.497                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.168          cell: ADLIB:GB
+  5.665                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.412          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  6.077                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20:A (r)
+               +     0.056          cell: ADLIB:RGB
+  6.133                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20:Y (f)
+               +     0.549          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20_rgb_net_1
+  6.682                        SOC/CPU/OTTER_ROB/head_rep_Z[0]:CLK (r)
+               +     0.206          cell: ADLIB:SLE
+  6.888                        SOC/CPU/OTTER_ROB/head_rep_Z[0]:Q (r)
+               +     0.790          net: SOC/CPU/head_rep[0]
+  7.678                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO1:D (r)
+               +     0.149          cell: ADLIB:CFG4
+  7.827                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO1:Y (f)
+               +     0.143          net: SOC/CPU/OTTER_LSU/MEMQ/CO1_8
+  7.970                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO2:A (f)
+               +     0.070          cell: ADLIB:CFG3
+  8.040                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO2:Y (f)
+               +     0.150          net: SOC/CPU/OTTER_LSU/MEMQ/CO2_4
+  8.190                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.SUM[3]:A (f)
+               +     0.070          cell: ADLIB:CFG3
+  8.260                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.SUM[3]:Y (r)
+               +     0.565          net: SOC/CPU/OTTER_LSU/MEMQ/SUM[3]
+  8.825                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l1.n599:A (r)
+               +     0.143          cell: ADLIB:CFG4
+  8.968                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l1.n599:Y (f)
+               +     0.165          net: SOC/CPU/OTTER_LSU/MEMQ/n599
+  9.133                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNII85JV6:C (f)
+               +     0.152          cell: ADLIB:ARI1_CC
+  9.285                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNII85JV6:P (f)
+               +     0.017          net: NET_CC_CONFIG40986
+  9.302                        SOC/CPU/OTTER_LSU/MEMQ/_l2_l3.un1_tag_age_cry_0_CC_1:P[2] (f)
+               +     0.269          cell: ADLIB:CC_CONFIG
+  9.571                        SOC/CPU/OTTER_LSU/MEMQ/_l2_l3.un1_tag_age_cry_0_CC_1:CC[3] (r)
+               +     0.000          net: NET_CC_CONFIG40993
+  9.571                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIQSJD77:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  9.634                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIQSJD77:S (r)
+               +     0.289          net: SOC/CPU/OTTER_LSU/MEMQ/n_158[1]
+  9.923                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIOQ0FCU:B (r)
+               +     0.090          cell: ADLIB:ARI1_CC
+  10.013                       SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIOQ0FCU:P (r)
+               +     0.014          net: NET_CC_CONFIG2831
+  10.027                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l4.un1_tag_age_cry_0_CC_0:P[8] (r)
+               +     0.265          cell: ADLIB:CC_CONFIG
+  10.292                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l4.un1_tag_age_cry_0_CC_0:CC[9] (r)
+               +     0.000          net: NET_CC_CONFIG2838
+  10.292                       SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1__l2_l0.n592_RNIOQ0FCU_FCINST1:CC (r)
+               +     0.063          cell: ADLIB:FCEND_BUFF_CC
+  10.355                       SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1__l2_l0.n592_RNIOQ0FCU_FCINST1:CO (r)
+               +     0.457          net: SOC/CPU/OTTER_LSU/MEMQ/n_162[2]
+  10.812                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1._l2_l6.n627_RNIT98SOD1:A (r)
+               +     0.053          cell: ADLIB:ARI1_CC
+  10.865                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1._l2_l6.n627_RNIT98SOD1:P (r)
+               +     0.014          net: NET_CC_CONFIG41645
+  10.879                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l7.un1_tag_age_cry_0_CC_0:P[8] (r)
+               +     0.271          cell: ADLIB:CC_CONFIG
+  11.150                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l7.un1_tag_age_cry_0_CC_0:CC[9] (f)
+               +     0.000          net: NET_CC_CONFIG41652
+  11.150                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1__l2_l6.n627_RNIT98SOD1_FCINST1:CC (f)
+               +     0.049          cell: ADLIB:FCEND_BUFF_CC
+  11.199                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1__l2_l6.n627_RNIT98SOD1_FCINST1:CO (f)
+               +     0.240          net: SOC/CPU/OTTER_LSU/MEMQ/n_166[3]
+  11.439                       SOC/CPU/OTTER_LSU/MEMQ/first_18[2]:D (f)
+               +     0.049          cell: ADLIB:CFG4
+  11.488                       SOC/CPU/OTTER_LSU/MEMQ/first_18[2]:Y (r)
+               +     0.644          net: SOC/CPU/OTTER_LSU/MEMQ/first_18_Z[2]
+  12.132                       SOC/CPU/OTTER_LSU/MEMQ/i0_cZ[1]:A (r)
+               +     0.090          cell: ADLIB:CFG4
+  12.222                       SOC/CPU/OTTER_LSU/MEMQ/i0_cZ[1]:Y (r)
+               +     0.511          net: SOC/CPU/OTTER_LSU/MEMQ_i0[1]
+  12.733                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_wmux[85]:B (r)
+               +     0.095          cell: ADLIB:CFG4A
+  12.828                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_wmux[85]:Y (f)
+               +     0.065          net: SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_y0[85]
+  12.893                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_0[85]:A (f)
+               +     0.049          cell: ADLIB:CFG4A
+  12.942                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_0[85]:Y (r)
+               +     0.147          net: SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_y1[85]
+  13.089                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_3[85]:B (r)
+               +     0.090          cell: ADLIB:CFG4A
+  13.179                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_3[85]:Y (r)
+               +     0.553          net: SOC/CPU/OTTER_LSU/un1_MEMQ_1_i[85]
+  13.732                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_7[2]:D (r)
+               +     0.090          cell: ADLIB:CFG4A
+  13.822                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_7[2]:Y (r)
+               +     0.078          net: SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_y0_3[2]
+  13.900                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_8[2]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  13.953                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_8[2]:Y (r)
+               +     0.629          net: SOC/CPU/OTTER_LSU/N_2445
+  14.582                       SOC/CPU/OTTER_LSU/head_addr_cry_2_0:A (r)
+               +     0.051          cell: ADLIB:ARI1_CC
+  14.633                       SOC/CPU/OTTER_LSU/head_addr_cry_2_0:P (f)
+               +     0.016          net: NET_CC_CONFIG17310
+  14.649                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_0:P[5] (f)
+               +     0.220          cell: ADLIB:CC_CONFIG
+  14.869                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO17300
+  14.877                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_1:CI (r)
+               +     0.056          cell: ADLIB:CC_CONFIG
+  14.933                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_1:CC[0] (r)
+               +     0.000          net: NET_CC_CONFIG17341
+  14.933                       SOC/CPU/OTTER_LSU/head_addr_cry_9_0:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  14.996                       SOC/CPU/OTTER_LSU/head_addr_cry_9_0:S (r)
+               +     0.502          net: SOC/CPU/OTTER_LSU/head_addr[9]
+  15.498                       SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i:A (r)
+               +     0.090          cell: ADLIB:CFG2
+  15.588                       SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i:Y (r)
+               +     0.312          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i_Z
+  15.900                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux:C (r)
+               +     0.137          cell: ADLIB:CFG4A
+  16.037                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux:Y (r)
+               +     0.079          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_y0
+  16.116                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux_0:A (r)
+               +     0.077          cell: ADLIB:CFG4A
+  16.193                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux_0:Y (r)
+               +     0.150          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3399
+  16.343                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m35_1:B (r)
+               +     0.137          cell: ADLIB:CFG3
+  16.480                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m35_1:Y (r)
+               +     0.816          net: SOC/CPU/OTTER_LSU/N_3408
+  17.296                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36_RNO_10:C (r)
+               +     0.095          cell: ADLIB:ARI1_CC
+  17.391                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36_RNO_10:P (f)
+               +     0.015          net: NET_CC_CONFIG14407
+  17.406                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_0:P[8] (f)
+               +     0.224          cell: ADLIB:CC_CONFIG
+  17.630                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO14394
+  17.638                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_1:CI (r)
+               +     0.196          cell: ADLIB:CC_CONFIG
+  17.834                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_1:CC[8] (f)
+               +     0.000          net: NET_CC_CONFIG14458
+  17.834                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_FCINST1:CC (f)
+               +     0.049          cell: ADLIB:FCEND_BUFF_CC
+  17.883                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_FCINST1:CO (f)
+               +     0.258          net: SOC/CPU/OTTER_LSU/MEMQ/un1_head_addr_0_data_tmp[14]
+  18.141                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36:B (f)
+               +     0.049          cell: ADLIB:CFG4
+  18.190                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36:Y (r)
+               +     0.651          net: SOC/CPU/OTTER_LSU/_l2.sq_fwd_hit36
+  18.841                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_fwd_block_1_sqmuxa_1_0_a2:C (r)
+               +     0.051          cell: ADLIB:CFG3
+  18.892                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_fwd_block_1_sqmuxa_1_0_a2:Y (f)
+               +     0.065          net: SOC/CPU/OTTER_LSU/sq_fwd_block_1_sqmuxa_1
+  18.957                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1_RNO:C (f)
+               +     0.052          cell: ADLIB:CFG3
+  19.009                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1_RNO:Y (f)
+               +     0.076          net: SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_sqmuxa_2_s6
+  19.085                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1:D (f)
+               +     0.052          cell: ADLIB:CFG4
+  19.137                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1:Y (f)
+               +     0.231          net: SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_i_1
+  19.368                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_1_iv:A (f)
+               +     0.052          cell: ADLIB:CFG2
+  19.420                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_1_iv:Y (f)
+               +     0.240          net: SOC/CPU/OTTER_LSU/sq_fwd_block_1
+  19.660                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m:A (f)
+               +     0.092          cell: ADLIB:CFG3
+  19.752                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m:Y (r)
+               +     0.132          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m_Z
+  19.884                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_iv:C (r)
+               +     0.090          cell: ADLIB:CFG4
+  19.974                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_iv:Y (r)
+               +     0.093          net: SOC/CPU/OTTER_LSU/head_take
+  20.067                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take:C (r)
+               +     0.053          cell: ADLIB:CFG4
+  20.120                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take:Y (r)
+               +     0.611          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take_Z
+  20.731                       SOC/CPU/OTTER_LSU/DCACHE_FSM/completion114:A (r)
+               +     0.053          cell: ADLIB:CFG2
+  20.784                       SOC/CPU/OTTER_LSU/DCACHE_FSM/completion114:Y (r)
+               +     0.152          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/completion114_Z
+  20.936                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_6_sqmuxa_i:A (r)
+               +     0.051          cell: ADLIB:CFG3
+  20.987                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_6_sqmuxa_i:Y (f)
+               +     1.058          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3216
+  22.045                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_1_RNO_0[2]:C (f)
+               +     0.049          cell: ADLIB:CFG3
+  22.094                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_1_RNO_0[2]:Y (r)
+               +     0.066          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/un1_e_2_m[2]
+  22.160                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_1[2]:D (r)
+               +     0.053          cell: ADLIB:CFG4
+  22.213                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_1[2]:Y (r)
+               +     0.256          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/value_18_3_iv_1[2]
+  22.469                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_4[2]:C (r)
+               +     0.077          cell: ADLIB:CFG4
+  22.546                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_4[2]:Y (r)
+               +     0.151          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/value_18_3_iv_4[2]
+  22.697                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv[2]:C (r)
+               +     0.077          cell: ADLIB:CFG4
+  22.774                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv[2]:Y (r)
+               +     0.037          net: SOC/CPU/OTTER_LSU/out_q.value_18[2]
+  22.811                       SOC/CPU/OTTER_LSU/out_q.value[2]:D (r)
+                                    
+  22.811                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  17.241                       PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  17.241                       PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.192          Clock generation
+  21.433                       
+               +     0.260          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  21.693                       PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.130          cell: ADLIB:ICB_CLKINT
+  21.823                       PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.379          net: PLL/icicle_pll_0/clkint_0_NET
+  22.202                       PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.153          cell: ADLIB:GB
+  22.355                       PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.385          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  22.740                       PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB12:A (r)
+               +     0.050          cell: ADLIB:RGB
+  22.790                       PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB12:Y (f)
+               +     0.482          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB12_rgb_net_1
+  23.272                       SOC/CPU/OTTER_LSU/out_q.value[2]:CLK (r)
+               +     0.551          
+  23.823                       clock reconvergence pessimism
+               -     0.135          
+  23.688                       clock jitter
+               -     0.000          Library setup time: ADLIB:SLE
+  23.688                       SOC/CPU/OTTER_LSU/out_q.value[2]:D
+                                    
+  23.688                       data required time
+
+
+Operating Conditions : slow_lv_ht
+
+
+Expanded Path 3
+  From: SOC/CPU/OTTER_ROB/head_rep_Z[1]:CLK
+  To: SOC/CPU/OTTER_LSU/out_q.value[1]:D
+  data required time                                 23.710
+  data arrival time                          -       22.825
+  slack                                               0.885
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.645          Clock generation
+  4.645                        
+               +     0.286          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  4.931                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.150          cell: ADLIB:ICB_CLKINT
+  5.081                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.416          net: PLL/icicle_pll_0/clkint_0_NET
+  5.497                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.168          cell: ADLIB:GB
+  5.665                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.412          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  6.077                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20:A (r)
+               +     0.056          cell: ADLIB:RGB
+  6.133                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20:Y (f)
+               +     0.549          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20_rgb_net_1
+  6.682                        SOC/CPU/OTTER_ROB/head_rep_Z[1]:CLK (r)
+               +     0.206          cell: ADLIB:SLE
+  6.888                        SOC/CPU/OTTER_ROB/head_rep_Z[1]:Q (r)
+               +     0.806          net: SOC/CPU/head_rep[1]
+  7.694                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO1:C (r)
+               +     0.071          cell: ADLIB:CFG4
+  7.765                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO1:Y (f)
+               +     0.143          net: SOC/CPU/OTTER_LSU/MEMQ/CO1_8
+  7.908                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO2:A (f)
+               +     0.070          cell: ADLIB:CFG3
+  7.978                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO2:Y (f)
+               +     0.150          net: SOC/CPU/OTTER_LSU/MEMQ/CO2_4
+  8.128                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.SUM[3]:A (f)
+               +     0.070          cell: ADLIB:CFG3
+  8.198                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.SUM[3]:Y (r)
+               +     0.565          net: SOC/CPU/OTTER_LSU/MEMQ/SUM[3]
+  8.763                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l1.n599:A (r)
+               +     0.143          cell: ADLIB:CFG4
+  8.906                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l1.n599:Y (f)
+               +     0.165          net: SOC/CPU/OTTER_LSU/MEMQ/n599
+  9.071                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNII85JV6:C (f)
+               +     0.152          cell: ADLIB:ARI1_CC
+  9.223                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNII85JV6:P (f)
+               +     0.017          net: NET_CC_CONFIG40986
+  9.240                        SOC/CPU/OTTER_LSU/MEMQ/_l2_l3.un1_tag_age_cry_0_CC_1:P[2] (f)
+               +     0.269          cell: ADLIB:CC_CONFIG
+  9.509                        SOC/CPU/OTTER_LSU/MEMQ/_l2_l3.un1_tag_age_cry_0_CC_1:CC[3] (r)
+               +     0.000          net: NET_CC_CONFIG40993
+  9.509                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIQSJD77:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  9.572                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIQSJD77:S (r)
+               +     0.289          net: SOC/CPU/OTTER_LSU/MEMQ/n_158[1]
+  9.861                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIOQ0FCU:B (r)
+               +     0.090          cell: ADLIB:ARI1_CC
+  9.951                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIOQ0FCU:P (r)
+               +     0.014          net: NET_CC_CONFIG2831
+  9.965                        SOC/CPU/OTTER_LSU/MEMQ/_l2_l4.un1_tag_age_cry_0_CC_0:P[8] (r)
+               +     0.265          cell: ADLIB:CC_CONFIG
+  10.230                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l4.un1_tag_age_cry_0_CC_0:CC[9] (r)
+               +     0.000          net: NET_CC_CONFIG2838
+  10.230                       SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1__l2_l0.n592_RNIOQ0FCU_FCINST1:CC (r)
+               +     0.063          cell: ADLIB:FCEND_BUFF_CC
+  10.293                       SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1__l2_l0.n592_RNIOQ0FCU_FCINST1:CO (r)
+               +     0.457          net: SOC/CPU/OTTER_LSU/MEMQ/n_162[2]
+  10.750                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1._l2_l6.n627_RNIT98SOD1:A (r)
+               +     0.053          cell: ADLIB:ARI1_CC
+  10.803                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1._l2_l6.n627_RNIT98SOD1:P (r)
+               +     0.014          net: NET_CC_CONFIG41645
+  10.817                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l7.un1_tag_age_cry_0_CC_0:P[8] (r)
+               +     0.271          cell: ADLIB:CC_CONFIG
+  11.088                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l7.un1_tag_age_cry_0_CC_0:CC[9] (f)
+               +     0.000          net: NET_CC_CONFIG41652
+  11.088                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1__l2_l6.n627_RNIT98SOD1_FCINST1:CC (f)
+               +     0.049          cell: ADLIB:FCEND_BUFF_CC
+  11.137                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1__l2_l6.n627_RNIT98SOD1_FCINST1:CO (f)
+               +     0.240          net: SOC/CPU/OTTER_LSU/MEMQ/n_166[3]
+  11.377                       SOC/CPU/OTTER_LSU/MEMQ/first_18[2]:D (f)
+               +     0.049          cell: ADLIB:CFG4
+  11.426                       SOC/CPU/OTTER_LSU/MEMQ/first_18[2]:Y (r)
+               +     0.644          net: SOC/CPU/OTTER_LSU/MEMQ/first_18_Z[2]
+  12.070                       SOC/CPU/OTTER_LSU/MEMQ/i0_cZ[1]:A (r)
+               +     0.090          cell: ADLIB:CFG4
+  12.160                       SOC/CPU/OTTER_LSU/MEMQ/i0_cZ[1]:Y (r)
+               +     0.511          net: SOC/CPU/OTTER_LSU/MEMQ_i0[1]
+  12.671                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_wmux[85]:B (r)
+               +     0.095          cell: ADLIB:CFG4A
+  12.766                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_wmux[85]:Y (f)
+               +     0.065          net: SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_y0[85]
+  12.831                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_0[85]:A (f)
+               +     0.049          cell: ADLIB:CFG4A
+  12.880                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_0[85]:Y (r)
+               +     0.147          net: SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_y1[85]
+  13.027                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_3[85]:B (r)
+               +     0.090          cell: ADLIB:CFG4A
+  13.117                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_3[85]:Y (r)
+               +     0.553          net: SOC/CPU/OTTER_LSU/un1_MEMQ_1_i[85]
+  13.670                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_7[2]:D (r)
+               +     0.090          cell: ADLIB:CFG4A
+  13.760                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_7[2]:Y (r)
+               +     0.078          net: SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_y0_3[2]
+  13.838                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_8[2]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  13.891                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_8[2]:Y (r)
+               +     0.629          net: SOC/CPU/OTTER_LSU/N_2445
+  14.520                       SOC/CPU/OTTER_LSU/head_addr_cry_2_0:A (r)
+               +     0.051          cell: ADLIB:ARI1_CC
+  14.571                       SOC/CPU/OTTER_LSU/head_addr_cry_2_0:P (f)
+               +     0.016          net: NET_CC_CONFIG17310
+  14.587                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_0:P[5] (f)
+               +     0.220          cell: ADLIB:CC_CONFIG
+  14.807                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO17300
+  14.815                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_1:CI (r)
+               +     0.056          cell: ADLIB:CC_CONFIG
+  14.871                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_1:CC[0] (r)
+               +     0.000          net: NET_CC_CONFIG17341
+  14.871                       SOC/CPU/OTTER_LSU/head_addr_cry_9_0:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  14.934                       SOC/CPU/OTTER_LSU/head_addr_cry_9_0:S (r)
+               +     0.502          net: SOC/CPU/OTTER_LSU/head_addr[9]
+  15.436                       SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i:A (r)
+               +     0.090          cell: ADLIB:CFG2
+  15.526                       SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i:Y (r)
+               +     0.312          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i_Z
+  15.838                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux:C (r)
+               +     0.137          cell: ADLIB:CFG4A
+  15.975                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux:Y (r)
+               +     0.079          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_y0
+  16.054                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux_0:A (r)
+               +     0.077          cell: ADLIB:CFG4A
+  16.131                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux_0:Y (r)
+               +     0.150          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3399
+  16.281                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m35_1:B (r)
+               +     0.137          cell: ADLIB:CFG3
+  16.418                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m35_1:Y (r)
+               +     0.816          net: SOC/CPU/OTTER_LSU/N_3408
+  17.234                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36_RNO_10:C (r)
+               +     0.095          cell: ADLIB:ARI1_CC
+  17.329                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36_RNO_10:P (f)
+               +     0.015          net: NET_CC_CONFIG14407
+  17.344                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_0:P[8] (f)
+               +     0.224          cell: ADLIB:CC_CONFIG
+  17.568                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO14394
+  17.576                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_1:CI (r)
+               +     0.196          cell: ADLIB:CC_CONFIG
+  17.772                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_1:CC[8] (f)
+               +     0.000          net: NET_CC_CONFIG14458
+  17.772                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_FCINST1:CC (f)
+               +     0.049          cell: ADLIB:FCEND_BUFF_CC
+  17.821                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_FCINST1:CO (f)
+               +     0.258          net: SOC/CPU/OTTER_LSU/MEMQ/un1_head_addr_0_data_tmp[14]
+  18.079                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36:B (f)
+               +     0.049          cell: ADLIB:CFG4
+  18.128                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36:Y (r)
+               +     0.651          net: SOC/CPU/OTTER_LSU/_l2.sq_fwd_hit36
+  18.779                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_fwd_block_1_sqmuxa_1_0_a2:C (r)
+               +     0.051          cell: ADLIB:CFG3
+  18.830                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_fwd_block_1_sqmuxa_1_0_a2:Y (f)
+               +     0.065          net: SOC/CPU/OTTER_LSU/sq_fwd_block_1_sqmuxa_1
+  18.895                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1_RNO:C (f)
+               +     0.052          cell: ADLIB:CFG3
+  18.947                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1_RNO:Y (f)
+               +     0.076          net: SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_sqmuxa_2_s6
+  19.023                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1:D (f)
+               +     0.052          cell: ADLIB:CFG4
+  19.075                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1:Y (f)
+               +     0.231          net: SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_i_1
+  19.306                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_1_iv:A (f)
+               +     0.052          cell: ADLIB:CFG2
+  19.358                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_1_iv:Y (f)
+               +     0.240          net: SOC/CPU/OTTER_LSU/sq_fwd_block_1
+  19.598                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m:A (f)
+               +     0.092          cell: ADLIB:CFG3
+  19.690                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m:Y (r)
+               +     0.132          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m_Z
+  19.822                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_iv:C (r)
+               +     0.090          cell: ADLIB:CFG4
+  19.912                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_iv:Y (r)
+               +     0.093          net: SOC/CPU/OTTER_LSU/head_take
+  20.005                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take:C (r)
+               +     0.053          cell: ADLIB:CFG4
+  20.058                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take:Y (r)
+               +     0.611          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take_Z
+  20.669                       SOC/CPU/OTTER_LSU/DCACHE_FSM/completion114:A (r)
+               +     0.053          cell: ADLIB:CFG2
+  20.722                       SOC/CPU/OTTER_LSU/DCACHE_FSM/completion114:Y (r)
+               +     0.152          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/completion114_Z
+  20.874                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_6_sqmuxa_i:A (r)
+               +     0.051          cell: ADLIB:CFG3
+  20.925                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_6_sqmuxa_i:Y (f)
+               +     0.646          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3216
+  21.571                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_0[1]:C (f)
+               +     0.136          cell: ADLIB:CFG4
+  21.707                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_0[1]:Y (r)
+               +     0.070          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/value_18_3_iv_0[1]
+  21.777                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_2[1]:C (r)
+               +     0.090          cell: ADLIB:CFG4
+  21.867                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_2[1]:Y (r)
+               +     0.682          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/value_18_3_iv_2[1]
+  22.549                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_5[1]:D (r)
+               +     0.077          cell: ADLIB:CFG4
+  22.626                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv_5[1]:Y (r)
+               +     0.088          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/value_18_3_iv_5[1]
+  22.714                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv[1]:C (r)
+               +     0.077          cell: ADLIB:CFG4
+  22.791                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_3_iv[1]:Y (r)
+               +     0.034          net: SOC/CPU/OTTER_LSU/out_q.value_18[1]
+  22.825                       SOC/CPU/OTTER_LSU/out_q.value[1]:D (r)
+                                    
+  22.825                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  17.241                       PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  17.241                       PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.192          Clock generation
+  21.433                       
+               +     0.260          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  21.693                       PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.130          cell: ADLIB:ICB_CLKINT
+  21.823                       PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.379          net: PLL/icicle_pll_0/clkint_0_NET
+  22.202                       PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.153          cell: ADLIB:GB
+  22.355                       PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.388          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  22.743                       PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB10:A (r)
+               +     0.050          cell: ADLIB:RGB
+  22.793                       PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB10:Y (f)
+               +     0.501          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB10_rgb_net_1
+  23.294                       SOC/CPU/OTTER_LSU/out_q.value[1]:CLK (r)
+               +     0.551          
+  23.845                       clock reconvergence pessimism
+               -     0.135          
+  23.710                       clock jitter
+               -     0.000          Library setup time: ADLIB:SLE
+  23.710                       SOC/CPU/OTTER_LSU/out_q.value[1]:D
+                                    
+  23.710                       data required time
+
+
+Operating Conditions : slow_lv_ht
+
+
+Expanded Path 4
+  From: SOC/CPU/OTTER_ROB/head_rep_Z[0]:CLK
+  To: SOC/CPU/OTTER_LSU/out_q.value[12]:D
+  data required time                                 23.710
+  data arrival time                          -       22.807
+  slack                                               0.903
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.645          Clock generation
+  4.645                        
+               +     0.286          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  4.931                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.150          cell: ADLIB:ICB_CLKINT
+  5.081                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.416          net: PLL/icicle_pll_0/clkint_0_NET
+  5.497                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.168          cell: ADLIB:GB
+  5.665                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.412          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  6.077                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20:A (r)
+               +     0.056          cell: ADLIB:RGB
+  6.133                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20:Y (f)
+               +     0.549          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20_rgb_net_1
+  6.682                        SOC/CPU/OTTER_ROB/head_rep_Z[0]:CLK (r)
+               +     0.206          cell: ADLIB:SLE
+  6.888                        SOC/CPU/OTTER_ROB/head_rep_Z[0]:Q (r)
+               +     0.790          net: SOC/CPU/head_rep[0]
+  7.678                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO1:D (r)
+               +     0.149          cell: ADLIB:CFG4
+  7.827                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO1:Y (f)
+               +     0.143          net: SOC/CPU/OTTER_LSU/MEMQ/CO1_8
+  7.970                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO2:A (f)
+               +     0.070          cell: ADLIB:CFG3
+  8.040                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO2:Y (f)
+               +     0.150          net: SOC/CPU/OTTER_LSU/MEMQ/CO2_4
+  8.190                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.SUM[3]:A (f)
+               +     0.070          cell: ADLIB:CFG3
+  8.260                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.SUM[3]:Y (r)
+               +     0.565          net: SOC/CPU/OTTER_LSU/MEMQ/SUM[3]
+  8.825                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l1.n599:A (r)
+               +     0.143          cell: ADLIB:CFG4
+  8.968                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l1.n599:Y (f)
+               +     0.165          net: SOC/CPU/OTTER_LSU/MEMQ/n599
+  9.133                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNII85JV6:C (f)
+               +     0.152          cell: ADLIB:ARI1_CC
+  9.285                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNII85JV6:P (f)
+               +     0.017          net: NET_CC_CONFIG40986
+  9.302                        SOC/CPU/OTTER_LSU/MEMQ/_l2_l3.un1_tag_age_cry_0_CC_1:P[2] (f)
+               +     0.269          cell: ADLIB:CC_CONFIG
+  9.571                        SOC/CPU/OTTER_LSU/MEMQ/_l2_l3.un1_tag_age_cry_0_CC_1:CC[3] (r)
+               +     0.000          net: NET_CC_CONFIG40993
+  9.571                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIQSJD77:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  9.634                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIQSJD77:S (r)
+               +     0.289          net: SOC/CPU/OTTER_LSU/MEMQ/n_158[1]
+  9.923                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIOQ0FCU:B (r)
+               +     0.090          cell: ADLIB:ARI1_CC
+  10.013                       SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIOQ0FCU:P (r)
+               +     0.014          net: NET_CC_CONFIG2831
+  10.027                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l4.un1_tag_age_cry_0_CC_0:P[8] (r)
+               +     0.265          cell: ADLIB:CC_CONFIG
+  10.292                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l4.un1_tag_age_cry_0_CC_0:CC[9] (r)
+               +     0.000          net: NET_CC_CONFIG2838
+  10.292                       SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1__l2_l0.n592_RNIOQ0FCU_FCINST1:CC (r)
+               +     0.063          cell: ADLIB:FCEND_BUFF_CC
+  10.355                       SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1__l2_l0.n592_RNIOQ0FCU_FCINST1:CO (r)
+               +     0.457          net: SOC/CPU/OTTER_LSU/MEMQ/n_162[2]
+  10.812                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1._l2_l6.n627_RNIT98SOD1:A (r)
+               +     0.053          cell: ADLIB:ARI1_CC
+  10.865                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1._l2_l6.n627_RNIT98SOD1:P (r)
+               +     0.014          net: NET_CC_CONFIG41645
+  10.879                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l7.un1_tag_age_cry_0_CC_0:P[8] (r)
+               +     0.271          cell: ADLIB:CC_CONFIG
+  11.150                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l7.un1_tag_age_cry_0_CC_0:CC[9] (f)
+               +     0.000          net: NET_CC_CONFIG41652
+  11.150                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1__l2_l6.n627_RNIT98SOD1_FCINST1:CC (f)
+               +     0.049          cell: ADLIB:FCEND_BUFF_CC
+  11.199                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1__l2_l6.n627_RNIT98SOD1_FCINST1:CO (f)
+               +     0.240          net: SOC/CPU/OTTER_LSU/MEMQ/n_166[3]
+  11.439                       SOC/CPU/OTTER_LSU/MEMQ/first_18[2]:D (f)
+               +     0.049          cell: ADLIB:CFG4
+  11.488                       SOC/CPU/OTTER_LSU/MEMQ/first_18[2]:Y (r)
+               +     0.644          net: SOC/CPU/OTTER_LSU/MEMQ/first_18_Z[2]
+  12.132                       SOC/CPU/OTTER_LSU/MEMQ/i0_cZ[1]:A (r)
+               +     0.090          cell: ADLIB:CFG4
+  12.222                       SOC/CPU/OTTER_LSU/MEMQ/i0_cZ[1]:Y (r)
+               +     0.511          net: SOC/CPU/OTTER_LSU/MEMQ_i0[1]
+  12.733                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_wmux[85]:B (r)
+               +     0.095          cell: ADLIB:CFG4A
+  12.828                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_wmux[85]:Y (f)
+               +     0.065          net: SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_y0[85]
+  12.893                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_0[85]:A (f)
+               +     0.049          cell: ADLIB:CFG4A
+  12.942                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_0[85]:Y (r)
+               +     0.147          net: SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_y1[85]
+  13.089                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_3[85]:B (r)
+               +     0.090          cell: ADLIB:CFG4A
+  13.179                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_3[85]:Y (r)
+               +     0.553          net: SOC/CPU/OTTER_LSU/un1_MEMQ_1_i[85]
+  13.732                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_7[2]:D (r)
+               +     0.090          cell: ADLIB:CFG4A
+  13.822                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_7[2]:Y (r)
+               +     0.078          net: SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_y0_3[2]
+  13.900                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_8[2]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  13.953                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_8[2]:Y (r)
+               +     0.629          net: SOC/CPU/OTTER_LSU/N_2445
+  14.582                       SOC/CPU/OTTER_LSU/head_addr_cry_2_0:A (r)
+               +     0.051          cell: ADLIB:ARI1_CC
+  14.633                       SOC/CPU/OTTER_LSU/head_addr_cry_2_0:P (f)
+               +     0.016          net: NET_CC_CONFIG17310
+  14.649                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_0:P[5] (f)
+               +     0.220          cell: ADLIB:CC_CONFIG
+  14.869                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO17300
+  14.877                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_1:CI (r)
+               +     0.056          cell: ADLIB:CC_CONFIG
+  14.933                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_1:CC[0] (r)
+               +     0.000          net: NET_CC_CONFIG17341
+  14.933                       SOC/CPU/OTTER_LSU/head_addr_cry_9_0:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  14.996                       SOC/CPU/OTTER_LSU/head_addr_cry_9_0:S (r)
+               +     0.502          net: SOC/CPU/OTTER_LSU/head_addr[9]
+  15.498                       SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i:A (r)
+               +     0.090          cell: ADLIB:CFG2
+  15.588                       SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i:Y (r)
+               +     0.312          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i_Z
+  15.900                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux:C (r)
+               +     0.137          cell: ADLIB:CFG4A
+  16.037                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux:Y (r)
+               +     0.079          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_y0
+  16.116                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux_0:A (r)
+               +     0.077          cell: ADLIB:CFG4A
+  16.193                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux_0:Y (r)
+               +     0.150          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3399
+  16.343                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m35_1:B (r)
+               +     0.137          cell: ADLIB:CFG3
+  16.480                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m35_1:Y (r)
+               +     0.816          net: SOC/CPU/OTTER_LSU/N_3408
+  17.296                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36_RNO_10:C (r)
+               +     0.095          cell: ADLIB:ARI1_CC
+  17.391                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36_RNO_10:P (f)
+               +     0.015          net: NET_CC_CONFIG14407
+  17.406                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_0:P[8] (f)
+               +     0.219          cell: ADLIB:CC_CONFIG
+  17.625                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_0:CO (f)
+               +     0.008          net: CI_TO_CO14394
+  17.633                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_1:CI (f)
+               +     0.199          cell: ADLIB:CC_CONFIG
+  17.832                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_1:CC[8] (r)
+               +     0.000          net: NET_CC_CONFIG14458
+  17.832                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_FCINST1:CC (r)
+               +     0.063          cell: ADLIB:FCEND_BUFF_CC
+  17.895                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_FCINST1:CO (r)
+               +     0.283          net: SOC/CPU/OTTER_LSU/MEMQ/un1_head_addr_0_data_tmp[14]
+  18.178                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36:B (r)
+               +     0.051          cell: ADLIB:CFG4
+  18.229                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36:Y (f)
+               +     0.619          net: SOC/CPU/OTTER_LSU/_l2.sq_fwd_hit36
+  18.848                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_fwd_block_1_sqmuxa_1_0_a2:C (f)
+               +     0.049          cell: ADLIB:CFG3
+  18.897                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_fwd_block_1_sqmuxa_1_0_a2:Y (r)
+               +     0.065          net: SOC/CPU/OTTER_LSU/sq_fwd_block_1_sqmuxa_1
+  18.962                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1_RNO:C (r)
+               +     0.053          cell: ADLIB:CFG3
+  19.015                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1_RNO:Y (r)
+               +     0.079          net: SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_sqmuxa_2_s6
+  19.094                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1:D (r)
+               +     0.053          cell: ADLIB:CFG4
+  19.147                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1:Y (r)
+               +     0.251          net: SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_i_1
+  19.398                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_1_iv:A (r)
+               +     0.053          cell: ADLIB:CFG2
+  19.451                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_1_iv:Y (r)
+               +     0.261          net: SOC/CPU/OTTER_LSU/sq_fwd_block_1
+  19.712                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m:A (r)
+               +     0.095          cell: ADLIB:CFG3
+  19.807                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m:Y (f)
+               +     0.131          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m_Z
+  19.938                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_iv:C (f)
+               +     0.085          cell: ADLIB:CFG4
+  20.023                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_iv:Y (f)
+               +     0.094          net: SOC/CPU/OTTER_LSU/head_take
+  20.117                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take:C (f)
+               +     0.052          cell: ADLIB:CFG4
+  20.169                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take:Y (f)
+               +     0.102          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take_Z
+  20.271                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take_RNIVO1256:C (f)
+               +     0.092          cell: ADLIB:CFG4
+  20.363                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take_RNIVO1256:Y (r)
+               +     0.555          net: SOC/CPU/OTTER_LSU/out_q.tag_0_sqmuxa_2_i_0
+  20.918                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.tag_3_sqmuxa_i_o3:C (r)
+               +     0.051          cell: ADLIB:CFG4
+  20.969                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.tag_3_sqmuxa_i_o3:Y (f)
+               +     0.066          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3225
+  21.035                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_12_sqmuxa_0_a3_1_0:B (f)
+               +     0.049          cell: ADLIB:CFG4
+  21.084                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_12_sqmuxa_0_a3_1_0:Y (r)
+               +     0.261          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/value_12_sqmuxa_i_1
+  21.345                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_12_sqmuxa_0_a3:A (r)
+               +     0.053          cell: ADLIB:CFG2
+  21.398                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_12_sqmuxa_0_a3:Y (r)
+               +     0.291          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/value_12_sqmuxa
+  21.689                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_1[8]:A (r)
+               +     0.090          cell: ADLIB:CFG2
+  21.779                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_1[8]:Y (r)
+               +     0.909          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_1338
+  22.688                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_2_iv[12]:D (r)
+               +     0.077          cell: ADLIB:CFG4
+  22.765                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_2_iv[12]:Y (r)
+               +     0.042          net: SOC/CPU/OTTER_LSU/out_q.value_18[12]
+  22.807                       SOC/CPU/OTTER_LSU/out_q.value[12]:D (r)
+                                    
+  22.807                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  17.241                       PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  17.241                       PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.192          Clock generation
+  21.433                       
+               +     0.260          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  21.693                       PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.130          cell: ADLIB:ICB_CLKINT
+  21.823                       PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.379          net: PLL/icicle_pll_0/clkint_0_NET
+  22.202                       PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.153          cell: ADLIB:GB
+  22.355                       PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.388          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  22.743                       PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB10:A (r)
+               +     0.050          cell: ADLIB:RGB
+  22.793                       PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB10:Y (f)
+               +     0.501          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB10_rgb_net_1
+  23.294                       SOC/CPU/OTTER_LSU/out_q.value[12]:CLK (r)
+               +     0.551          
+  23.845                       clock reconvergence pessimism
+               -     0.135          
+  23.710                       clock jitter
+               -     0.000          Library setup time: ADLIB:SLE
+  23.710                       SOC/CPU/OTTER_LSU/out_q.value[12]:D
+                                    
+  23.710                       data required time
+
+
+Operating Conditions : slow_lv_ht
+
+
+Expanded Path 5
+  From: SOC/CPU/OTTER_ROB/head_rep_Z[0]:CLK
+  To: SOC/CPU/OTTER_LSU/out_q.value[9]:D
+  data required time                                 23.709
+  data arrival time                          -       22.789
+  slack                                               0.920
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.645          Clock generation
+  4.645                        
+               +     0.286          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  4.931                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.150          cell: ADLIB:ICB_CLKINT
+  5.081                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.416          net: PLL/icicle_pll_0/clkint_0_NET
+  5.497                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.168          cell: ADLIB:GB
+  5.665                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.412          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  6.077                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20:A (r)
+               +     0.056          cell: ADLIB:RGB
+  6.133                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20:Y (f)
+               +     0.549          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB20_rgb_net_1
+  6.682                        SOC/CPU/OTTER_ROB/head_rep_Z[0]:CLK (r)
+               +     0.206          cell: ADLIB:SLE
+  6.888                        SOC/CPU/OTTER_ROB/head_rep_Z[0]:Q (r)
+               +     0.790          net: SOC/CPU/head_rep[0]
+  7.678                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO1:D (r)
+               +     0.149          cell: ADLIB:CFG4
+  7.827                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO1:Y (f)
+               +     0.143          net: SOC/CPU/OTTER_LSU/MEMQ/CO1_8
+  7.970                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO2:A (f)
+               +     0.070          cell: ADLIB:CFG3
+  8.040                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.CO2:Y (f)
+               +     0.150          net: SOC/CPU/OTTER_LSU/MEMQ/CO2_4
+  8.190                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.SUM[3]:A (f)
+               +     0.070          cell: ADLIB:CFG3
+  8.260                        SOC/CPU/OTTER_LSU/MEMQ/un316_tag_age_1.SUM[3]:Y (r)
+               +     0.565          net: SOC/CPU/OTTER_LSU/MEMQ/SUM[3]
+  8.825                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l1.n599:A (r)
+               +     0.143          cell: ADLIB:CFG4
+  8.968                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l1.n599:Y (f)
+               +     0.165          net: SOC/CPU/OTTER_LSU/MEMQ/n599
+  9.133                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNII85JV6:C (f)
+               +     0.152          cell: ADLIB:ARI1_CC
+  9.285                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNII85JV6:P (f)
+               +     0.017          net: NET_CC_CONFIG40986
+  9.302                        SOC/CPU/OTTER_LSU/MEMQ/_l2_l3.un1_tag_age_cry_0_CC_1:P[2] (f)
+               +     0.269          cell: ADLIB:CC_CONFIG
+  9.571                        SOC/CPU/OTTER_LSU/MEMQ/_l2_l3.un1_tag_age_cry_0_CC_1:CC[3] (r)
+               +     0.000          net: NET_CC_CONFIG40993
+  9.571                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIQSJD77:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  9.634                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIQSJD77:S (r)
+               +     0.289          net: SOC/CPU/OTTER_LSU/MEMQ/n_158[1]
+  9.923                        SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIOQ0FCU:B (r)
+               +     0.090          cell: ADLIB:ARI1_CC
+  10.013                       SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1._l2_l0.n592_RNIOQ0FCU:P (r)
+               +     0.014          net: NET_CC_CONFIG2831
+  10.027                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l4.un1_tag_age_cry_0_CC_0:P[8] (r)
+               +     0.265          cell: ADLIB:CC_CONFIG
+  10.292                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l4.un1_tag_age_cry_0_CC_0:CC[9] (r)
+               +     0.000          net: NET_CC_CONFIG2838
+  10.292                       SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1__l2_l0.n592_RNIOQ0FCU_FCINST1:CC (r)
+               +     0.063          cell: ADLIB:FCEND_BUFF_CC
+  10.355                       SOC/CPU/OTTER_LSU/MEMQ/_l0_l1.un1_tag_age_1__l2_l0.n592_RNIOQ0FCU_FCINST1:CO (r)
+               +     0.457          net: SOC/CPU/OTTER_LSU/MEMQ/n_162[2]
+  10.812                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1._l2_l6.n627_RNIT98SOD1:A (r)
+               +     0.053          cell: ADLIB:ARI1_CC
+  10.865                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1._l2_l6.n627_RNIT98SOD1:P (r)
+               +     0.014          net: NET_CC_CONFIG41645
+  10.879                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l7.un1_tag_age_cry_0_CC_0:P[8] (r)
+               +     0.271          cell: ADLIB:CC_CONFIG
+  11.150                       SOC/CPU/OTTER_LSU/MEMQ/_l2_l7.un1_tag_age_cry_0_CC_0:CC[9] (f)
+               +     0.000          net: NET_CC_CONFIG41652
+  11.150                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1__l2_l6.n627_RNIT98SOD1_FCINST1:CC (f)
+               +     0.049          cell: ADLIB:FCEND_BUFF_CC
+  11.199                       SOC/CPU/OTTER_LSU/MEMQ/_l3_l6.un1_tag_age_1__l2_l6.n627_RNIT98SOD1_FCINST1:CO (f)
+               +     0.240          net: SOC/CPU/OTTER_LSU/MEMQ/n_166[3]
+  11.439                       SOC/CPU/OTTER_LSU/MEMQ/first_18[2]:D (f)
+               +     0.049          cell: ADLIB:CFG4
+  11.488                       SOC/CPU/OTTER_LSU/MEMQ/first_18[2]:Y (r)
+               +     0.644          net: SOC/CPU/OTTER_LSU/MEMQ/first_18_Z[2]
+  12.132                       SOC/CPU/OTTER_LSU/MEMQ/i0_cZ[1]:A (r)
+               +     0.090          cell: ADLIB:CFG4
+  12.222                       SOC/CPU/OTTER_LSU/MEMQ/i0_cZ[1]:Y (r)
+               +     0.511          net: SOC/CPU/OTTER_LSU/MEMQ_i0[1]
+  12.733                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_wmux[85]:B (r)
+               +     0.095          cell: ADLIB:CFG4A
+  12.828                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_wmux[85]:Y (f)
+               +     0.065          net: SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_y0[85]
+  12.893                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_0[85]:A (f)
+               +     0.049          cell: ADLIB:CFG4A
+  12.942                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_0[85]:Y (r)
+               +     0.147          net: SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_0_y1[85]
+  13.089                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_3[85]:B (r)
+               +     0.090          cell: ADLIB:CFG4A
+  13.179                       SOC/CPU/OTTER_LSU/MEMQ/un516_issue_entry_7_i_m2_2_1_wmux_3[85]:Y (r)
+               +     0.553          net: SOC/CPU/OTTER_LSU/un1_MEMQ_1_i[85]
+  13.732                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_7[2]:D (r)
+               +     0.090          cell: ADLIB:CFG4A
+  13.822                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_7[2]:Y (r)
+               +     0.078          net: SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_y0_3[2]
+  13.900                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_8[2]:A (r)
+               +     0.053          cell: ADLIB:CFG4A
+  13.953                       SOC/CPU/OTTER_LSU/MEMQ/head_imm_1_0_wmux_8[2]:Y (r)
+               +     0.629          net: SOC/CPU/OTTER_LSU/N_2445
+  14.582                       SOC/CPU/OTTER_LSU/head_addr_cry_2_0:A (r)
+               +     0.051          cell: ADLIB:ARI1_CC
+  14.633                       SOC/CPU/OTTER_LSU/head_addr_cry_2_0:P (f)
+               +     0.016          net: NET_CC_CONFIG17310
+  14.649                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_0:P[5] (f)
+               +     0.220          cell: ADLIB:CC_CONFIG
+  14.869                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_0:CO (r)
+               +     0.008          net: CI_TO_CO17300
+  14.877                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_1:CI (r)
+               +     0.056          cell: ADLIB:CC_CONFIG
+  14.933                       SOC/CPU/OTTER_LSU/head_addr_cry_0_0_CC_1:CC[0] (r)
+               +     0.000          net: NET_CC_CONFIG17341
+  14.933                       SOC/CPU/OTTER_LSU/head_addr_cry_9_0:CC (r)
+               +     0.063          cell: ADLIB:ARI1_CC
+  14.996                       SOC/CPU/OTTER_LSU/head_addr_cry_9_0:S (r)
+               +     0.502          net: SOC/CPU/OTTER_LSU/head_addr[9]
+  15.498                       SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i:A (r)
+               +     0.090          cell: ADLIB:CFG2
+  15.588                       SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i:Y (r)
+               +     0.312          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3391_i_Z
+  15.900                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux:C (r)
+               +     0.137          cell: ADLIB:CFG4A
+  16.037                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux:Y (r)
+               +     0.079          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_y0
+  16.116                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux_0:A (r)
+               +     0.077          cell: ADLIB:CFG4A
+  16.193                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m25_3_1_0_wmux_0:Y (r)
+               +     0.150          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/N_3399
+  16.343                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m35_1:B (r)
+               +     0.137          cell: ADLIB:CFG3
+  16.480                       SOC/CPU/OTTER_LSU/DCACHE_FSM/m35_1:Y (r)
+               +     0.816          net: SOC/CPU/OTTER_LSU/N_3408
+  17.296                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36_RNO_10:C (r)
+               +     0.095          cell: ADLIB:ARI1_CC
+  17.391                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36_RNO_10:P (f)
+               +     0.015          net: NET_CC_CONFIG14407
+  17.406                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_0:P[8] (f)
+               +     0.219          cell: ADLIB:CC_CONFIG
+  17.625                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_0:CO (f)
+               +     0.008          net: CI_TO_CO14394
+  17.633                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_1:CI (f)
+               +     0.199          cell: ADLIB:CC_CONFIG
+  17.832                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_13_CC_1:CC[8] (r)
+               +     0.000          net: NET_CC_CONFIG14458
+  17.832                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_FCINST1:CC (r)
+               +     0.063          cell: ADLIB:FCEND_BUFF_CC
+  17.895                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1__l2.sq_fwd_hit36_RNO_FCINST1:CO (r)
+               +     0.283          net: SOC/CPU/OTTER_LSU/MEMQ/un1_head_addr_0_data_tmp[14]
+  18.178                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36:B (r)
+               +     0.051          cell: ADLIB:CFG4
+  18.229                       SOC/CPU/OTTER_LSU/MEMQ/un328_tag_age_1._l2.sq_fwd_hit36:Y (f)
+               +     0.619          net: SOC/CPU/OTTER_LSU/_l2.sq_fwd_hit36
+  18.848                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_fwd_block_1_sqmuxa_1_0_a2:C (f)
+               +     0.049          cell: ADLIB:CFG3
+  18.897                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_fwd_block_1_sqmuxa_1_0_a2:Y (r)
+               +     0.065          net: SOC/CPU/OTTER_LSU/sq_fwd_block_1_sqmuxa_1
+  18.962                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1_RNO:C (r)
+               +     0.053          cell: ADLIB:CFG3
+  19.015                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1_RNO:Y (r)
+               +     0.079          net: SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_sqmuxa_2_s6
+  19.094                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1:D (r)
+               +     0.053          cell: ADLIB:CFG4
+  19.147                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_1_iv_1:Y (r)
+               +     0.251          net: SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_hit_i_1
+  19.398                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_1_iv:A (r)
+               +     0.053          cell: ADLIB:CFG2
+  19.451                       SOC/CPU/OTTER_LSU/STORE_BUFFER/sq_fwd_block_1_1_iv:Y (r)
+               +     0.261          net: SOC/CPU/OTTER_LSU/sq_fwd_block_1
+  19.712                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m:A (r)
+               +     0.095          cell: ADLIB:CFG3
+  19.807                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m:Y (f)
+               +     0.131          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_6_m_Z
+  19.938                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_iv:C (f)
+               +     0.085          cell: ADLIB:CFG4
+  20.023                       SOC/CPU/OTTER_LSU/DCACHE_FSM/head_take_iv:Y (f)
+               +     0.094          net: SOC/CPU/OTTER_LSU/head_take
+  20.117                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take:C (f)
+               +     0.052          cell: ADLIB:CFG4
+  20.169                       SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take:Y (f)
+               +     0.084          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/sq_forward_take_Z
+  20.253                       SOC/CPU/OTTER_LSU/DCACHE_FSM/un1_sq_forward_take:A (f)
+               +     0.052          cell: ADLIB:CFG3
+  20.305                       SOC/CPU/OTTER_LSU/DCACHE_FSM/un1_sq_forward_take:Y (f)
+               +     0.134          net: SOC/CPU/OTTER_LSU/un1_sq_forward_take
+  20.439                       SOC/CPU/OTTER_LSU/DCACHE/out_q.value_14_sqmuxa:D (f)
+               +     0.049          cell: ADLIB:CFG4
+  20.488                       SOC/CPU/OTTER_LSU/DCACHE/out_q.value_14_sqmuxa:Y (r)
+               +     1.030          net: SOC/CPU/OTTER_LSU/out_q.value_14_sqmuxa
+  21.518                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_2_iv_0_RNO[9]:D (r)
+               +     0.053          cell: ADLIB:CFG4
+  21.571                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_2_iv_0_RNO[9]:Y (r)
+               +     0.133          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/dc_rdata_m[9]
+  21.704                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_2_iv_0[9]:C (r)
+               +     0.090          cell: ADLIB:CFG4
+  21.794                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_2_iv_0[9]:Y (r)
+               +     0.360          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/value_18_2_iv_0[9]
+  22.154                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_2_iv_4[9]:B (r)
+               +     0.053          cell: ADLIB:CFG4
+  22.207                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_2_iv_4[9]:Y (r)
+               +     0.130          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/value_18_2_iv_4[9]
+  22.337                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_2_iv_5[9]:D (r)
+               +     0.053          cell: ADLIB:CFG4
+  22.390                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_2_iv_5[9]:Y (r)
+               +     0.290          net: SOC/CPU/OTTER_LSU/DCACHE_FSM/value_18_2_iv_5[9]
+  22.680                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_2_iv[9]:C (r)
+               +     0.077          cell: ADLIB:CFG4
+  22.757                       SOC/CPU/OTTER_LSU/DCACHE_FSM/out_q.value_18_2_iv[9]:Y (r)
+               +     0.032          net: SOC/CPU/OTTER_LSU/out_q.value_18[9]
+  22.789                       SOC/CPU/OTTER_LSU/out_q.value[9]:D (r)
+                                    
+  22.789                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  17.241                       PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  17.241                       PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.192          Clock generation
+  21.433                       
+               +     0.260          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  21.693                       PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.130          cell: ADLIB:ICB_CLKINT
+  21.823                       PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.379          net: PLL/icicle_pll_0/clkint_0_NET
+  22.202                       PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.153          cell: ADLIB:GB
+  22.355                       PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.388          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  22.743                       PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB10:A (r)
+               +     0.050          cell: ADLIB:RGB
+  22.793                       PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB10:Y (f)
+               +     0.500          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB10_rgb_net_1
+  23.293                       SOC/CPU/OTTER_LSU/out_q.value[9]:CLK (r)
+               +     0.551          
+  23.844                       clock reconvergence pessimism
+               -     0.135          
+  23.709                       clock jitter
+               -     0.000          Library setup time: ADLIB:SLE
+  23.709                       SOC/CPU/OTTER_LSU/out_q.value[9]:D
+                                    
+  23.709                       data required time
+
+
+Operating Conditions : slow_lv_ht
+
+END SET Register to Register
+
+----------------------------------------------------
+
+SET External Setup
+
+Path 1
+  From: UART_RXD
+  To:   LOADER/SERIAL/rx_sync[0]:D
+  Delay (ns):              4.716
+  Arrival (ns):            4.716
+  Setup (ns):              0.000
+  External Setup (ns):     1.097
+  Operating Conditions: fast_hv_lt
+
+
+Expanded Path 1
+  From: UART_RXD
+  To: LOADER/SERIAL/rx_sync[0]:D
+  data required time                                    N/C
+  data arrival time                          -        4.716
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        UART_RXD (f)
+               +     0.000          net: UART_RXD
+  0.000                        UART_RXD_ibuf/U_IOPAD:PAD (f)
+               +     1.068          cell: ADLIB:IOPAD_IN
+  1.068                        UART_RXD_ibuf/U_IOPAD:Y (f)
+               +     0.000          net: UART_RXD_ibuf/YIN
+  1.068                        UART_RXD_ibuf/U_IOIN:YIN (f)
+               +     0.131          cell: ADLIB:IOIN_IB_E
+  1.199                        UART_RXD_ibuf/U_IOIN:Y (f)
+               +     3.468          net: UART_RXD_c
+  4.667                        LOADER/SERIAL/rx_sync_s[0]:B (f)
+               +     0.033          cell: ADLIB:CFG2
+  4.700                        LOADER/SERIAL/rx_sync_s[0]:Y (f)
+               +     0.016          net: LOADER/SERIAL/rx_sync_1
+  4.716                        LOADER/SERIAL/rx_sync[0]:D (f)
+                                    
+  4.716                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  N/C                          PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     2.586          Clock generation
+  N/C                          
+               +     0.155          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  N/C                          PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.082          cell: ADLIB:ICB_CLKINT
+  N/C                          PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.245          net: PLL/icicle_pll_0/clkint_0_NET
+  N/C                          PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.103          cell: ADLIB:GB
+  N/C                          PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.251          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  N/C                          PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB12:A (r)
+               +     0.035          cell: ADLIB:RGB
+  N/C                          PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB12:Y (f)
+               +     0.297          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB12_rgb_net_1
+  N/C                          LOADER/SERIAL/rx_sync[0]:CLK (r)
+               -     0.135          
+  N/C                          clock jitter
+               -     0.000          Library setup time: ADLIB:SLE
+  N/C                          LOADER/SERIAL/rx_sync[0]:D
+
+
+Operating Conditions : fast_hv_lt
+
+END SET External Setup
+
+----------------------------------------------------
+
+SET Clock to Output
+
+Path 1
+  From: LOADER/SERIAL/tx:CLK
+  To:   UART_TXD
+  Delay (ns):              9.261
+  Arrival (ns):           16.026
+  Clock to Out (ns):      16.026
+  Operating Conditions: slow_lv_ht
+
+Path 2
+  From: LED3_Z:CLK
+  To:   LED3
+  Delay (ns):              8.138
+  Arrival (ns):           14.853
+  Clock to Out (ns):      14.853
+  Operating Conditions: slow_lv_ht
+
+Path 3
+  From: LED2_Z:CLK
+  To:   LED2
+  Delay (ns):              6.780
+  Arrival (ns):           13.529
+  Clock to Out (ns):      13.529
+  Operating Conditions: slow_lv_ht
+
+Path 4
+  From: LED1_Z:CLK
+  To:   LED1
+  Delay (ns):              6.727
+  Arrival (ns):           13.476
+  Clock to Out (ns):      13.476
+  Operating Conditions: slow_lv_ht
+
+Path 5
+  From: LED0_Z:CLK
+  To:   LED0
+  Delay (ns):              5.397
+  Arrival (ns):           12.120
+  Clock to Out (ns):      12.120
+  Operating Conditions: slow_lv_ht
+
+
+Expanded Path 1
+  From: LOADER/SERIAL/tx:CLK
+  To: UART_TXD
+  data required time                                    N/C
+  data arrival time                          -       16.026
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.645          Clock generation
+  4.645                        
+               +     0.286          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  4.931                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.150          cell: ADLIB:ICB_CLKINT
+  5.081                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.416          net: PLL/icicle_pll_0/clkint_0_NET
+  5.497                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.168          cell: ADLIB:GB
+  5.665                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.430          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  6.095                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB9:A (r)
+               +     0.056          cell: ADLIB:RGB
+  6.151                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB9:Y (f)
+               +     0.614          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB9_rgb_net_1
+  6.765                        LOADER/SERIAL/tx:CLK (r)
+               +     0.212          cell: ADLIB:SLE
+  6.977                        LOADER/SERIAL/tx:Q (r)
+               +     5.537          net: UART_TXD_c
+  12.514                       UART_TXD_obuf/U_IOTRI:D (r)
+               +     0.753          cell: ADLIB:IOTRI_OB_EB
+  13.267                       UART_TXD_obuf/U_IOTRI:DOUT (r)
+               +     0.000          net: UART_TXD_obuf/DOUT
+  13.267                       UART_TXD_obuf/U_IOPAD:D (r)
+               +     2.759          cell: ADLIB:IOPAD_TRI
+  16.026                       UART_TXD_obuf/U_IOPAD:PAD (r)
+               +     0.000          net: UART_TXD
+  16.026                       UART_TXD (r)
+                                    
+  16.026                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          PLL/icicle_pll_0/pll_inst_0/OUT0
+                                    
+  N/C                          UART_TXD (r)
+
+
+Operating Conditions : slow_lv_ht
+
+
+Expanded Path 2
+  From: LED3_Z:CLK
+  To: LED3
+  data required time                                    N/C
+  data arrival time                          -       14.853
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.645          Clock generation
+  4.645                        
+               +     0.286          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  4.931                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.150          cell: ADLIB:ICB_CLKINT
+  5.081                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.416          net: PLL/icicle_pll_0/clkint_0_NET
+  5.497                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.168          cell: ADLIB:GB
+  5.665                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.426          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  6.091                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB12:A (r)
+               +     0.056          cell: ADLIB:RGB
+  6.147                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB12:Y (f)
+               +     0.568          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB12_rgb_net_1
+  6.715                        LED3_Z:CLK (r)
+               +     0.199          cell: ADLIB:SLE
+  6.914                        LED3_Z:Q (f)
+               +     4.658          net: LED3_c
+  11.572                       LED3_obuf/U_IOTRI:D (f)
+               +     0.918          cell: ADLIB:IOTRI_OB_EB
+  12.490                       LED3_obuf/U_IOTRI:DOUT (f)
+               +     0.000          net: LED3_obuf/DOUT
+  12.490                       LED3_obuf/U_IOPAD:D (f)
+               +     2.363          cell: ADLIB:IOPAD_TRI
+  14.853                       LED3_obuf/U_IOPAD:PAD (f)
+               +     0.000          net: LED3
+  14.853                       LED3 (f)
+                                    
+  14.853                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          PLL/icicle_pll_0/pll_inst_0/OUT0
+                                    
+  N/C                          LED3 (f)
+
+
+Operating Conditions : slow_lv_ht
+
+
+Expanded Path 3
+  From: LED2_Z:CLK
+  To: LED2
+  data required time                                    N/C
+  data arrival time                          -       13.529
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.645          Clock generation
+  4.645                        
+               +     0.286          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  4.931                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.150          cell: ADLIB:ICB_CLKINT
+  5.081                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.416          net: PLL/icicle_pll_0/clkint_0_NET
+  5.497                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.168          cell: ADLIB:GB
+  5.665                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.430          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  6.095                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB9:A (r)
+               +     0.056          cell: ADLIB:RGB
+  6.151                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB9:Y (f)
+               +     0.598          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB9_rgb_net_1
+  6.749                        LED2_Z:CLK (r)
+               +     0.199          cell: ADLIB:SLE
+  6.948                        LED2_Z:Q (f)
+               +     3.302          net: LED2_c
+  10.250                       LED2_obuf/U_IOTRI:D (f)
+               +     0.918          cell: ADLIB:IOTRI_OB_EB
+  11.168                       LED2_obuf/U_IOTRI:DOUT (f)
+               +     0.000          net: LED2_obuf/DOUT
+  11.168                       LED2_obuf/U_IOPAD:D (f)
+               +     2.361          cell: ADLIB:IOPAD_TRI
+  13.529                       LED2_obuf/U_IOPAD:PAD (f)
+               +     0.000          net: LED2
+  13.529                       LED2 (f)
+                                    
+  13.529                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          PLL/icicle_pll_0/pll_inst_0/OUT0
+                                    
+  N/C                          LED2 (f)
+
+
+Operating Conditions : slow_lv_ht
+
+
+Expanded Path 4
+  From: LED1_Z:CLK
+  To: LED1
+  data required time                                    N/C
+  data arrival time                          -       13.476
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.645          Clock generation
+  4.645                        
+               +     0.286          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  4.931                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.150          cell: ADLIB:ICB_CLKINT
+  5.081                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.416          net: PLL/icicle_pll_0/clkint_0_NET
+  5.497                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.168          cell: ADLIB:GB
+  5.665                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.430          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  6.095                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB9:A (r)
+               +     0.056          cell: ADLIB:RGB
+  6.151                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB9:Y (f)
+               +     0.598          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB9_rgb_net_1
+  6.749                        LED1_Z:CLK (r)
+               +     0.199          cell: ADLIB:SLE
+  6.948                        LED1_Z:Q (f)
+               +     3.249          net: LED1_c
+  10.197                       LED1_obuf/U_IOTRI:D (f)
+               +     0.918          cell: ADLIB:IOTRI_OB_EB
+  11.115                       LED1_obuf/U_IOTRI:DOUT (f)
+               +     0.000          net: LED1_obuf/DOUT
+  11.115                       LED1_obuf/U_IOPAD:D (f)
+               +     2.361          cell: ADLIB:IOPAD_TRI
+  13.476                       LED1_obuf/U_IOPAD:PAD (f)
+               +     0.000          net: LED1
+  13.476                       LED1 (f)
+                                    
+  13.476                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          PLL/icicle_pll_0/pll_inst_0/OUT0
+                                    
+  N/C                          LED1 (f)
+
+
+Operating Conditions : slow_lv_ht
+
+
+Expanded Path 5
+  From: LED0_Z:CLK
+  To: LED0
+  data required time                                    N/C
+  data arrival time                          -       12.120
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.645          Clock generation
+  4.645                        
+               +     0.286          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  4.931                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.150          cell: ADLIB:ICB_CLKINT
+  5.081                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.416          net: PLL/icicle_pll_0/clkint_0_NET
+  5.497                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.168          cell: ADLIB:GB
+  5.665                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.437          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  6.102                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB0:A (r)
+               +     0.056          cell: ADLIB:RGB
+  6.158                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB0:Y (f)
+               +     0.565          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB0_rgb_net_1
+  6.723                        LED0_Z:CLK (r)
+               +     0.193          cell: ADLIB:SLE
+  6.916                        LED0_Z:Q (f)
+               +     1.923          net: LED0_c
+  8.839                        LED0_obuf/U_IOTRI:D (f)
+               +     0.918          cell: ADLIB:IOTRI_OB_EB
+  9.757                        LED0_obuf/U_IOTRI:DOUT (f)
+               +     0.000          net: LED0_obuf/DOUT
+  9.757                        LED0_obuf/U_IOPAD:D (f)
+               +     2.363          cell: ADLIB:IOPAD_TRI
+  12.120                       LED0_obuf/U_IOPAD:PAD (f)
+               +     0.000          net: LED0
+  12.120                       LED0 (f)
+                                    
+  12.120                       data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          PLL/icicle_pll_0/pll_inst_0/OUT0
+                                    
+  N/C                          LED0 (f)
+
+
+Operating Conditions : slow_lv_ht
+
+END SET Clock to Output
+
+----------------------------------------------------
+
+SET Register to Asynchronous
+
+No Path 
+
+END SET Register to Asynchronous
+
+----------------------------------------------------
+
+SET External Recovery
+
+No Path 
+
+END SET External Recovery
+
+----------------------------------------------------
+
+SET Asynchronous to Register
+
+No Path 
+
+END SET Asynchronous to Register
+
+----------------------------------------------------
+
+Clock Domain REF_CLK_50MHz
+
+Info: The maximum frequency of this clock domain is limited by the minimum pulse widths of pin REF_CLK_50MHz_ibuf/U_IOPAD:PAD
+
+SET Register to Register
+
+No Path 
+
+END SET Register to Register
+
+----------------------------------------------------
+
+SET External Setup
+
+No Path 
+
+END SET External Setup
+
+----------------------------------------------------
+
+SET Clock to Output
+
+No Path 
+
+END SET Clock to Output
+
+----------------------------------------------------
+
+SET Register to Asynchronous
+
+No Path 
+
+END SET Register to Asynchronous
+
+----------------------------------------------------
+
+SET External Recovery
+
+No Path 
+
+END SET External Recovery
+
+----------------------------------------------------
+
+SET Asynchronous to Register
+
+No Path 
+
+END SET Asynchronous to Register
+
+----------------------------------------------------
+
+Path set Pin to Pin
+
+SET Input to Output
+
+No Path 
+
+END SET Input to Output
+
+----------------------------------------------------
+

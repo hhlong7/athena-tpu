@@ -7,7 +7,8 @@
 #   build    synthesis, place and route, timing; then, only if timing is met, the
 #            bitstream, also exported as a FlashPro Express job
 #   program  write the bitstream of a finished build into the connected kit. Only
-#            the FPGA fabric is written, not the boot memory (eNVM) or the eMMC.
+#            the FPGA fabric and its start-up data (sNVM) are written, not the boot
+#            memory (eNVM) or the eMMC.
 #
 # The clock is CLK_MHZ in icicle_clock_pkg.sv and nowhere else. Expects athena-tpu,
 # RV32IMACZ and chilliTPU side by side; the project goes to build/board_<n>MHz beside
