@@ -24,6 +24,17 @@ chilliTPU was being fed Athena could do nothing else. For one LeNet-5 digit that
 chilliTPU itself is unchanged. Programs that do not use the engine take exactly as
 many cycles as before.
 
+These blocks are enough to run gchill, which is software on Athena
+([drawing](soc_architecture.pdf)). Hardware that could follow, only if a measurement
+asks for it:
+
+| Part | Why | How to decide |
+| --- | --- | --- |
+| Priority in `mem_arb` | gchill serves the smaller memory demand first; `mem_arb` takes turns | the engine's `CPU_WAIT` counter |
+| Larger data cache in Athena | 512 bytes; Athena's own kernels move 1.3 to 11 times the words chilliTPU does, from 12x12x12 up | words moved and time per kernel |
+| Loading the next job during a run | the engine finishes one job before it starts the next | time chilliTPU's array stands still |
+| DDR controller (board) | 256 KB of external memory on the board now | size of the graphs |
+
 ## Kernel times (`make kernels`)
 
 `Y = requant(X * W + bias)`, INT8, all data in the 256 KB on-chip memory of the board
