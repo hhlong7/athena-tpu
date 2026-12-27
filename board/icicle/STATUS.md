@@ -10,13 +10,15 @@ chip `MPFS250T`. The board build `icicle_top` is for the kit's own chip, `MPFS25
 not met, and 59 was not tried. `CLK_MHZ` is back at 58. Nothing is running. Next: program the kit
 and run LeNet-5. The kit has not been programmed.
 
-**Blocked on:** nothing.
+**Blocked on:** a 12 V, 5 A power adapter for the kit. It is ordered and expected on Monday 2026-12-28.
 
 **Needs from the Mac:** nothing. Both changes in Athena `5636539` also work in the full
 synthesis of W3: `REG_FILE.sv` compiles, and all 64 LSRAM of the instruction memory have
 contents.
 
-**Needs from Long:** the kit connected (J33, J11, power), and a yes before it is programmed.
+**Needs from Long:** the adapter, its polarity checked against J29 before use, then the kit
+connected and a yes before it is programmed. There is one micro-USB cable: J33 to program,
+then J11 to run LeNet-5.
 
 ## Environment
 
@@ -95,6 +97,11 @@ contents.
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-26: Prepared the kit; it has not been powered on or programmed.
+  - **Core voltage:** jumper J45 was on 1 V, the default in the ES kit's guide (UG0882). The build
+    and its timing are for 1.05 V, so Long reports having moved J45 to 1.05 V. Section 6.3 does
+    not mention this jumper. Microchip's newer guide also has it on 1.05 V.
+  - UG0882 asks for 12 V / 5 A at J29. It does not give the plug's size or polarity.
 - 2026-12-26 17:03: The board build at 60 MHz **was not met**: setup slack -0.424 ns, hold slack
   0.028 ns (no hold violations). No bitstream was made.
   - Synthesis 8 min, place and route 27 min, timing reports 18 min.
