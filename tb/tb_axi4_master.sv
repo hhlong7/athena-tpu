@@ -7,7 +7,8 @@ module tb_axi4_master;
     logic clk = 0, rst = 1;
     always #5 clk = ~clk;
 
-    logic req = 0, we = 0, burst = 0, ready, rvalid, idle, bus_error;
+    logic [2:0] len = 0;
+    logic req = 0, we = 0, ready, rvalid, idle, bus_error;
     logic [31:0] addr = 0, wdata = 0, rdata;
     logic [3:0] wstrb = 0;
     logic [31:0] awaddr, axi_wdata, araddr, axi_rdata;
@@ -34,10 +35,10 @@ module tb_axi4_master;
     logic [31:0] model [0:2047];
 
     // Drives and samples on the falling edge, away from the design's updates.
-    task automatic access(input logic w, input logic b, input logic [31:0] a, input logic [31:0] d, input logic [3:0] s);
+    task automatic access(input logic w, input logic [2:0] b, input logic [31:0] a, input logic [31:0] d, input logic [3:0] s);
         int got, want, guard;
-        got = 0; want = b ? 8 : 1; guard = 0;
-        req = 1; we = w; burst = b; addr = a; wdata = d; wstrb = s;
+        got = 0; want = int'(b) + 1; guard = 0;
+        req = 1; we = w; len = b; addr = a; wdata = d; wstrb = s;
         while (!ready) @(negedge clk);
         @(negedge clk);
         req = 0; addr = $urandom; wdata = $urandom;
@@ -68,7 +69,12 @@ module tb_axi4_master;
             if (n % 5000 == 0) begin latency = (n / 5000) * 3; jitter = (n / 5000) % 3 * 3; end
             kind = int'($urandom_range(3));
             a = 32'h8000_0000 + ($urandom_range(3) == 0 ? $urandom_range(8191) : $urandom_range(127));
-            if (kind == 0) begin access(0, 1, a & ~32'd31, 0, 0); n_b++; end
+            if (kind == 0) begin                // 2 to 8 words, inside the memory and one 4 KB page
+                logic [2:0] l;
+                l = 3'($urandom_range(7, 1));
+                if (32'(a[11:2]) + 32'(l) > 1023) a[11:2] = 10'd1023 - 10'(l);
+                access(0, l, a & ~32'd3, 0, 0); n_b++;
+            end
             else if (kind == 1) begin access(0, 0, a & ~32'd3, 0, 0); n_r++; end
             else begin access(1, 0, a & ~32'd3, $urandom, 4'($urandom)); n_w++; end
             repeat ($urandom_range(3) == 0 ? $urandom_range(4) : 0) @(negedge clk);
@@ -77,7 +83,7 @@ module tb_axi4_master;
         repeat (2) @(negedge clk);
         for (int i = 0; i < 2048; i++) if (RAM.mem[i] !== model[i]) errors++;
         if (bus_error) errors++;
-        $display("%s axi4_master: %0d line bursts, %0d word reads, %0d writes, %0d errors", errors + ram_errors == 0 ? "PASS" : "FAIL",
+        $display("%s axi4_master: %0d bursts, %0d word reads, %0d writes, %0d errors", errors + ram_errors == 0 ? "PASS" : "FAIL",
                  n_b, n_r, n_w, errors + ram_errors);
         $finish;
     end

@@ -30,7 +30,7 @@ PyYAML. The two projects sit next to this folder:
 
 ```bash
 git clone https://github.com/hhlong7/athena-tpu
-git clone -b ext-mem https://github.com/hhlong7/athena-core RV32IMACZ
+git clone -b gchill https://github.com/hhlong7/athena-core RV32IMACZ
 git clone https://github.com/hhlong7/chiliTPU chilliTPU
 make -C chilliTPU vectors regs fw-vectors
 make -C athena-tpu -j4 test
@@ -49,6 +49,8 @@ takes about a minute.
 | `lenet-delay`, `memory-delay`, `matmul-delay`, `ordering-delay` | the same with random waits on the buses |
 | `matmul-m2`, `matmul-paper` | the matrix multiplies on chilliTPU's other two variants |
 | `lenet-sram`, `memory-sram` | the same with the on-chip memory `rtl/axi_sram.sv` as external memory |
+| `dma`, `dma-delay`, `dma-sram` | random matrix multiplies and copies through the DMA engine while Athena uses the same memory; every result checked |
+| `kernels` | how long a matrix multiply takes on Athena and on chilliTPU through the DMA engine |
 | `bridge`, `memory-port`, `sram` | each bus port and the on-chip memory alone, with random accesses |
 | `memory-port-sram` | the external memory port against the on-chip memory |
 | `icicle` | the whole board design, loaded through a virtual serial port by the real `scripts/icicle_run.py`: loader tests, LeNet-5 and the Zybo program, with random power-up values |
@@ -108,8 +110,8 @@ cycles to return the first word:
   layer, reads the result back, and does the max pooling and the final choice of
   digit.
 - **Where the time goes:** the array computes for 6% of it. Sending the image
-  patches is 63%, one register write at a time. A DMA engine is the next step for
-  speed.
+  patches is 63%, one register write at a time. A [DMA engine](#dma-engine) now
+  exists; LeNet does not use it yet.
 - **Weights are sent once** (120,752 cycles) and stay in chilliTPU's buffers. The
   speedup leaves this out; counting it, a single digit is 6.4x faster.
 - **Memory speed is an assumption,** not a measured board number. With 0, 20 and 40
@@ -121,6 +123,14 @@ cycles to return the first word:
 - **With random waits on both buses** (`lenet-delay`) it is 6.7x.
 - **The C version** is a plain loop unrolled by the compiler, the fastest of the
   three versions tried, on a core with no vector instructions.
+
+### DMA engine
+
+`rtl/tpu_dma.sv` runs a list of commands from external memory: load the inputs, start
+the array, store the result, then an interrupt. Athena is free meanwhile. In simulation
+a 48x48x48 multiply takes 8,178 cycles this way, all data movement included, against
+381,276 in C on Athena. More sizes, and the plan to schedule work across both sides, are
+in [docs/gchill_plan.md](docs/gchill_plan.md).
 
 ### Single matrix multiplies
 

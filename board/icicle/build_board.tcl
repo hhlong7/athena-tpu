@@ -57,7 +57,7 @@ proc read_list {list_file base} {
 set sources [concat \
     [read_list [file join $athena rtl.f] $athena] \
     [read_list [file join $tpu tb mt_top files.f] $tpu]]
-foreach f {axil_master axi4_master axi_sram athena_tpu_soc soc_loader} {
+foreach f {axil_master axi4_master axi_sram mem_arb tpu_dma athena_tpu_soc soc_loader} {
     lappend sources [file join $here .. .. rtl $f.sv]
 }
 lappend sources [file join $athena board uart.sv] \

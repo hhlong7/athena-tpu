@@ -12,14 +12,14 @@ LDFLAGS := -nostartfiles -Wl,--gc-sections -T sw/link.ld -Wl,--no-warn-rwx-segme
 
 ATHENA_RTL := $(addprefix $(ATHENA)/,$(shell grep '^rtl/' $(ATHENA)/rtl.f))
 TPU_RTL    := $(addprefix $(TPU)/,$(shell grep '^rtl/' $(TPU)/tb/mt_top/files.f))
-SOC_RTL    := rtl/axil_master.sv rtl/axi4_master.sv rtl/axi_sram.sv rtl/athena_tpu_soc.sv
+SOC_RTL    := rtl/axil_master.sv rtl/axi4_master.sv rtl/axi_sram.sv rtl/mem_arb.sv rtl/tpu_dma.sv rtl/athena_tpu_soc.sv
 RTL        := $(ATHENA_RTL) $(TPU_RTL) $(SOC_RTL)
 TB         := tb/axil_delay.sv tb/axi_ram.sv tb/tb_soc.sv
 VFLAGS     := --binary --timing -O3 -j 4 -Wno-fatal -Wno-lint -Wno-style --quiet --x-initial unique
 
-.PHONY: all test bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet lenet-delay memory memory-delay matmul ordering ordering-delay matmul-delay matmul-m2 matmul-paper zybo-lenet zybo-lenet-m2 zybo-lenet-paper icicle icicle-ram icicle-xram icicle-control icicle-lenet icicle-zybo_lenet icicle-programs lint clean
+.PHONY: all test bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet lenet-delay memory memory-delay matmul ordering ordering-delay matmul-delay matmul-m2 matmul-paper dma dma-delay dma-sram kernels zybo-lenet zybo-lenet-m2 zybo-lenet-paper icicle icicle-ram icicle-xram icicle-control icicle-lenet icicle-zybo_lenet icicle-programs lint clean
 all: test
-test: bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet memory lenet-delay memory-delay matmul ordering matmul-delay ordering-delay matmul-m2 matmul-paper zybo-lenet zybo-lenet-m2 zybo-lenet-paper icicle
+test: dma dma-delay dma-sram kernels bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet memory lenet-delay memory-delay matmul ordering matmul-delay ordering-delay matmul-m2 matmul-paper zybo-lenet zybo-lenet-m2 zybo-lenet-paper icicle
 
 # ---- simulators: <default>, _delay (random AXI waits), _sram (on-chip external memory),
 #      _m2 and _paper (other TPU variants)
@@ -71,13 +71,14 @@ $(BUILD)/lenet_data.h: scripts/make_lenet.py
 	@mkdir -p $(@D)
 	python3 scripts/make_lenet.py $(TPU) $@
 $(BUILD)/lenet.elf: $(BUILD)/lenet_data.h
+$(BUILD)/dma.elf: CFLAGS += -fno-strict-aliasing
 $(BUILD)/memory.elf: CFLAGS += -fno-strict-aliasing   # reads one array at several sizes
 # chilliTPU's own board program; `make regs fw-vectors` there makes its headers.
 $(BUILD)/zybo_lenet.elf: $(TPU)/fw/src/main.c $(TPU)/fw/src/vectors_lenet.h
 $(BUILD)/vectors.h: scripts/make_vectors.py
 	@mkdir -p $(@D)
 	python3 scripts/make_vectors.py $(TPU)/vectors $@
-$(BUILD)/%.elf: sw/%.c sw/console.h sw/link.ld $(BUILD)/vectors.h $(TPU)/fw/src/dnn_driver.c
+$(BUILD)/%.elf: sw/%.c sw/console.h sw/tpu_job.h sw/link.ld $(BUILD)/vectors.h $(TPU)/fw/src/dnn_driver.c
 	$(CC) $(CFLAGS) $(LDFLAGS) $(ATHENA)/software/freertos_coremark/startup.S sw/$*.c $(TPU)/fw/src/dnn_driver.c -lgcc -o $@
 $(BUILD)/%.mem: $(BUILD)/%.elf
 	$(OBJCOPY) -O binary -R .xmem $< $(BUILD)/$*.bin
@@ -140,7 +141,16 @@ matmul-m2: $(BUILD)/soc_m2/sim $(BUILD)/matmul.mem
 matmul-paper: $(BUILD)/soc_paper/sim $(BUILD)/matmul.mem
 	$(call run,soc_paper,matmul)
 
+dma: $(BUILD)/soc_std/sim $(BUILD)/dma.mem
+	$(call run,soc_std,dma)
+dma-delay: $(BUILD)/soc_delay/sim $(BUILD)/dma.mem
+	$(call run,soc_delay,dma,+MEM_LATENCY=6 +MEM_JITTER=5)
+dma-sram: $(BUILD)/soc_sram/sim $(BUILD)/dma.mem
+	$(call run,soc_sram,dma)
+kernels: $(BUILD)/soc_sram/sim $(BUILD)/kernels.mem
+	$(call run,soc_sram,kernels)
+
 lint:
-	verilator --lint-only -Wall -Wno-fatal --top-module athena_tpu_soc $(RTL) 2>&1 | grep -A3 -E 'rtl/(axil_master|athena_tpu_soc)' || true
+	verilator --lint-only -Wall -Wno-fatal --top-module athena_tpu_soc $(RTL) 2>&1 | grep -A3 -E 'rtl/(axil_master|axi4_master|mem_arb|tpu_dma|athena_tpu_soc)' || true
 clean:
 	rm -rf $(BUILD)

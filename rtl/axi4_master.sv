@@ -5,8 +5,8 @@
 //   Athena's external memory port (XMEM_*) as an AXI4 master, 32-bit data, one
 //   transaction at a time.
 //
-//   Read    one word, or an eight-beat incrementing burst for a cache line.
-//           Lines are 32-byte aligned, so a burst never crosses a 4 KB page.
+//   Read    an incrementing burst of len + 1 words, 1 to 8. The requester keeps it
+//           inside one 4 KB page.
 //   Write   one word with byte strobes. The core is released as soon as the
 //           write is accepted here; the next request waits for the response,
 //           so memory order is kept. idle is high when no write is pending.
@@ -20,7 +20,7 @@ module axi4_master (
 
     input  logic        req,
     input  logic        we,
-    input  logic        burst,
+    input  logic [2:0]  len,            // reads: words - 1
     input  logic [31:0] addr,
     input  logic [31:0] wdata,
     input  logic [3:0]  wstrb,
@@ -93,8 +93,8 @@ module axi4_master (
                     addr_q <= addr;
                     m_axi_wdata <= wdata;
                     m_axi_wstrb <= wstrb;
-                    m_axi_arlen <= burst ? 8'd7 : 8'd0;
-                    left <= burst ? 3'd7 : 3'd0;
+                    m_axi_arlen <= {5'b0, len};
+                    left <= len;
                     m_axi_awvalid <= we;
                     m_axi_wvalid <= we;
                     m_axi_arvalid <= !we;
