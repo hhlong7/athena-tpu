@@ -1,41 +1,88 @@
-# gchill on Athena + chilliTPU
+# gchill on the Icicle Kit: Linux cores, chilliTPU and Athena
 
-gchill is a scheduler: given a graph of matrix kernels, it decides what runs next, on
-the processor or on the accelerator. It was written for a class and tested in a
-simulator. The goal here is to run it on this SoC, on real kernels, and to see how
-close the simulator's predictions come.
+One board, three kinds of processor sharing work:
 
-Everything below is RTL simulation. Nothing has run on a board.
-
-## Why the SoC needed new hardware
-
-gchill assumes that the processor and the accelerator work at the same time on data in
-one shared memory. Before, Athena moved every word into chilliTPU itself, so while
-chilliTPU was being fed Athena could do nothing else. For one LeNet-5 digit that was
-63% of the time.
-
-| Part | What it does |
-| --- | --- |
-| `rtl/tpu_dma.sv` | runs a list of commands from memory: load X, W and bias, run, store Y; then an interrupt |
-| `rtl/mem_arb.sv` | Athena and the engine take turns on the external memory |
-| Athena, `XMEM_INVAL` | clears the data cache when a job ends, so Athena sees the new results |
-| `sw/tpu_job.h` | writes the command list for one matrix multiply |
-
-chilliTPU itself is unchanged. Programs that do not use the engine take exactly as
-many cycles as before.
-
-These blocks are enough to run gchill, which is software on Athena
-([drawing](soc_architecture.pdf)). Hardware that could follow, only if a measurement
-asks for it:
-
-| Part | Why | How to decide |
+| Part | Runs | Job |
 | --- | --- | --- |
-| Priority in `mem_arb` | gchill serves the smaller memory demand first; `mem_arb` takes turns | the engine's `CPU_WAIT` counter |
-| Larger data cache in Athena | 512 bytes; Athena's own kernels move 1.3 to 11 times the words chilliTPU does, from 12x12x12 up | words moved and time per kernel |
-| Loading the next job during a run | the engine finishes one job before it starts the next | time chilliTPU's array stands still |
-| DDR controller (board) | 256 KB of external memory on the board now | size of the graphs |
+| 4 U54 cores (hard, on the chip) | Linux | camera, logging, the task graph, gchill, and the kernels gchill gives to the CPU |
+| chilliTPU (FPGA) | layer lists | the accelerator gchill gives kernels to |
+| Athena (FPGA) | FreeRTOS | real-time control loop and safe stop, commanded through a mailbox |
 
-## Kernel times (`make kernels`)
+gchill was written for a class and tested in a simulator with 4 CPU cores and one
+accelerator on one shared memory. The kit has that shape, which Athena alone (one core)
+does not. The first version of this plan ran gchill on Athena; the measurements at the
+end are from that work.
+
+Nothing here has run on a board yet. The build on branch `icicle` stays as it is and
+is the baseline.
+
+## What exists and what is new
+
+| Piece | State |
+| --- | --- |
+| Athena with FreeRTOS | runs in RTL simulation (FreeRTOS + CoreMark, athena-core) |
+| chilliTPU | done, unchanged |
+| `tpu_dma` (moves chilliTPU's data) | done in simulation; its registers must move from Athena's bus to an AXI4-Lite port for the U54 cores, and its memory port must reach LPDDR4 |
+| `mem_arb`, Athena's cache clear | not needed here: Athena no longer shares chilliTPU's memory |
+| Processor subsystem in the Libero design | new: clocks, LPDDR4, the ports between the hard cores and the FPGA, interrupts |
+| Clock crossings | new: Athena stays at 58 MHz; chilliTPU met 121 MHz on its own, so it can have its own clock |
+| Mailbox | new: small dual-port memory with a doorbell interrupt in each direction; not cached on Athena's side |
+| Loading Athena | new: the U54 cores write its program through the `load_*` port, in place of the serial loader |
+| Control I/O and watchdog | new: motor output, sensor input, and outputs that go to a safe state when Athena stops |
+| Linux side | new: access to the engine and the mailbox, memory for the buffers, kernels, gchill, the loop around it |
+
+Athena and chilliTPU with 256 KB of memory use 45% of the 4LUTs and 48% of the LSRAM.
+
+## Open questions, most important first
+
+1. **How fast are the U54 cores on these kernels?** gchill needs a real choice. If a U54
+   core took as many cycles as Athena, four at 600 MHz would come close to chilliTPU at
+   58 MHz on 48x48x48 (159 against 141 microseconds). That is a guess until measured.
+2. **Do the U54 cores see what the engine writes to LPDDR4?** If the path is not coherent,
+   buffers have to be uncached or flushed, and that cost belongs in the kernel times.
+3. **Memory order.** gchill serves the smallest memory demand first. The chip's own memory
+   controller serves the U54 cores, so the FPGA can only slow down the engine. The rule can
+   be approximated with a rate limit in `tpu_dma`, and the report has to say so.
+4. **Linux shares the four cores.** Camera and logging take time gchill does not know about.
+
+## The claim, and how to test it
+
+The idea to test: a scheduler that knows about memory helps a system that sees and moves.
+
+- **The control loop is protected by isolation, not by gchill.** Its code and data are in
+  Athena's own memory. If the loop never touches LPDDR4, no scheduler can disturb it. This
+  is good design and should be shown: period jitter with the other parts idle and busy.
+- **What gchill can change is the age of the command:** the time from a camera frame to
+  the command arriving at Athena, on average and at the worst.
+- **Comparison:** gchill, always chilliTPU, first come first served, HEFT and CPU only, on
+  the same frames, with task graphs fixed before looking at results. Logging as the
+  memory load.
+- **Contrast case:** the mailbox in LPDDR4 instead of its own memory. Then the loop does
+  share memory, and it can be measured how much each scheduler disturbs it.
+- **Prediction:** the class simulator with kernel times measured here, against the board.
+
+Athena has caches, branch prediction and out-of-order execution, so its loop time varies.
+Report the measured worst case. "Safe stop" means a watchdog on the outputs, not a
+certified safety function.
+
+## Steps
+
+| | Step | Needs the board? | Done when |
+| --- | --- | --- | --- |
+| 0 | LeNet-5 on the board with today's build | yes | it matches simulation |
+| 1 | gchill in C, rules of `policies/gchill.py` at `113559f` | no | same decisions as the Python version on the same graphs |
+| 2 | INT8 kernels for the U54 cores: multiply, add, pool, ReLU, requantize; 1 to 4 cores | to measure | results equal chilliTPU's byte for byte; times in gchill's table |
+| | **Decide:** is there a real choice between CPU and chilliTPU? If not, change the task graph before building more | | |
+| 3 | RTL: engine on AXI for the U54 cores, mailbox, loading of Athena | no | tests in simulation |
+| 4 | Bitstream with the processor subsystem | yes | Linux runs one chilliTPU job correctly |
+| 5 | gchill on Linux with a vision network from a file | yes | the comparison above, without control |
+| 6 | Control loop in FreeRTOS on Athena, first with a simulated motor | no, then yes | period and jitter measured |
+| 7 | Camera, commands, motor | yes | frame to motion works, command age measured |
+| 8 | Experiments and report | yes | |
+
+Steps 1, 3 and the first half of 6 can be done without the board.
+
+## Kernel times on Athena and chilliTPU (`make kernels`)
 
 `Y = requant(X * W + bias)`, INT8, all data in the 256 KB on-chip memory of the board
 build. X is M x K, W is K x N. Words are 32-bit words moved.
@@ -55,41 +102,12 @@ build. X is M x K, W is K x N. Words are 32-bit words moved.
 The C loop on Athena is the fastest of three tried (about 3.4 cycles per multiply-add
 on the large kernels). One row at a time (1x96x96) it is not the best choice.
 
-## What this says about gchill
+chilliTPU is faster than Athena at every size measured, 3 to 70 times. On Athena alone,
+gchill would nearly always choose chilliTPU for a multiply. That is one reason for the move
+to the U54 cores.
 
-- **chilliTPU is faster at every size measured,** 3 to 70 times. gchill's planned
-  resource for a multiply is therefore always chilliTPU.
-- **gchill moves a kernel to the other side only if it ends sooner there and moves no
-  more bytes.** Of these sizes only the two smallest move fewer words on Athena. So a
-  graph of large multiplies will give the same schedule as "always use chilliTPU",
-  and no gain. gchill's simulated platform was more even: four fast cores.
-- **Two of its rules have nothing to do here:** Athena is one core, so there are no
-  extra cores to hand out.
-- **Where it can matter:** graphs with many small kernels, or with kernels that only
-  Athena can run (pooling, additions, activation functions) next to independent
-  multiplies. There the order of the work decides whether both sides stay busy.
-- The comparison between prediction and measurement is worth having either way.
-
-## Steps
-
-1. **Engine, cache clear, interrupt, counters, kernel times.** Done in simulation.
-2. **Kernels.** Pick the types: multiply, add, max pool, ReLU, requantize. Measure
-   each on the sides that can run it, over a set of sizes, alone.
-3. **Runtime in C on Athena.** Load a graph, keep the ready list, start jobs, take
-   the engine's interrupt while Athena runs a kernel of its own.
-4. **gchill in C.** The rules of `policies/gchill.py` as they are (commit `113559f`),
-   with the same decisions as the Python version on the same graphs as the test. The
-   order in which memory requests are served is the one rule that would need hardware;
-   `mem_arb` takes turns.
-5. **Compare** with "always chilliTPU", first come first served and HEFT, on graphs
-   fixed before looking at the results. Count the cycles of the decisions too.
-6. **Predict and measure.** Put the measured kernel times into the class simulator,
-   predict each graph's total time, and report the error.
-7. **On the board.** A new bitstream with the same script, pins and loader.
-
-Limits to keep in mind: one external memory port that serves one transaction at a
-time; 256 KB of it on the board; INT8 only, so the Cholesky and LU graphs of the class
-project do not carry over.
+Limits: INT8 only, so the Cholesky and LU graphs of the class project do not carry over.
 
 Credits: gchill by Long Ho; the class simulator and its other policies were written
 with a class partner. chilliTPU by Long Ho, Carter Oates, Phuong Nguyen and Andrew Tran.
+The U54 cores and LPDDR4 are Microchip's.
