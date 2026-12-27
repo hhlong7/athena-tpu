@@ -1,0 +1,878 @@
+Timing Report Min Delay Analysis
+
+SmartTime Version 2026.1
+Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)
+Date: Sat Dec 26 16:56:31 2026
+
+
+Design: icicle_top
+Family: PolarFireSoC
+Die: MPFS250T_ES
+Package: FCVG484
+Temperature Range: 0 - 100 C
+Voltage Range: 1.0185 - 1.0815 V
+Speed Grade: STD
+Design State: Post-Layout
+Data source: Production
+Multi Corner Report Operating Conditions: slow_lv_lt,fast_hv_lt,slow_lv_ht
+
+
+-----------------------------------------------------
+SUMMARY
+
+Clock Domain:               PLL/icicle_pll_0/pll_inst_0/OUT0
+Required Period (ns):       16.667
+Required Frequency (MHz):   59.999
+Worst Slack (ns):           0.028
+Operating Conditions:       slow_lv_ht
+
+Clock Domain:               REF_CLK_50MHz
+Required Period (ns):       20.000
+Required Frequency (MHz):   50.000
+Worst Slack (ns):           
+Operating Conditions:       
+
+                            Input to Output
+Min Delay (ns):             N/A
+
+END SUMMARY
+-----------------------------------------------------
+
+Clock Domain PLL/icicle_pll_0/pll_inst_0/OUT0
+
+SET Register to Register
+
+Path 1
+  From: SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[15]:CLK
+  To:   SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][15]:D
+  Delay (ns):              0.300
+  Slack (ns):              0.028
+  Arrival (ns):            6.377
+  Required (ns):           6.349
+  Hold (ns):               0.141
+  Operating Conditions: slow_lv_ht
+
+Path 2
+  From: SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[23]:CLK
+  To:   SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][23]:D
+  Delay (ns):              0.183
+  Slack (ns):              0.043
+  Arrival (ns):            3.945
+  Required (ns):           3.902
+  Hold (ns):               0.062
+  Operating Conditions: fast_hv_lt
+
+Path 3
+  From: SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[19]:CLK
+  To:   SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][19]:D
+  Delay (ns):              0.187
+  Slack (ns):              0.047
+  Arrival (ns):            3.949
+  Required (ns):           3.902
+  Hold (ns):               0.062
+  Operating Conditions: fast_hv_lt
+
+Path 4
+  From: SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[16]:CLK
+  To:   SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][16]:D
+  Delay (ns):              0.188
+  Slack (ns):              0.048
+  Arrival (ns):            3.950
+  Required (ns):           3.902
+  Hold (ns):               0.062
+  Operating Conditions: fast_hv_lt
+
+Path 5
+  From: SOC/TPU/g_mt.u_core/u_array/row_loop[9].col_loop[10].pe_inst/w_shadow_1_0[6]:CLK
+  To:   SOC/TPU/g_mt.u_core/u_array/row_loop[9].col_loop[10].pe_inst/w_shadow_2_0[6]:D
+  Delay (ns):              0.186
+  Slack (ns):              0.049
+  Arrival (ns):            3.938
+  Required (ns):           3.889
+  Hold (ns):               0.062
+  Operating Conditions: fast_hv_lt
+
+
+Expanded Path 1
+  From: SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[15]:CLK
+  To: SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][15]:D
+  data arrival time                                   6.377
+  data required time                         -        6.349
+  slack                                               0.028
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.192          Clock generation
+  4.192                        
+               +     0.260          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  4.452                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.130          cell: ADLIB:ICB_CLKINT
+  4.582                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.379          net: PLL/icicle_pll_0/clkint_0_NET
+  4.961                        PLL/icicle_pll_0/clkint_0:A (r)
+               +     0.147          cell: ADLIB:GB
+  5.108                        PLL/icicle_pll_0/clkint_0:Y (r)
+               +     0.395          net: PLL/icicle_pll_0/clkint_0/U0_Y
+  5.503                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB6:A (r)
+               +     0.050          cell: ADLIB:RGB
+  5.553                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB6:Y (f)
+               +     0.524          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB6_rgb_net_1
+  6.077                        SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[15]:CLK (r)
+               +     0.121          cell: ADLIB:SLE
+  6.198                        SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[15]:Q (f)
+               +     0.179          net: SOC/TPU/g_mt.u_core/psum[239]
+  6.377                        SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][15]:D (f)
+                                    
+  6.377                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.645          Clock generation
+  4.645                        
+               +     0.286          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  4.931                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.150          cell: ADLIB:ICB_CLKINT
+  5.081                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.416          net: PLL/icicle_pll_0/clkint_0_NET
+  5.497                        PLL/icicle_pll_0/clkint_0:A (r)
+               +     0.162          cell: ADLIB:GB
+  5.659                        PLL/icicle_pll_0/clkint_0:Y (r)
+               +     0.440          net: PLL/icicle_pll_0/clkint_0/U0_Y
+  6.099                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB3:A (r)
+               +     0.056          cell: ADLIB:RGB
+  6.155                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB3:Y (f)
+               +     0.610          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB3_rgb_net_1
+  6.765                        SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][15]:CLK (r)
+               +    -0.557          
+  6.208                        clock reconvergence pessimism
+               +     0.141          Library hold time: ADLIB:SLE
+  6.349                        SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][15]:D
+                                    
+  6.349                        data required time
+
+
+Operating Conditions : slow_lv_ht
+
+
+Expanded Path 2
+  From: SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[23]:CLK
+  To: SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][23]:D
+  data arrival time                                   3.945
+  data required time                         -        3.902
+  slack                                               0.043
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     2.586          Clock generation
+  2.586                        
+               +     0.155          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  2.741                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.082          cell: ADLIB:ICB_CLKINT
+  2.823                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.245          net: PLL/icicle_pll_0/clkint_0_NET
+  3.068                        PLL/icicle_pll_0/clkint_0:A (r)
+               +     0.102          cell: ADLIB:GB
+  3.170                        PLL/icicle_pll_0/clkint_0:Y (r)
+               +     0.261          net: PLL/icicle_pll_0/clkint_0/U0_Y
+  3.431                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB6:A (r)
+               +     0.035          cell: ADLIB:RGB
+  3.466                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB6:Y (f)
+               +     0.296          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB6_rgb_net_1
+  3.762                        SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[23]:CLK (r)
+               +     0.069          cell: ADLIB:SLE
+  3.831                        SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[23]:Q (f)
+               +     0.114          net: SOC/TPU/g_mt.u_core/psum[247]
+  3.945                        SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][23]:D (f)
+                                    
+  3.945                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     2.864          Clock generation
+  2.864                        
+               +     0.170          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  3.034                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.094          cell: ADLIB:ICB_CLKINT
+  3.128                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.268          net: PLL/icicle_pll_0/clkint_0_NET
+  3.396                        PLL/icicle_pll_0/clkint_0:A (r)
+               +     0.112          cell: ADLIB:GB
+  3.508                        PLL/icicle_pll_0/clkint_0:Y (r)
+               +     0.289          net: PLL/icicle_pll_0/clkint_0/U0_Y
+  3.797                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB3:A (r)
+               +     0.039          cell: ADLIB:RGB
+  3.836                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB3:Y (f)
+               +     0.346          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB3_rgb_net_1
+  4.182                        SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][23]:CLK (r)
+               +    -0.342          
+  3.840                        clock reconvergence pessimism
+               +     0.062          Library hold time: ADLIB:SLE
+  3.902                        SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][23]:D
+                                    
+  3.902                        data required time
+
+
+Operating Conditions : fast_hv_lt
+
+
+Expanded Path 3
+  From: SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[19]:CLK
+  To: SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][19]:D
+  data arrival time                                   3.949
+  data required time                         -        3.902
+  slack                                               0.047
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     2.586          Clock generation
+  2.586                        
+               +     0.155          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  2.741                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.082          cell: ADLIB:ICB_CLKINT
+  2.823                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.245          net: PLL/icicle_pll_0/clkint_0_NET
+  3.068                        PLL/icicle_pll_0/clkint_0:A (r)
+               +     0.102          cell: ADLIB:GB
+  3.170                        PLL/icicle_pll_0/clkint_0:Y (r)
+               +     0.261          net: PLL/icicle_pll_0/clkint_0/U0_Y
+  3.431                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB6:A (r)
+               +     0.035          cell: ADLIB:RGB
+  3.466                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB6:Y (f)
+               +     0.296          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB6_rgb_net_1
+  3.762                        SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[19]:CLK (r)
+               +     0.069          cell: ADLIB:SLE
+  3.831                        SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[19]:Q (f)
+               +     0.118          net: SOC/TPU/g_mt.u_core/psum[243]
+  3.949                        SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][19]:D (f)
+                                    
+  3.949                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     2.864          Clock generation
+  2.864                        
+               +     0.170          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  3.034                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.094          cell: ADLIB:ICB_CLKINT
+  3.128                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.268          net: PLL/icicle_pll_0/clkint_0_NET
+  3.396                        PLL/icicle_pll_0/clkint_0:A (r)
+               +     0.112          cell: ADLIB:GB
+  3.508                        PLL/icicle_pll_0/clkint_0:Y (r)
+               +     0.289          net: PLL/icicle_pll_0/clkint_0/U0_Y
+  3.797                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB3:A (r)
+               +     0.039          cell: ADLIB:RGB
+  3.836                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB3:Y (f)
+               +     0.346          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB3_rgb_net_1
+  4.182                        SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][19]:CLK (r)
+               +    -0.342          
+  3.840                        clock reconvergence pessimism
+               +     0.062          Library hold time: ADLIB:SLE
+  3.902                        SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][19]:D
+                                    
+  3.902                        data required time
+
+
+Operating Conditions : fast_hv_lt
+
+
+Expanded Path 4
+  From: SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[16]:CLK
+  To: SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][16]:D
+  data arrival time                                   3.950
+  data required time                         -        3.902
+  slack                                               0.048
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     2.586          Clock generation
+  2.586                        
+               +     0.155          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  2.741                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.082          cell: ADLIB:ICB_CLKINT
+  2.823                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.245          net: PLL/icicle_pll_0/clkint_0_NET
+  3.068                        PLL/icicle_pll_0/clkint_0:A (r)
+               +     0.102          cell: ADLIB:GB
+  3.170                        PLL/icicle_pll_0/clkint_0:Y (r)
+               +     0.261          net: PLL/icicle_pll_0/clkint_0/U0_Y
+  3.431                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB6:A (r)
+               +     0.035          cell: ADLIB:RGB
+  3.466                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB6:Y (f)
+               +     0.296          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB6_rgb_net_1
+  3.762                        SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[16]:CLK (r)
+               +     0.069          cell: ADLIB:SLE
+  3.831                        SOC/TPU/g_mt.u_core/u_array/row_loop[11].col_loop[4].pe_inst/psum_out[16]:Q (f)
+               +     0.119          net: SOC/TPU/g_mt.u_core/psum[240]
+  3.950                        SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][16]:D (f)
+                                    
+  3.950                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     2.864          Clock generation
+  2.864                        
+               +     0.170          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  3.034                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.094          cell: ADLIB:ICB_CLKINT
+  3.128                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.268          net: PLL/icicle_pll_0/clkint_0_NET
+  3.396                        PLL/icicle_pll_0/clkint_0:A (r)
+               +     0.112          cell: ADLIB:GB
+  3.508                        PLL/icicle_pll_0/clkint_0:Y (r)
+               +     0.289          net: PLL/icicle_pll_0/clkint_0/U0_Y
+  3.797                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB3:A (r)
+               +     0.039          cell: ADLIB:RGB
+  3.836                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB3:Y (f)
+               +     0.346          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB3_rgb_net_1
+  4.182                        SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][16]:CLK (r)
+               +    -0.342          
+  3.840                        clock reconvergence pessimism
+               +     0.062          Library hold time: ADLIB:SLE
+  3.902                        SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/data_delay[1][0][16]:D
+                                    
+  3.902                        data required time
+
+
+Operating Conditions : fast_hv_lt
+
+
+Expanded Path 5
+  From: SOC/TPU/g_mt.u_core/u_array/row_loop[9].col_loop[10].pe_inst/w_shadow_1_0[6]:CLK
+  To: SOC/TPU/g_mt.u_core/u_array/row_loop[9].col_loop[10].pe_inst/w_shadow_2_0[6]:D
+  data arrival time                                   3.938
+  data required time                         -        3.889
+  slack                                               0.049
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     2.586          Clock generation
+  2.586                        
+               +     0.155          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  2.741                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.082          cell: ADLIB:ICB_CLKINT
+  2.823                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.245          net: PLL/icicle_pll_0/clkint_0_NET
+  3.068                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.103          cell: ADLIB:GB
+  3.171                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.251          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  3.422                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB16:A (r)
+               +     0.035          cell: ADLIB:RGB
+  3.457                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB16:Y (f)
+               +     0.295          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB16_rgb_net_1
+  3.752                        SOC/TPU/g_mt.u_core/u_array/row_loop[9].col_loop[10].pe_inst/w_shadow_1_0[6]:CLK (r)
+               +     0.069          cell: ADLIB:SLE
+  3.821                        SOC/TPU/g_mt.u_core/u_array/row_loop[9].col_loop[10].pe_inst/w_shadow_1_0[6]:Q (f)
+               +     0.117          net: SOC/TPU/g_mt.u_core/u_array/w_link_7__10_[6]
+  3.938                        SOC/TPU/g_mt.u_core/u_array/row_loop[9].col_loop[10].pe_inst/w_shadow_2_0[6]:D (f)
+                                    
+  3.938                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     2.864          Clock generation
+  2.864                        
+               +     0.170          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  3.034                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.094          cell: ADLIB:ICB_CLKINT
+  3.128                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.268          net: PLL/icicle_pll_0/clkint_0_NET
+  3.396                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.113          cell: ADLIB:GB
+  3.509                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.278          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  3.787                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB13:A (r)
+               +     0.039          cell: ADLIB:RGB
+  3.826                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB13:Y (f)
+               +     0.343          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB13_rgb_net_1
+  4.169                        SOC/TPU/g_mt.u_core/u_array/row_loop[9].col_loop[10].pe_inst/w_shadow_2_0[6]:CLK (r)
+               +    -0.342          
+  3.827                        clock reconvergence pessimism
+               +     0.062          Library hold time: ADLIB:SLE
+  3.889                        SOC/TPU/g_mt.u_core/u_array/row_loop[9].col_loop[10].pe_inst/w_shadow_2_0[6]:D
+                                    
+  3.889                        data required time
+
+
+Operating Conditions : fast_hv_lt
+
+END SET Register to Register
+
+----------------------------------------------------
+
+SET External Hold
+
+Path 1
+  From: UART_RXD
+  To:   LOADER/SERIAL/rx_sync[0]:D
+  Delay (ns):              4.447
+  Arrival (ns):            4.447
+  Hold (ns):               0.114
+  External Hold (ns):      2.030
+  Operating Conditions: slow_lv_lt
+
+
+Expanded Path 1
+  From: UART_RXD
+  To: LOADER/SERIAL/rx_sync[0]:D
+  data arrival time                                   4.447
+  data required time                         -          N/C
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        UART_RXD (r)
+               +     0.000          net: UART_RXD
+  0.000                        UART_RXD_ibuf/U_IOPAD:PAD (r)
+               +     0.733          cell: ADLIB:IOPAD_IN
+  0.733                        UART_RXD_ibuf/U_IOPAD:Y (r)
+               +     0.000          net: UART_RXD_ibuf/YIN
+  0.733                        UART_RXD_ibuf/U_IOIN:YIN (r)
+               +     0.339          cell: ADLIB:IOIN_IB_E
+  1.072                        UART_RXD_ibuf/U_IOIN:Y (r)
+               +     3.316          net: UART_RXD_c
+  4.388                        LOADER/SERIAL/rx_sync_s[0]:B (r)
+               +     0.042          cell: ADLIB:CFG2
+  4.430                        LOADER/SERIAL/rx_sync_s[0]:Y (r)
+               +     0.017          net: LOADER/SERIAL/rx_sync_1
+  4.447                        LOADER/SERIAL/rx_sync[0]:D (r)
+                                    
+  4.447                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  N/C                          PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     4.414          Clock generation
+  N/C                          
+               +     0.284          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  N/C                          PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.144          cell: ADLIB:ICB_CLKINT
+  N/C                          PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.378          net: PLL/icicle_pll_0/clkint_0_NET
+  N/C                          PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.171          cell: ADLIB:GB
+  N/C                          PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.393          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  N/C                          PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB16:A (r)
+               +     0.057          cell: ADLIB:RGB
+  N/C                          PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB16:Y (f)
+               +     0.522          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB16_rgb_net_1
+  N/C                          LOADER/SERIAL/rx_sync[0]:CLK (r)
+               +     0.114          Library hold time: ADLIB:SLE
+  N/C                          LOADER/SERIAL/rx_sync[0]:D
+
+
+Operating Conditions : slow_lv_lt
+
+END SET External Hold
+
+----------------------------------------------------
+
+SET Clock to Output
+
+Path 1
+  From: LED1_Z:CLK
+  To:   LED1
+  Delay (ns):              2.971
+  Arrival (ns):            6.712
+  Clock to Out (ns):       6.712
+  Operating Conditions: fast_hv_lt
+
+Path 2
+  From: LED2_Z:CLK
+  To:   LED2
+  Delay (ns):              3.384
+  Arrival (ns):            7.124
+  Clock to Out (ns):       7.124
+  Operating Conditions: fast_hv_lt
+
+Path 3
+  From: LED0_Z:CLK
+  To:   LED0
+  Delay (ns):              3.423
+  Arrival (ns):            7.172
+  Clock to Out (ns):       7.172
+  Operating Conditions: fast_hv_lt
+
+Path 4
+  From: LED3_Z:CLK
+  To:   LED3
+  Delay (ns):              4.210
+  Arrival (ns):            7.954
+  Clock to Out (ns):       7.954
+  Operating Conditions: fast_hv_lt
+
+Path 5
+  From: LOADER/SERIAL/tx:CLK
+  To:   UART_TXD
+  Delay (ns):              4.646
+  Arrival (ns):            8.411
+  Clock to Out (ns):       8.411
+  Operating Conditions: fast_hv_lt
+
+
+Expanded Path 1
+  From: LED1_Z:CLK
+  To: LED1
+  data arrival time                                   6.712
+  data required time                         -          N/C
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     2.586          Clock generation
+  2.586                        
+               +     0.155          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  2.741                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.082          cell: ADLIB:ICB_CLKINT
+  2.823                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.245          net: PLL/icicle_pll_0/clkint_0_NET
+  3.068                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.103          cell: ADLIB:GB
+  3.171                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.254          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  3.425                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB13:A (r)
+               +     0.035          cell: ADLIB:RGB
+  3.460                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB13:Y (f)
+               +     0.281          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB13_rgb_net_1
+  3.741                        LED1_Z:CLK (r)
+               +     0.065          cell: ADLIB:SLE
+  3.806                        LED1_Z:Q (r)
+               +     1.255          net: LED1_c
+  5.061                        LED1_obuf/U_IOTRI:D (r)
+               +     0.261          cell: ADLIB:IOTRI_OB_EB
+  5.322                        LED1_obuf/U_IOTRI:DOUT (r)
+               +     0.000          net: LED1_obuf/DOUT
+  5.322                        LED1_obuf/U_IOPAD:D (r)
+               +     1.390          cell: ADLIB:IOPAD_TRI
+  6.712                        LED1_obuf/U_IOPAD:PAD (r)
+               +     0.000          net: LED1
+  6.712                        LED1 (r)
+                                    
+  6.712                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          PLL/icicle_pll_0/pll_inst_0/OUT0
+                                    
+  N/C                          LED1 (r)
+
+
+Operating Conditions : fast_hv_lt
+
+
+Expanded Path 2
+  From: LED2_Z:CLK
+  To: LED2
+  data arrival time                                   7.124
+  data required time                         -          N/C
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     2.586          Clock generation
+  2.586                        
+               +     0.155          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  2.741                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.082          cell: ADLIB:ICB_CLKINT
+  2.823                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.245          net: PLL/icicle_pll_0/clkint_0_NET
+  3.068                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.103          cell: ADLIB:GB
+  3.171                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.251          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  3.422                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB16:A (r)
+               +     0.035          cell: ADLIB:RGB
+  3.457                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB16:Y (f)
+               +     0.283          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB16_rgb_net_1
+  3.740                        LED2_Z:CLK (r)
+               +     0.065          cell: ADLIB:SLE
+  3.805                        LED2_Z:Q (r)
+               +     1.668          net: LED2_c
+  5.473                        LED2_obuf/U_IOTRI:D (r)
+               +     0.261          cell: ADLIB:IOTRI_OB_EB
+  5.734                        LED2_obuf/U_IOTRI:DOUT (r)
+               +     0.000          net: LED2_obuf/DOUT
+  5.734                        LED2_obuf/U_IOPAD:D (r)
+               +     1.390          cell: ADLIB:IOPAD_TRI
+  7.124                        LED2_obuf/U_IOPAD:PAD (r)
+               +     0.000          net: LED2
+  7.124                        LED2 (r)
+                                    
+  7.124                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          PLL/icicle_pll_0/pll_inst_0/OUT0
+                                    
+  N/C                          LED2 (r)
+
+
+Operating Conditions : fast_hv_lt
+
+
+Expanded Path 3
+  From: LED0_Z:CLK
+  To: LED0
+  data arrival time                                   7.172
+  data required time                         -          N/C
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     2.586          Clock generation
+  2.586                        
+               +     0.155          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  2.741                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.082          cell: ADLIB:ICB_CLKINT
+  2.823                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.245          net: PLL/icicle_pll_0/clkint_0_NET
+  3.068                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.103          cell: ADLIB:GB
+  3.171                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.254          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  3.425                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB13:A (r)
+               +     0.035          cell: ADLIB:RGB
+  3.460                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB13:Y (f)
+               +     0.289          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB13_rgb_net_1
+  3.749                        LED0_Z:CLK (r)
+               +     0.065          cell: ADLIB:SLE
+  3.814                        LED0_Z:Q (r)
+               +     1.704          net: LED0_c
+  5.518                        LED0_obuf/U_IOTRI:D (r)
+               +     0.261          cell: ADLIB:IOTRI_OB_EB
+  5.779                        LED0_obuf/U_IOTRI:DOUT (r)
+               +     0.000          net: LED0_obuf/DOUT
+  5.779                        LED0_obuf/U_IOPAD:D (r)
+               +     1.393          cell: ADLIB:IOPAD_TRI
+  7.172                        LED0_obuf/U_IOPAD:PAD (r)
+               +     0.000          net: LED0
+  7.172                        LED0 (r)
+                                    
+  7.172                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          PLL/icicle_pll_0/pll_inst_0/OUT0
+                                    
+  N/C                          LED0 (r)
+
+
+Operating Conditions : fast_hv_lt
+
+
+Expanded Path 4
+  From: LED3_Z:CLK
+  To: LED3
+  data arrival time                                   7.954
+  data required time                         -          N/C
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     2.586          Clock generation
+  2.586                        
+               +     0.155          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  2.741                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.082          cell: ADLIB:ICB_CLKINT
+  2.823                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.245          net: PLL/icicle_pll_0/clkint_0_NET
+  3.068                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.103          cell: ADLIB:GB
+  3.171                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.251          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  3.422                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB16:A (r)
+               +     0.035          cell: ADLIB:RGB
+  3.457                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB16:Y (f)
+               +     0.287          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB16_rgb_net_1
+  3.744                        LED3_Z:CLK (r)
+               +     0.065          cell: ADLIB:SLE
+  3.809                        LED3_Z:Q (r)
+               +     2.491          net: LED3_c
+  6.300                        LED3_obuf/U_IOTRI:D (r)
+               +     0.261          cell: ADLIB:IOTRI_OB_EB
+  6.561                        LED3_obuf/U_IOTRI:DOUT (r)
+               +     0.000          net: LED3_obuf/DOUT
+  6.561                        LED3_obuf/U_IOPAD:D (r)
+               +     1.393          cell: ADLIB:IOPAD_TRI
+  7.954                        LED3_obuf/U_IOPAD:PAD (r)
+               +     0.000          net: LED3
+  7.954                        LED3 (r)
+                                    
+  7.954                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          PLL/icicle_pll_0/pll_inst_0/OUT0
+                                    
+  N/C                          LED3 (r)
+
+
+Operating Conditions : fast_hv_lt
+
+
+Expanded Path 5
+  From: LOADER/SERIAL/tx:CLK
+  To: UART_TXD
+  data arrival time                                   8.411
+  data required time                         -          N/C
+  slack                                                 N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        PLL/icicle_pll_0/pll_inst_0/OUT0
+               +     0.000          Clock source
+  0.000                        PLL/icicle_pll_0/pll_inst_0:OUT0 (r)
+               +     2.586          Clock generation
+  2.586                        
+               +     0.155          net: PLL/icicle_pll_0/pll_inst_0_clkint_0
+  2.741                        PLL/icicle_pll_0/clkint_0_1:A (r)
+               +     0.082          cell: ADLIB:ICB_CLKINT
+  2.823                        PLL/icicle_pll_0/clkint_0_1:Y (r)
+               +     0.245          net: PLL/icicle_pll_0/clkint_0_NET
+  3.068                        PLL/icicle_pll_0/clkint_0/U0_GB0:A (r)
+               +     0.103          cell: ADLIB:GB
+  3.171                        PLL/icicle_pll_0/clkint_0/U0_GB0:Y (r)
+               +     0.254          net: PLL/icicle_pll_0/clkint_0/U0_gbs_1
+  3.425                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB13:A (r)
+               +     0.035          cell: ADLIB:RGB
+  3.460                        PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB13:Y (f)
+               +     0.305          net: PLL/icicle_pll_0/clkint_0/U0_RGB1_RGB13_rgb_net_1
+  3.765                        LOADER/SERIAL/tx:CLK (r)
+               +     0.065          cell: ADLIB:SLE
+  3.830                        LOADER/SERIAL/tx:Q (r)
+               +     2.646          net: UART_TXD_c
+  6.476                        UART_TXD_obuf/U_IOTRI:D (r)
+               +     0.261          cell: ADLIB:IOTRI_OB_EB
+  6.737                        UART_TXD_obuf/U_IOTRI:DOUT (r)
+               +     0.000          net: UART_TXD_obuf/DOUT
+  6.737                        UART_TXD_obuf/U_IOPAD:D (r)
+               +     1.674          cell: ADLIB:IOPAD_TRI
+  8.411                        UART_TXD_obuf/U_IOPAD:PAD (r)
+               +     0.000          net: UART_TXD
+  8.411                        UART_TXD (r)
+                                    
+  8.411                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          PLL/icicle_pll_0/pll_inst_0/OUT0
+                                    
+  N/C                          UART_TXD (r)
+
+
+Operating Conditions : fast_hv_lt
+
+END SET Clock to Output
+
+----------------------------------------------------
+
+SET Register to Asynchronous
+
+No Path 
+
+END SET Register to Asynchronous
+
+----------------------------------------------------
+
+SET External Removal
+
+No Path 
+
+END SET External Removal
+
+----------------------------------------------------
+
+SET Asynchronous to Register
+
+No Path 
+
+END SET Asynchronous to Register
+
+----------------------------------------------------
+
+Clock Domain REF_CLK_50MHz
+
+Info: The maximum frequency of this clock domain is limited by the minimum pulse widths of pin REF_CLK_50MHz_ibuf/U_IOPAD:PAD
+
+SET Register to Register
+
+No Path 
+
+END SET Register to Register
+
+----------------------------------------------------
+
+SET External Hold
+
+No Path 
+
+END SET External Hold
+
+----------------------------------------------------
+
+SET Clock to Output
+
+No Path 
+
+END SET Clock to Output
+
+----------------------------------------------------
+
+SET Register to Asynchronous
+
+No Path 
+
+END SET Register to Asynchronous
+
+----------------------------------------------------
+
+SET External Removal
+
+No Path 
+
+END SET External Removal
+
+----------------------------------------------------
+
+SET Asynchronous to Register
+
+No Path 
+
+END SET Asynchronous to Register
+
+----------------------------------------------------
+
+Path set Pin to Pin
+
+SET Input to Output
+
+No Path 
+
+END SET Input to Output
+
+----------------------------------------------------
+

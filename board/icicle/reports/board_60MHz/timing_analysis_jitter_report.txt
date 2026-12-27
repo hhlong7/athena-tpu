@@ -1,0 +1,39 @@
+Jitter Estimation Report
+========================
+
+Date           : Sat Dec 26 16:45:32 2026
+Libero version : 2026.1.0.17
+Design         : icicle_top
+Family         : PolarFireSoC
+Die            : MPFS250T_ES
+Speed grade    : STD
+Data state     : Production
+All jitter values are peak-to-peak
+
+
+System Jitter Calculation
+-------------------------
+
+Worst aggressor based on load:    PLL/icicle_pll_0/pll_inst_0/OUT0
+System jitter (worst aggressor):  0.038 ns
+
+
+Jitter Calculation per Clock Domain
+-----------------------------------
+
+Clock: PLL/icicle_pll_0/pll_inst_0/OUT0
+
+ (1) System jitter (worst aggressor):              0.038 ns
+ (2) PLL jitter:                                   0.135 ns
+
+     Resulting clock jitter (max of (1) and (2)):  0.135 ns
+
+
+Clock: REF_CLK_50MHz
+
+ (1) System jitter (worst aggressor):              0.038 ns
+ (2) Input jitter:                                 0.000 ns
+
+     Resulting clock jitter (max of (1) and (2)):  0.038 ns
+
+

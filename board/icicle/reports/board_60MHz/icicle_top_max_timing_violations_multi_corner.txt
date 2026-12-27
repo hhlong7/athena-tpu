@@ -1,0 +1,199 @@
+Timing Violation Report Max Delay Analysis
+
+SmartTime Version 2026.1
+Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)
+Date: Sat Dec 26 16:49:40 2026
+
+
+Design: icicle_top
+Family: PolarFireSoC
+Die: MPFS250T_ES
+Package: FCVG484
+Temperature Range: 0 - 100 C
+Voltage Range: 1.0185 - 1.0815 V
+Speed Grade: STD
+Design State: Post-Layout
+Data source: Production
+Multi Corner Report Operating Conditions: slow_lv_lt,fast_hv_lt,slow_lv_ht
+
+
+Path 1
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[0]:EN
+  Delay (ns):             16.714
+  Slack (ns):             -0.424
+  Arrival (ns):           23.437
+  Required (ns):          23.013
+  Operating Conditions: slow_lv_ht
+
+Path 2
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/count_q_fast[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[0]:EN
+  Delay (ns):             16.694
+  Slack (ns):             -0.406
+  Arrival (ns):           23.419
+  Required (ns):          23.013
+  Operating Conditions: slow_lv_ht
+
+Path 3
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q_fast[1]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[0]:EN
+  Delay (ns):             16.688
+  Slack (ns):             -0.398
+  Arrival (ns):           23.411
+  Required (ns):          23.013
+  Operating Conditions: slow_lv_ht
+
+Path 4
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q_fast[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[0]:EN
+  Delay (ns):             16.652
+  Slack (ns):             -0.364
+  Arrival (ns):           23.377
+  Required (ns):          23.013
+  Operating Conditions: slow_lv_ht
+
+Path 5
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/count_q_fast[1]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[0]:EN
+  Delay (ns):             16.652
+  Slack (ns):             -0.363
+  Arrival (ns):           23.376
+  Required (ns):          23.013
+  Operating Conditions: slow_lv_ht
+
+Path 6
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[3]:EN
+  Delay (ns):             16.475
+  Slack (ns):             -0.203
+  Arrival (ns):           23.198
+  Required (ns):          22.995
+  Operating Conditions: slow_lv_ht
+
+Path 7
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/count_q_fast[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[3]:EN
+  Delay (ns):             16.455
+  Slack (ns):             -0.185
+  Arrival (ns):           23.180
+  Required (ns):          22.995
+  Operating Conditions: slow_lv_ht
+
+Path 8
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q_fast[1]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[3]:EN
+  Delay (ns):             16.449
+  Slack (ns):             -0.177
+  Arrival (ns):           23.172
+  Required (ns):          22.995
+  Operating Conditions: slow_lv_ht
+
+Path 9
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[12]:EN
+  Delay (ns):             16.441
+  Slack (ns):             -0.147
+  Arrival (ns):           23.164
+  Required (ns):          23.017
+  Operating Conditions: slow_lv_ht
+
+Path 10
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q_fast[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[3]:EN
+  Delay (ns):             16.413
+  Slack (ns):             -0.143
+  Arrival (ns):           23.138
+  Required (ns):          22.995
+  Operating Conditions: slow_lv_ht
+
+Path 11
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[10]:EN
+  Delay (ns):             16.432
+  Slack (ns):             -0.143
+  Arrival (ns):           23.155
+  Required (ns):          23.012
+  Operating Conditions: slow_lv_ht
+
+Path 12
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/count_q_fast[1]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[3]:EN
+  Delay (ns):             16.413
+  Slack (ns):             -0.142
+  Arrival (ns):           23.137
+  Required (ns):          22.995
+  Operating Conditions: slow_lv_ht
+
+Path 13
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/count_q_fast[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[12]:EN
+  Delay (ns):             16.421
+  Slack (ns):             -0.129
+  Arrival (ns):           23.146
+  Required (ns):          23.017
+  Operating Conditions: slow_lv_ht
+
+Path 14
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/count_q_fast[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[10]:EN
+  Delay (ns):             16.412
+  Slack (ns):             -0.125
+  Arrival (ns):           23.137
+  Required (ns):          23.012
+  Operating Conditions: slow_lv_ht
+
+Path 15
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q_fast[1]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[12]:EN
+  Delay (ns):             16.415
+  Slack (ns):             -0.121
+  Arrival (ns):           23.138
+  Required (ns):          23.017
+  Operating Conditions: slow_lv_ht
+
+Path 16
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q_fast[1]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[10]:EN
+  Delay (ns):             16.406
+  Slack (ns):             -0.117
+  Arrival (ns):           23.129
+  Required (ns):          23.012
+  Operating Conditions: slow_lv_ht
+
+Path 17
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[9]:EN
+  Delay (ns):             16.383
+  Slack (ns):             -0.094
+  Arrival (ns):           23.106
+  Required (ns):          23.012
+  Operating Conditions: slow_lv_ht
+
+Path 18
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q_fast[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[12]:EN
+  Delay (ns):             16.379
+  Slack (ns):             -0.087
+  Arrival (ns):           23.104
+  Required (ns):          23.017
+  Operating Conditions: slow_lv_ht
+
+Path 19
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/count_q_fast[1]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[12]:EN
+  Delay (ns):             16.379
+  Slack (ns):             -0.086
+  Arrival (ns):           23.103
+  Required (ns):          23.017
+  Operating Conditions: slow_lv_ht
+
+Path 20
+  From: SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q_fast[0]:CLK
+  To:   SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[10]:EN
+  Delay (ns):             16.370
+  Slack (ns):             -0.083
+  Arrival (ns):           23.095
+  Required (ns):          23.012
+  Operating Conditions: slow_lv_ht
+

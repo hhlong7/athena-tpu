@@ -6,9 +6,9 @@ Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGEN
 chilliTPU **8.245 ns (121.3 MHz)**, both together with 256 KB of on-chip memory
 **16.726 ns (59.8 MHz)**, one run, with 1.385 ns of setup slack. All of these are for the
 chip `MPFS250T`. The board build `icicle_top` is for the kit's own chip, `MPFS250T_ES`:
-**58 MHz is met** (setup slack 0.823 ns) and its bitstream is made; 65 MHz was not met.
-**Running:** 60 MHz, since 2026-12-26 16:10. 60 is 1000 / (17.241 - 0.823) = 60.9, rounded
-down. The kit has not been programmed.
+**58 MHz is the result**: met with 0.823 ns of setup slack, bitstream made. 60 and 65 MHz were
+not met, and 59 was not tried. `CLK_MHZ` is back at 58. Nothing is running. Next: program the kit
+and run LeNet-5. The kit has not been programmed.
 
 **Blocked on:** nothing.
 
@@ -36,6 +36,7 @@ contents.
 | Build | Target | Met? | Setup slack | Hold slack | 4LUT | Flip-flops | LSRAM | uSRAM | Math | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | board | 58 MHz (17.241 ns) | **met** | 0.823 ns | 0.058 ns | 113986 (44.84%) | 59330 (23.34%) | 388 (47.78%) | 282 (11.99%) | 176 (22.45%) | [board_58MHz](reports/board_58MHz/summary.txt) |
+| board | 60 MHz (16.667 ns) | **not met** | -0.424 ns | 0.028 ns | 114019 (44.85%) | 59332 (23.34%) | 388 (47.78%) | 282 (11.99%) | 176 (22.45%) | [board_60MHz](reports/board_60MHz/summary.txt) |
 | board | 65 MHz (15.385 ns) | **not met** | -1.673 ns | 0.033 ns | 113962 (44.83%) | 59332 (23.34%) | 388 (47.78%) | 282 (11.99%) | 176 (22.45%) | [board_65MHz](reports/board_65MHz/summary.txt) |
 | W3 soc | 16.726 ns | **met** | 1.385 ns | 0.029 ns | 114071 (44.88%) | 59352 (23.35%) | 388 (47.78%) | 281 (11.95%) | 176 (22.45%) | [soc_16.726ns](reports/soc_16.726ns/summary.txt) |
 | W2 tpu | 8.245 ns | **met** | 0.221 ns | 0.028 ns | 33555 (13.20%) | 26892 (10.58%) | 164 (20.20%) | 130 (5.53%) | 168 (21.43%) | [tpu_8.245ns](reports/tpu_8.245ns/summary.txt) |
@@ -61,7 +62,8 @@ contents.
   `dcache_miss_start`, `x_addr[18]` and `tpu_sel` in `athena_tpu_soc`. The 20 worst paths all
   go from the store buffer to `g_plru.tree`. At 58 MHz (met): from the reorder buffer's head
   pointer (`OTTER_ROB/head_rep[0]`) to `OTTER_LSU/out_q.value[1]`: 16.205 ns, of which 4.799
-  logic and 11.406 routing.
+  logic and 11.406 routing. At 60 MHz (not met) it is the same kind of path as at 65 MHz: 16.714 ns,
+  of which 5.961 logic and 10.753 routing, and the 20 worst all end in `g_plru.tree`.
 - Does Libero keep `$readmemh` contents? **Yes since Athena `5636539`**: in the netlist of W3
   all 64 LSRAM of the instruction memory and all 32 of the data memory have `INIT` values.
   With `c147adb` **only partly**, going by the netlist from synthesis (`fit_athena.vm`) of
@@ -93,6 +95,11 @@ contents.
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-26 17:03: The board build at 60 MHz **was not met**: setup slack -0.424 ns, hold slack
+  0.028 ns (no hold violations). No bitstream was made.
+  - Synthesis 8 min, place and route 27 min, timing reports 18 min.
+  - The rule gives 1000 / (16.667 + 0.424) = 58.5 next, so 58, which has already met. The clock
+    steps are finished after three runs.
 - 2026-12-26 16:10: Started the board build at 60 MHz.
 - 2026-12-26 16:09: The board build at 58 MHz **met** timing: setup slack 0.823 ns, hold slack
   0.058 ns, no violations. Bitstream made (`board_58MHz.job`, kept out of this repository).

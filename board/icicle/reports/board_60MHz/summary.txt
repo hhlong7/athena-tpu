@@ -1,0 +1,59 @@
+Build:     board_60MHz
+Libero:    2026.1.0.17
+Synplify:  Synplify Pro (R) Y-2026.03M, Build 112R, May 25 2026
+Revisions: Athena 8da2126, chilliTPU e7b14b5, athena-tpu 3f95a68
+Chip:      MPFS250T_ES, timing data source: Production
+
+Clock target: 16.667 ns
+Result: NOT MET
+Worst setup slack: -0.424 ns (slow_lv_ht)
+Worst hold slack:  0.028 ns (slow_lv_ht)
+Those are the worst of all three corners; single-corner reports were not made.
+
+Resource      Used    Total  Percent
+4LUT        114019   254196    44.85
+DFF          59332   254196    23.34
+LSRAM          388      812    47.78
+uSRAM          282     2352    11.99
+Math           176      784    22.45
+
+Five worst setup paths (ns):
+  1. SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q[0]:CLK -> SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[0]:EN
+     slack -0.424, delay 16.714 = logic 5.961 + routing 10.753
+  2. SOC/CPU/OTTER_LSU/STORE_BUFFER/count_q_fast[0]:CLK -> SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[0]:EN
+     slack -0.406, delay 16.694 = logic 6.002 + routing 10.692
+  3. SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q_fast[1]:CLK -> SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[0]:EN
+     slack -0.398, delay 16.688 = logic 6.160 + routing 10.528
+  4. SOC/CPU/OTTER_LSU/STORE_BUFFER/head_q_fast[0]:CLK -> SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[0]:EN
+     slack -0.364, delay 16.652 = logic 5.965 + routing 10.687
+  5. SOC/CPU/OTTER_LSU/STORE_BUFFER/count_q_fast[1]:CLK -> SOC/CPU/OTTER_LSU/DCACHE/TAGS/g_plru.tree[0]:EN
+     slack -0.363, delay 16.652 = logic 6.064 + routing 10.588
+
+Synthesis warnings: 864
+  BN132: 294, first: "c:\fpga\chillitpu\rtl\skew_buf.sv":56:2:56:10|Removing sequential instance SOC.TPU.g_mt.u_core.g_tenant[1].u_skew.valid_delay[3][0] because it is equivalent to instance SOC.TPU.g_mt.u_core.g_tenant[1].u_skew.valid_delay[2][0]. To
+  FX107: 201, first: "c:\fpga\rv32imacz\board\uart.sv":85:4:85:12|RAM fifo[7:0] (in view: work.uart_60000000s_115200s_16s_521s_10s_4s(verilog)) does not have a read/write conflict check. Possible simulation mismatch. To resolve a read/write conflict, 
+  CL169: 100, first: "C:\fpga\RV32IMACZ\board\uart.sv":85:4:85:12|Pruning unused register push. Make sure that there are no unused intermediate registers.
+  CG100: 72, first: "C:\fpga\build\board_60MHz\component\syn_comps.v":21:13:21:25|User defined pragma syn_black_box detected
+  CL279: 51, first: "C:\fpga\RV32IMACZ\rtl\core\BranchPredictor.sv":135:4:135:12|Pruning register bits 4 to 1 of btb_pc[0][31:0]. If this is not the intended behavior, drive the inputs with valid values, or inputs from the top level.
+  CG1336: 40, first: "C:\fpga\RV32IMACZ\rtl\mem\imem.sv":133:19:133:37|Reversed range for array ram
+  CL246: 36, first: "C:\fpga\athena-tpu\rtl\axi_sram.sv":28:24:28:29|Input port bits 1 to 0 of awaddr[31:0] are unused. Assign logic for all port bits or change the input port size.
+  CL260: 28, first: "C:\fpga\RV32IMACZ\rtl\core\BranchPredictor.sv":135:4:135:12|Pruning register bit 1 of btb_pc[2][31:0]. If this is not the intended behavior, drive the input with valid values, or an input from the top level.
+  CL271: 21, first: "C:\fpga\RV32IMACZ\rtl\exec\IntMultiplier.sv":47:4:47:12|Pruning unused bits 65 to 64 of s2_product[65:0]. If this is not the intended behavior, drive the inputs with valid values, or inputs from the top level.
+  CL247: 14, first: "C:\fpga\RV32IMACZ\rtl\core\CSR_FILE.sv":47:23:47:29|Input port bit 0 of trap_pc[31:0] is unused
+  MT246: 3, first: "c:\fpga\build\board_60mhz\component\work\icicle_init\icicle_init_0\icicle_init_icicle_init_0_pfsoc_init_monitor.v":72:12:72:25|Blackbox BANKCTRL_GPIO is missing a user supplied timing model. This may have a negative effect on tim
+  BN114: 2, first: "c:\fpga\build\board_60mhz\component\work\icicle_init\icicle_init_0\icicle_init_icicle_init_0_pfsoc_init_monitor.v":52:9:52:21|Removing instance I_AND2_CTRL_1 (in view: work.icicle_init_icicle_init_0_PFSOC_INIT_MONITOR(verilog)) b
+  CL265: 2, first: "C:\fpga\RV32IMACZ\rtl\exec\IntDivider.sv":51:4:51:12|Removing unused bit 32 of rem_q[32:0]. Either assign all bits or reduce the width of the signal.
+
+Searched for in the synthesis warnings, Microchip's cell library left out (count, first few):
+  latches: 0
+  black boxes: 3
+    MT246 "c:\fpga\build\board_60mhz\component\work\icicle_init\icicle_init_0\icicle_init_icicle_init_0_pfsoc_init_monitor.v":72:12:72:25|Blackbox BANKCTRL_GPIO is missin
+    MT246 "c:\fpga\build\board_60mhz\component\work\icicle_init\icicle_init_0\icicle_init_icicle_init_0_pfsoc_init_monitor.v":65:12:65:25|Blackbox BANKCTRL_HSIO is missin
+    MT246 "c:\fpga\build\board_60mhz\component\work\icicle_init\icicle_init_0\icicle_init_icicle_init_0_pfsoc_init_monitor.v":43:53:43:58|Blackbox INIT is missing a user 
+  undriven nets: 0
+  ignored initial: 0
+  combinational loops: 0
+  RAMs turned into registers: 2
+    CL246 "C:\fpga\athena-tpu\rtl\axi_sram.sv":28:24:28:29|Input port bits 1 to 0 of awaddr[31:0] are unused. Assign logic for all port bits or change the input port size
+    CL246 "C:\fpga\athena-tpu\rtl\axi_sram.sv":42:24:42:29|Input port bits 1 to 0 of araddr[31:0] are unused. Assign logic for all port bits or change the input port size
+  timing tool on loops: No combinational loops were detected in the design.

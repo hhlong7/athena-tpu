@@ -1,0 +1,20 @@
+********************************************************************
+Delay Instance Report - Date: Sat Dec 26 16:45:09 2026
+Product: Designer
+Release: 2026.1
+Version: 2026.1.0.17
+Design Name: icicle_top
+Family: PolarFireSoC
+Die: MPFS250T_ES
+Package: FCVG484
+********************************************************************
+
+Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)
+
+
++-----------+-----------------------------------+-------------+-------------+-----------------+-----------+
+| Type      | Instance Name                     | Param Name  | Delay Value | PDC Option Name | Editable? |
++-----------+-----------------------------------+-------------+-------------+-----------------+-----------+
+| PLL_DELAY | PLL/icicle_pll_0/pll_inst_0_DELAY | CDELAY0_SEL | 0           | DELAY           | No        |
++-----------+-----------------------------------+-------------+-------------+-----------------+-----------+
+
