@@ -4,6 +4,7 @@
     python scripts/icicle_run.py lenet --port COM5         LeNet-5 with chilliTPU and in C on Athena
     python scripts/icicle_run.py lenet_dma --port COM5     LeNet-5 with chilliTPU fed by tpu_dma
     python scripts/icicle_run.py zybo_lenet --port COM5    chilliTPU's Zybo program
+    python scripts/icicle_run.py dma --port COM5           test of tpu_dma with random jobs
     python scripts/icicle_run.py                           list the serial ports
 
 The board must hold the icicle_top bitstream. Use the first of the four serial ports

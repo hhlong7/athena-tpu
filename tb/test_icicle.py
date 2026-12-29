@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests of the simulated Icicle Kit board (tb/tb_icicle.sv) with the real loading script.
 
-    python3 tb/test_icicle.py build/icicle/sim ram|xram|control|reload|lenet|lenet_dma|zybo_lenet
+    python3 tb/test_icicle.py build/icicle/sim ram|xram|control|reload|lenet|lenet_dma|zybo_lenet|dma
 """
 import os
 import random
