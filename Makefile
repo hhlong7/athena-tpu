@@ -17,9 +17,9 @@ RTL        := $(ATHENA_RTL) $(TPU_RTL) $(SOC_RTL)
 TB         := tb/axil_delay.sv tb/axi_ram.sv tb/tb_soc.sv
 VFLAGS     := --binary --timing -O3 -j 4 -Wno-fatal -Wno-lint -Wno-style --quiet --x-initial unique
 
-.PHONY: all test bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet lenet-delay memory memory-delay matmul ordering ordering-delay matmul-delay matmul-m2 matmul-paper dma dma-delay dma-sram kernels zybo-lenet zybo-lenet-m2 zybo-lenet-paper icicle icicle-ram icicle-xram icicle-control icicle-lenet icicle-zybo_lenet icicle-programs lint clean
+.PHONY: all test bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet lenet-delay memory memory-delay matmul ordering ordering-delay matmul-delay matmul-m2 matmul-paper dma dma-delay dma-sram kernels lenet-dma lenet-dma-delay lenet-dma-sram zybo-lenet zybo-lenet-m2 zybo-lenet-paper icicle icicle-ram icicle-xram icicle-control icicle-lenet icicle-zybo_lenet icicle-programs lint clean
 all: test
-test: dma dma-delay dma-sram kernels bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet memory lenet-delay memory-delay matmul ordering matmul-delay ordering-delay matmul-m2 matmul-paper zybo-lenet zybo-lenet-m2 zybo-lenet-paper icicle
+test: dma dma-delay dma-sram kernels lenet-dma lenet-dma-delay lenet-dma-sram bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet memory lenet-delay memory-delay matmul ordering matmul-delay ordering-delay matmul-m2 matmul-paper zybo-lenet zybo-lenet-m2 zybo-lenet-paper icicle
 
 # ---- simulators: <default>, _delay (random AXI waits), _sram (on-chip external memory),
 #      _m2 and _paper (other TPU variants)
@@ -71,6 +71,10 @@ $(BUILD)/lenet_data.h: scripts/make_lenet.py
 	@mkdir -p $(@D)
 	python3 scripts/make_lenet.py $(TPU) $@
 $(BUILD)/lenet.elf: $(BUILD)/lenet_data.h
+$(BUILD)/lenet_dma_data.h: scripts/make_lenet.py
+	@mkdir -p $(@D)
+	python3 scripts/make_lenet.py $(TPU) $@ dma
+$(BUILD)/lenet_dma.elf: $(BUILD)/lenet_dma_data.h
 $(BUILD)/dma.elf: CFLAGS += -fno-strict-aliasing
 $(BUILD)/memory.elf: CFLAGS += -fno-strict-aliasing   # reads one array at several sizes
 # chilliTPU's own board program; `make regs fw-vectors` there makes its headers.
@@ -115,6 +119,12 @@ lenet: $(BUILD)/soc_std/sim $(BUILD)/lenet.mem
 	$(call run,soc_std,lenet)
 lenet-delay: $(BUILD)/soc_delay/sim $(BUILD)/lenet.mem
 	$(call run,soc_delay,lenet,+MEM_LATENCY=20 +MEM_JITTER=4)
+lenet-dma: $(BUILD)/soc_std/sim $(BUILD)/lenet_dma.mem
+	$(call run,soc_std,lenet_dma)
+lenet-dma-delay: $(BUILD)/soc_delay/sim $(BUILD)/lenet_dma.mem
+	$(call run,soc_delay,lenet_dma,+MEM_LATENCY=20 +MEM_JITTER=4)
+lenet-dma-sram: $(BUILD)/soc_sram/sim $(BUILD)/lenet_dma.mem
+	$(call run,soc_sram,lenet_dma)
 zybo-lenet: $(BUILD)/soc_sram/sim $(BUILD)/zybo_lenet.mem
 	$(call run,soc_sram,zybo_lenet)
 	$(call same_as_board,ours,RESULT|DUMP|Y|PASS|FAIL)

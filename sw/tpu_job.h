@@ -21,7 +21,12 @@ enum { DMA_BUSY = 1, DMA_DONE = 2, DMA_OVERFLOW = 4, DMA_BAD_COMMAND = 8 };
 
 typedef struct { uint32_t w[8]; } __attribute__((aligned(32))) tpu_cmd_t;
 
-static inline uint32_t tpu_addr(const volatile void *p) { return (uint32_t)(uintptr_t)p; }
+// The address at which the engine finds *p. On Athena it is the same address. Under an
+// operating system with virtual memory, define TPU_BUS_ADDR before this file.
+#ifndef TPU_BUS_ADDR
+#define TPU_BUS_ADDR(p) ((uint32_t)(uintptr_t)(p))
+#endif
+static inline uint32_t tpu_addr(const volatile void *p) { return TPU_BUS_ADDR(p); }
 
 // Each of these writes one command and returns the place of the next.
 static inline tpu_cmd_t *tpu_end(tpu_cmd_t *c) { c->w[0] = 0; return c + 1; }
@@ -56,7 +61,8 @@ static inline tpu_cmd_t *tpu_run(tpu_cmd_t *c) { c->w[0] = 4u; return c + 1; }
 // Y = requant(X * W + bias), INT8. In memory: X is m rows of k bytes, x_row bytes
 // apart; W is k rows of n bytes, w_row bytes apart; k and n are rounded up to a
 // multiple of 12, with zeros in X and W there and in the W rows after k. bias has
-// n words, rounded up the same way. Y is m rows of n bytes, rounded up to 12.
+// n words, rounded up the same way. Y is m rows of n bytes, rounded up to 12;
+// the bytes after n may be left from an older job (chilliTPU docs/m4-design.md).
 // W and bias stay in chilliTPU: with w = 0 a job uses those of the job before.
 typedef struct {
     const volatile int8_t *x, *w;
@@ -68,23 +74,27 @@ typedef struct {
 } tpu_gemm_t;
 #define TPU_GEMM_COMMANDS 9u
 
-static inline tpu_cmd_t *tpu_gemm(tpu_cmd_t *c, const tpu_gemm_t *g) {
+// The array's run and the store of Y, for X, W and bias that are in the buffers.
+static inline tpu_cmd_t *tpu_layer(tpu_cmd_t *c, const tpu_gemm_t *g) {
     uint32_t kt = (g->k + 11u) / 12u, nt = (g->n + 11u) / 12u;
     uint32_t clear = 1u << DNN_T0_LIST_CLEAR_SHIFT, push = 1u << DNN_T0_LIST_PUSH_SHIFT;
     uint32_t layer[10] = {g->m, kt, nt, g->n, g->x_buf, g->w_buf, g->bias_buf, g->y_buf,
         g->scale << DNN_T0_QUANT_SCALE_SHIFT | g->shift << DNN_T0_QUANT_SHIFT_SHIFT | g->relu << DNN_T0_QUANT_RELU_SHIFT, 1u};
-
-    c = tpu_load(c, DNN_BUF_CMD_STORE_X_SHIFT, g->x_buf, g->x, 3, g->m, g->x_row, kt, 12);
-    if (g->w) {
-        c = tpu_load(c, DNN_BUF_CMD_STORE_W_SHIFT, g->w_buf, g->w, 3, kt * 12u, g->w_row, nt, 12);
-        c = tpu_load(c, DNN_BUF_CMD_STORE_BIAS_SHIFT, g->bias_buf, g->bias, nt * 12u, 1, 0, 1, 0);
-    }
     c = tpu_write(c, DNN_T0_LIST_ADDR, &clear, 1);
     c = tpu_write(c, DNN_T0_LAYER_M_ADDR, layer, 6);
     c = tpu_write(c, DNN_T0_LAYER_M_ADDR + 24u, layer + 6, 4);
     c = tpu_write(c, DNN_T0_LIST_ADDR, &push, 1);
     c = tpu_run(c);
     return tpu_store(c, g->y_buf, g->y, g->m * nt);
+}
+static inline tpu_cmd_t *tpu_gemm(tpu_cmd_t *c, const tpu_gemm_t *g) {
+    uint32_t kt = (g->k + 11u) / 12u, nt = (g->n + 11u) / 12u;
+    c = tpu_load(c, DNN_BUF_CMD_STORE_X_SHIFT, g->x_buf, g->x, 3, g->m, g->x_row, kt, 12);
+    if (g->w) {
+        c = tpu_load(c, DNN_BUF_CMD_STORE_W_SHIFT, g->w_buf, g->w, 3, kt * 12u, g->w_row, nt, 12);
+        c = tpu_load(c, DNN_BUF_CMD_STORE_BIAS_SHIFT, g->bias_buf, g->bias, nt * 12u, 1, 0, 1, 0);
+    }
+    return tpu_layer(c, g);
 }
 
 // Stores leave the core in order, so the list and its data are ahead of this one.

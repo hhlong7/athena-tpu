@@ -5,7 +5,10 @@ Everything comes from chilliTPU: the quantized model and the four MNIST test
 digits in sw/fixtures/lenet5, and the expected output of every layer from the
 team's golden model (sw/py/golden.py).
 
-usage: make_lenet.py <chilliTPU folder> <output header>
+usage: make_lenet.py <chilliTPU folder> <output header> [dma]
+
+With "dma", the weights are in the order in which tpu_dma delivers the inputs of
+sw/lenet_dma.c (see lanes() below), and the weights of the C version are left out.
 """
 import json
 import sys
@@ -13,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-TPU, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+TPU, OUT, DMA = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:] == ["dma"]
 sys.path.insert(0, str(TPU / "sw" / "py"))
 import golden  # noqa: E402
 
@@ -41,6 +44,18 @@ def int32_safe(b):
     if (np.abs(b) >= 2**31 - 1).any():
         raise SystemExit("bias too large to print as a C constant")
     return b
+
+
+def lanes(i, K):
+    """Which input of layer i each of the array's K lanes gets; -1 is one with weight 0."""
+    if not DMA or i > 2:
+        return list(range(K)) + [-1] * (-K % A)
+    if i == 0:      # 4 pixels down in each word, 5 columns; then the fifth row of the patch
+        down = [r * 5 + c if c < 5 else -1 for c in range(6) for r in range(4)]
+        return down + [20, 21, 22, 23] + [-1, -1, -1, 24] + [-1] * 4
+    if i == 1:      # each patch row: 5 pixels of 6 channels, then 6 bytes not used
+        return [c * 25 + r * 5 + x if x < 5 else -1 for r in range(5) for x in range(6) for c in range(6)]
+    return [c * 16 + p for p in range(16) for c in range(16)] + [-1] * 8    # pixel, channel
 
 
 manifest = json.loads((MODEL / "model.json").read_text())
@@ -71,20 +86,25 @@ for i, L in enumerate(layers):
         X = x.reshape(n_img, -1)
     y = golden.layer(X, w, b, L["scale"], L["shift"], L["relu"])
     M = len(X) // n_img
-    kt, nt = -(-K // A), -(-N // A)
+    lane = np.array(lanes(i, K))
+    if sorted(lane[lane >= 0]) != list(range(K)) or len(lane) % A:
+        raise SystemExit(f"{L['name']}: every input needs one lane")
+    if DMA and conv and y.min() < 0:
+        raise SystemExit(f"{L['name']}: the packed pooling needs outputs of 0 to 127")
+    kt, nt = len(lane) // A, -(-N // A)
     # TPU buffer layout (chilliTPU docs/datapath.md): word (q*kt+t)*12+r holds
     # W[t*12+r, q*12 .. q*12+11].
     pad = np.zeros((kt * A, nt * A), dtype=np.int64)
-    pad[:K, :N] = w
+    pad[lane >= 0, :N] = w[lane[lane >= 0]]
     packed = np.concatenate([pad[:, q * A:(q + 1) * A] for q in range(nt)])
     bpad = np.zeros(nt * A, dtype=np.int64)
     bpad[:N] = b
     out += [array("uint32_t", f"w{i}_tpu", np.frombuffer(words(packed, 8), "<u4")),
             array("int32_t", f"b{i}", bpad),
-            array("int8_t", f"w{i}_c", w.T),            # one output after another, for the C version
+            *([] if DMA else [array("int8_t", f"w{i}_c", w.T)]),  # one output after another, for the C version
             array("int8_t", f"y{i}", y)]
     table.append(f'    {{"{L["name"]}", {int(conv)}, {M}, {K}, {N}, {kt}, {nt}, {C}, {H}, {W}, {L["scale"]}, {L["shift"]}, '
-                 f'{int(L["relu"])}, {w_base}, {b_base}, w{i}_tpu, b{i}, w{i}_c, y{i}}},')
+                 f'{int(L["relu"])}, {w_base}, {b_base}, w{i}_tpu, b{i}, {"0" if DMA else f"w{i}_c"}, y{i}}},')
     w_base += nt * kt * A
     b_base += nt
     if conv:

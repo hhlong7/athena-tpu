@@ -11,8 +11,11 @@
 #            memory (eNVM) or the eMMC.
 #
 # The clock is CLK_MHZ in icicle_clock_pkg.sv and nowhere else. Expects athena-tpu,
-# RV32IMACZ and chilliTPU side by side; the project goes to build/board_<n>MHz beside
-# them. An existing project of that name is an error, so nothing is overwritten.
+# RV32IMACZ and chilliTPU side by side. The project, the reports and the .job file are
+# called <version>_<n>MHz; the project goes to build/ beside the three folders. An
+# existing project, report folder or .job of that name is an error, so nothing is
+# overwritten. The project links to the source files: only the .job stays what it was
+# when they change.
 
 if {[llength $::argv] == 1} { set ::argv [split [string trim [lindex $::argv 0]]] }
 if {[llength $::argv] != 1 || [lindex $::argv 0] ni {build program}} { error "usage: SCRIPT_ARGS:build or SCRIPT_ARGS:program" }
@@ -23,6 +26,8 @@ set root    [file normalize [file join $here .. .. ..]]
 set athena  [file join $root RV32IMACZ]
 set tpu     [file join $root chilliTPU]
 set top     icicle_top
+# "board" was the first version, without tpu_dma and mem_arb.
+set version dma
 # Long's kit is the older one, with engineering silicon. Newer kits have MPFS250T.
 set die     MPFS250T_ES
 
@@ -30,9 +35,10 @@ set fh [open [file join $here icicle_clock_pkg.sv] r]; set text [read $fh]; clos
 if {![regexp {CLK_MHZ\s*=\s*(\d+)\s*;} $text -> mhz]} { error "no CLK_MHZ in icicle_clock_pkg.sv" }
 if {$mhz < 10 || $mhz > 200} { error "CLK_MHZ is $mhz; expected 10 to 200" }
 
-set run     board_${mhz}MHz
+set run     ${version}_${mhz}MHz
 set project [file join $root build $run]
 set reports [file join $here reports $run]
+set job     [file join $root build jobs $run.job]
 
 if {$action eq "program"} {
     open_project -file [file join $project $run.prjx]
@@ -65,7 +71,9 @@ lappend sources [file join $athena board uart.sv] \
 set sources [lmap f $sources { file normalize $f }]
 foreach f $sources { if {![file isfile $f]} { error "missing source $f" } }
 
-if {[file exists $project]} { error "$project already exists; move it away to run again" }
+foreach f [list $project $reports $job] {
+    if {[file exists $f]} { error "$f already exists; move it away to run again" }
+}
 file mkdir [file dirname $project]
 puts "BOARD: $die, clock $mhz MHz, Libero [get_libero_version]"
 
@@ -204,9 +212,8 @@ foreach tool {SYNTHESIZE PLACEROUTE VERIFYTIMING} { stage $tool }
 check_timing
 stage GENERATEPROGRAMMINGDATA
 
-set jobs [file join $root build jobs]
-file mkdir $jobs
-export_prog_job -job_file_name $run -export_dir $jobs \
+file mkdir [file dirname $job]
+export_prog_job -job_file_name $run -export_dir [file dirname $job] \
     -bitstream_file_type {TRUSTED_FACILITY} -bitstream_file_components {FABRIC} \
     -zeroization_likenew_action 0 -zeroization_unrecoverable_action 0 \
     -program_design 1 -program_spi_flash 0 -include_plaintext_passkey 0 \
@@ -214,4 +221,4 @@ export_prog_job -job_file_name $run -export_dir $jobs \
     -skip_recommended_procedures {} -sanitize_snvm 0 -sanitize_envm 0
 save_project
 close_project
-puts "BOARD: bitstream ready: [file join $jobs $run.job]"
+puts "BOARD: bitstream ready: $job"
