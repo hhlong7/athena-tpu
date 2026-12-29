@@ -2,23 +2,27 @@
 
 Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGENT.md).
 
-**Now:** W1, W2 and W3 are done. Fastest targets met: Athena **16.726 ns (59.8 MHz)**,
-chilliTPU **8.245 ns (121.3 MHz)**, both together with 256 KB of on-chip memory
-**16.726 ns (59.8 MHz)**, one run, with 1.385 ns of setup slack. All of these are for the
-chip `MPFS250T`. The board build `icicle_top` is for the kit's own chip, `MPFS250T_ES`:
-**58 MHz is the result**: met with 0.823 ns of setup slack, bitstream made. 60 and 65 MHz were
-not met, and 59 was not tried. `CLK_MHZ` is back at 58. Nothing is running. Next: program the kit
-and run LeNet-5. The kit has not been programmed.
+**Now: LeNet-5 runs on the kit.** `icicle_top` (Athena + chilliTPU) is programmed at **58 MHz**
+on Long's kit, chip `MPFS250T_ES`, and both programs **PASS**:
 
-**Blocked on:** a 12 V, 5 A power adapter for the kit. It is ordered and expected on Monday 2026-12-28.
+| Program | Result on the kit at 58 MHz | Output |
+| --- | --- | --- |
+| `lenet` | 4 of 4 digits right with chilliTPU and in C, 0 wrong bytes. 180,069 cycles (3.105 ms) a digit with chilliTPU, 1,831,329 cycles (31.575 ms) in C: 10.2 times as fast | [lenet.txt](results/lenet.txt) |
+| `zybo_lenet` | 1306 of 1306 result lines equal the Zybo's log, all cycle counts included | [zybo_lenet.txt](results/zybo_lenet.txt) |
+
+58 MHz met timing with 0.823 ns of setup slack; the next step tried, 60 MHz, did not, nor did
+65 MHz. 59 was not tried. Fastest targets met alone, for the chip `MPFS250T`: Athena 16.726 ns
+(59.8 MHz), chilliTPU 8.245 ns (121.3 MHz), both together 16.726 ns (59.8 MHz). Everything in
+section 8 of the instructions is done.
+
+**Blocked on:** nothing.
 
 **Needs from the Mac:** nothing. Both changes in Athena `5636539` also work in the full
 synthesis of W3: `REG_FILE.sv` compiles, and all 64 LSRAM of the instruction memory have
 contents.
 
-**Needs from Long:** the adapter, its polarity checked against J29 before use, then the kit
-connected and a yes before it is programmed. There is one micro-USB cable: J33 to program,
-then J11 to run LeNet-5.
+**Needs from Long:** nothing. Not checked: that LED0 blinks, and the core voltage at `TP_VDD`
+(J45 on 1.05 V, going by a photo).
 
 ## Environment
 
@@ -97,6 +101,17 @@ then J11 to run LeNet-5.
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-28: `lenet` and `zybo_lenet` **PASS** on the kit at 58 MHz, over the first port of J11, one
+  run each. Loading took 10.8 s and 7.9 s, and the memory held what was sent.
+- 2026-12-28 16:46: Programmed the kit with `board_58MHz.job`: `PROGRAM PASSED`, 1 min 34 s. Read
+  back afterwards: design `icicle_top`, checksum 24F1, the same as the job file.
+  - Done with FlashPro Express and the exported job, not with `build_board.tcl program`, and through an
+    external FlashPro5 on J23. J9 has no cap on this kit, so the embedded FlashPro6 (J33) cannot
+    reach the FPGA: `TDO stuck at 1`, scan chain failed.
+  - The FlashPro5 needed the driver from Libero's `fp_drivers/FP5_drivers`, and J11 needed
+    Silicon Labs' CP210x driver.
+  - Before, the kit held `MPFS_ICICLE_KIT_BASE_DESIGN`. `DEVICE_INFO` says
+    `Device Integrity Status : FAIL` both before and after, with all integrity bits zero; cause not known.
 - 2026-12-26: Prepared the kit; it has not been powered on or programmed.
   - **Core voltage:** jumper J45 was on 1 V, the default in the ES kit's guide (UG0882). The build
     and its timing are for 1.05 V, so Long reports having moved J45 to 1.05 V. Section 6.3 does
