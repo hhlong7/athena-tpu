@@ -1,0 +1,31 @@
+Icicle Kit, clock 58 MHz, program lenet_dma
+
+LeNet-5: Athena + chilliTPU with tpu_dma
+digit 7: with tpu_dma 7
+digit 2: with tpu_dma 2
+digit 1: with tpu_dma 1
+digit 0: with tpu_dma 0
+average cycles per digit, one at a time
+step arrange | 10322 (run 0)
+step conv1 | 26785 (run 1818)
+step pool1 | 11682 (run 0)
+step conv2 | 13129 (run 2590)
+step pool2 | 2315 (run 0)
+step fc1-3 | 8311 (run 7254)
+total one at a time 72544; weights sent once: 32475
+overlapped: 16 digits in 879772 cycles, per digit 54985, wrong answers 0
+wrong bytes, both ways 0 0 0 0 0
+with one weight word changed, layers that differ: 5
+
+LeNet-5, one digit
+
+                                        cycles         time   digits/s
+Athena alone, in C *                 1,831,329    31.575 ms         32
+Athena + chilliTPU *                   180,069     3.105 ms        322
+Athena + chilliTPU + tpu_dma            72,544     1.251 ms        800
+  the same, digits overlapped           54,985     0.948 ms       1055
+
+tpu_dma makes LeNet-5 2.48 times as fast, and 3.27 times with digits overlapped.
+* measured before, on the bitstream without tpu_dma at 58 MHz (board/icicle/results/lenet.txt)
+
+PASS: lenet_dma at 58 MHz

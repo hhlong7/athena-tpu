@@ -2,12 +2,23 @@
 
 Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGENT.md).
 
-**Second build:** `dma_58MHz` (with `tpu_dma` and `mem_arb`) **met 58 MHz** with 1.881 ns of setup
-slack, and its bitstream is made. It is not on the kit yet: waiting for Long's yes. The kit still
-holds `board_58MHz`; the rest of this section is about that first build.
+**Now: the second build runs on the kit.** `dma_58MHz` (with `tpu_dma` and `mem_arb`) met 58 MHz
+with 1.881 ns of setup slack and is programmed on Long's kit. Three of the four programs of section
+9.3 **PASS**; the fourth, `dma`, has **not run**, because its program file is not in the repository.
 
-**Now: LeNet-5 runs on the kit.** `icicle_top` (Athena + chilliTPU) is programmed at **58 MHz**
-on Long's kit, chip `MPFS250T_ES`, and both programs **PASS**:
+| Program | Result on `dma_58MHz` | Output |
+| --- | --- | --- |
+| `lenet_dma` | **PASS**, 4 of 4 digits, 0 wrong bytes. 72,544 cycles (1.251 ms) a digit, 54,985 (0.948 ms) overlapped: 2.48 and 3.27 times as fast as the first bitstream | [lenet_dma.txt](results/dma_58MHz/lenet_dma.txt) |
+| `lenet` | **PASS**, 0 wrong bytes. 179,995 cycles with chilliTPU, 1,824,893 in C (see the log for the C count) | [lenet.txt](results/dma_58MHz/lenet.txt) |
+| `zybo_lenet` | **PASS**, 1306 of 1306 result lines equal the Zybo's | [zybo_lenet.txt](results/dma_58MHz/zybo_lenet.txt) |
+| `dma` | **not run**: `ERROR: no program 'dma' in board/icicle/programs` | |
+
+### The first build, `board_58MHz`
+
+It is no longer on the kit; `board_58MHz.job` is kept as the way back.
+
+`icicle_top` (Athena + chilliTPU) ran at **58 MHz** on Long's kit, chip `MPFS250T_ES`, and both
+programs **PASS**:
 
 | Program | Result on the kit at 58 MHz | Output |
 | --- | --- | --- |
@@ -19,9 +30,15 @@ on Long's kit, chip `MPFS250T_ES`, and both programs **PASS**:
 (59.8 MHz), chilliTPU 8.245 ns (121.3 MHz), both together 16.726 ns (59.8 MHz). Everything in
 section 8 of the instructions is done.
 
-**Blocked on:** nothing.
+### Open
 
-**Needs from the Mac:** nothing. Both changes in Athena `5636539` also work in the full
+**Blocked on:** the program file for `dma`.
+
+**Needs from the Mac:** `board/icicle/programs/dma.bin` and `dma.xbin`. Section 9.3 asks for
+`icicle_run.py dma`, but `Makefile` line 65 (`icicle-programs`) builds only `lenet`, `lenet_dma` and
+`zybo_lenet`. The source, `sw/dma.c`, is there; this computer has no RISC-V compiler on its path.
+
+Both changes in Athena `5636539` also work in the full
 synthesis of W3: `REG_FILE.sv` compiles, and all 64 LSRAM of the instruction memory have
 contents.
 
@@ -112,6 +129,17 @@ contents.
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-28 18:26: On `dma_58MHz`, `lenet_dma`, `lenet` and `zybo_lenet` **PASS**; `dma` stopped with
+  `ERROR: no program 'dma'`. The saved files are the first run of each program.
+  - `lenet` in C took 1,824,893 cycles, 0.35% fewer than the 1,831,329 of the first bitstream, which is
+    more than the 0.1% allowed, so it was repeated. Right after `lenet_dma`: 1,825,899, twice. Right
+    after `zybo_lenet` or `lenet`: 1,831,335 and 1,831,328. So the count depends on the program that
+    ran before, nearly all of it in conv1. Probably state that a restart does not clear, such as the
+    branch predictor; that was not checked. No wrong bytes in any run.
+  - With chilliTPU, all five `lenet` runs took 179,962 to 179,995 cycles. `lenet_dma` was run three
+    times: 72,535 to 72,544 cycles, and 54,983 to 54,985 overlapped.
+- 2026-12-28: Programmed the kit with `dma_58MHz.job` through FlashPro Express and the FlashPro5 on
+  J23: `PROGRAM PASSED`. Read back: design `icicle_top`, checksum 7B6D, the same as the job file.
 - 2026-12-28 18:14: `dma_58MHz` **met** timing at the first try: setup slack 1.881 ns, hold slack
   0.033 ns, no violations. Bitstream made (`dma_58MHz.job`, kept out of this repository). It
   programs the fabric and sNVM, like the first one.
