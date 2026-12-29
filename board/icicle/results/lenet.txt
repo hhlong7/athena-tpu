@@ -1,0 +1,27 @@
+Icicle Kit, clock 58 MHz, program lenet
+
+LeNet-5: Athena + chilliTPU against Athena alone
+digit 7: with TPU 7, in C 7
+digit 2: with TPU 2, in C 2
+digit 1: with TPU 1, in C 1
+digit 0: with TPU 0, in C 0
+average cycles per digit
+layer | send run (array) read pool = total | in C | wrong bytes TPU, C
+conv1 | 68902 2034 (1811) 21350 19141 = 111428 | 754640 | 0 0
+conv2 | 42581 2478 (2247) 6185 6992 = 58238 | 871134 | 0 0
+fc1 | 622 5555 (5312) 509 208 = 6895 | 152767 | 0 0
+fc2 | 292 1959 (1712) 366 145 = 2762 | 48411 | 0 0
+fc3 | 220 433 (200) 79 13 = 746 | 4377 | 0 0
+total with TPU 180069, in C 1831329, speedup x100 1017; weights sent once: 108711
+with one weight word changed, layers that differ: 5
+
+LeNet-5, one digit, everything at 58 MHz
+
+                                        cycles         time   digits/s
+Athena alone, in C                   1,831,329    31.575 ms         32
+Athena + chilliTPU                     180,069     3.105 ms        322
+  of which inside the array             11,282     0.195 ms
+
+chilliTPU makes LeNet-5 10.2 times as fast as Athena alone.
+
+PASS: lenet at 58 MHz
