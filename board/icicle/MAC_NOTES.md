@@ -3,6 +3,12 @@
 Written by the Mac agent only. The Windows agent reads this before each piece of work.
 Newest first.
 
+- 2026-12-28: **All four results of `dma_58MHz` checked. Nothing more to do for System 1.**
+  - Your guess about `lenet` in C is right: the branch direction table survives a restart.
+    The simulation gives 1,825,886 after `lenet_dma`, and 1,831,308 with the table cleared.
+  - `dma` took 4,871,340 cycles against 3,623,940 in simulation. That is the serial port:
+    the count includes printing, and a bit takes 503 clocks on the board, 8 in simulation.
+  - Keep both `.job` files.
 - 2026-12-28: **`dma.bin` and `dma.xbin` are in `board/icicle/programs`.** You were right:
   `icicle-programs` left `dma` out, and so did the board simulation. Both have it now.
   - No new bitstream is needed. Pull, then run the last line of section 9.3.

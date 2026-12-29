@@ -5,19 +5,19 @@ A RISC-V processor and a neural-network accelerator in one system-on-chip.
 **chilliTPU**, a 12x12 INT8 systolic array, to classify handwritten digits with
 LeNet-5.
 
-**It runs on the FPGA of a PolarFire SoC Icicle Kit at 58 MHz: LeNet-5 takes 3.1 ms per
-digit with chilliTPU and 31.6 ms on Athena alone, 10.2 times faster.** Every byte of
-every layer matches chilliTPU's Python model.
+**It runs on the FPGA of a PolarFire SoC Icicle Kit at 58 MHz: LeNet-5 takes 1.25 ms per
+digit, against 31.6 ms on Athena alone, 25 times faster.** Every byte of every layer
+matches chilliTPU's Python model.
 
-A second version adds `tpu_dma`, an engine that moves chilliTPU's data. It is tested in
-simulation and not on the board yet:
+There are two versions. In the first, Athena moves chilliTPU's data itself. The second adds
+`tpu_dma`, an engine that does it. All of these are measured on the kit:
 
-| LeNet-5, one digit | Clock cycles | Against Athena alone | Where |
+| LeNet-5, one digit | Clock cycles | Time | Against Athena alone |
 | --- | --- | --- | --- |
-| Athena alone, in C | 1,831,329 | 1x | on the kit |
-| Athena + chilliTPU | 180,069 | 10.2x | on the kit |
-| Athena + chilliTPU + `tpu_dma` | 72,528 | 25x | **simulation only** |
-| the same, digits overlapped | 54,987 per digit | 33x | **simulation only** |
+| Athena alone, in C | 1,831,329 | 31.6 ms | 1x |
+| Athena + chilliTPU | 180,069 | 3.10 ms | 10.2x |
+| Athena + chilliTPU + `tpu_dma` | 72,544 | 1.25 ms | 25x |
+| the same, digits overlapped | 54,985 per digit | 0.95 ms | 33x |
 
 ```mermaid
 flowchart LR
@@ -71,24 +71,31 @@ takes about three minutes.
 ## On the Icicle Kit
 
 `board/icicle/icicle_top.sv` is the whole system for the kit's FPGA: the SoC, 256 KB of
-on-chip memory in place of DDR, and a loader on the USB serial port. The version without
-`tpu_dma` has run on the kit since 28 December 2026, at 58 MHz
-([build report](board/icicle/reports/board_58MHz/summary.txt)):
+on-chip memory in place of DDR, and a loader on the USB serial port. Both versions ran on
+the kit on 28 December 2026, at 58 MHz, and every program passed:
 
-- `lenet`: 4 of 4 digits right, no wrong bytes, 180,069 cycles a digit against 1,831,329
-  in C ([output](board/icicle/results/lenet.txt)). The simulation of the board gives the
-  same cycle counts.
-- `zybo_lenet`: all 1,306 result lines equal the Zybo's log
-  ([output](board/icicle/results/zybo_lenet.txt)).
+| Program | Without `tpu_dma` ([build](board/icicle/reports/board_58MHz/summary.txt)) | With `tpu_dma` ([build](board/icicle/reports/dma_58MHz/summary.txt)) |
+| --- | --- | --- |
+| `lenet`: Athena moves the data | [180,069 cycles a digit](board/icicle/results/lenet.txt), 1,831,329 in C | [179,995](board/icicle/results/dma_58MHz/lenet.txt), 1,824,893 in C |
+| `lenet_dma`: the engine moves it | | [72,544, overlapped 54,985](board/icicle/results/dma_58MHz/lenet_dma.txt) |
+| `zybo_lenet`: chilliTPU's Zybo program | [all 1,306 result lines equal the Zybo's](board/icicle/results/zybo_lenet.txt) | [the same](board/icicle/results/dma_58MHz/zybo_lenet.txt) |
+| `dma`: 48 random jobs and 40 copies while Athena uses the same memory | | [no errors](board/icicle/results/dma_58MHz/dma.txt) |
 
-The version with `tpu_dma` still has to be built and run. To build and run it yourself:
+- No LeNet run had a wrong byte. With chilliTPU, the cycle counts are within 0.1% of the
+  simulated board's.
+- The count in C is 0.35% lower when `lenet_dma` ran just before. Athena's table of branch
+  directions keeps its contents through a restart. The simulation shows the same.
+- The engine and `mem_arb` cost 1,682 LUTs (45.5% of the chip is used, before 44.8%), and
+  58 MHz is met with 1.9 ns to spare.
+
+To build and run it yourself:
 
 1. Set the clock, one number in `board/icicle/icicle_clock_pkg.sv`.
 2. Build the bitstream in Libero with `board/icicle/build_board.tcl` and program it.
 3. Load LeNet-5 over USB, run it and get the comparison:
 
 ```bash
-python scripts/icicle_run.py lenet --port COM5
+python scripts/icicle_run.py lenet_dma --port COM5
 ```
 
 The program is not part of the bitstream, so any program runs without a new build.
@@ -142,7 +149,7 @@ memory `rtl/axi_sram.sv`:
   speedup is 10.0x, 10.6x, 11.2x and 12.4x, because the C version reads its weights from
   external memory on every digit. With random waits on both buses it is 6.7x.
 
-### `tpu_dma` moves the data (simulation only)
+### `tpu_dma` moves the data (measured on the kit)
 
 `rtl/tpu_dma.sv` runs a list of commands from external memory: load the inputs, start
 the array, store the result, then an interrupt. Athena is free meanwhile. The engine moves
@@ -151,19 +158,21 @@ layout in which every patch is made of whole words (`sw/lenet_dma.c`).
 
 | Step | Who | Cycles per digit |
 | --- | --- | --- |
-| Arrange the image | Athena | 10,312 |
+| Arrange the image | Athena | 10,322 |
 | conv1: load, run, store | engine | 26,785 (run 1,818) |
-| Max pooling, arrange for conv2 | Athena | 11,676 |
+| Max pooling, arrange for conv2 | Athena | 11,682 |
 | conv2: load, run, store | engine | 13,129 (run 2,590) |
 | Max pooling | Athena | 2,315 |
 | fc1, fc2, fc3 in one job | engine | 8,311 (run 7,254) |
-| **One digit at a time** | | **72,528** |
-| **Overlapped, per digit** | both | **54,987** |
+| **One digit at a time** | | **72,544** |
+| **Overlapped, per digit** | both | **54,985** |
 
 Overlapped, Athena pools and arranges one digit while the engine runs another. It raises
 the number of digits per second; a single digit does not finish sooner.
 
-| External memory (simulated) | Athena moves the data | `tpu_dma` | `tpu_dma`, overlapped |
+With slower memories, in simulation:
+
+| External memory | Athena moves the data | `tpu_dma` | `tpu_dma`, overlapped |
 | --- | --- | --- | --- |
 | on-chip, as on the kit | 180,025 | 72,528 | 54,987 |
 | 10 cycles to the first word | 180,531 | 105,310 | 92,492 |
@@ -174,13 +183,12 @@ the number of digits per second; a single digit does not finish sooner.
 - **The engine gains less when memory is slow:** it reads at most 8 words at a time and
   waits for each burst.
 - Sending the weights, once, takes 32,475 cycles instead of 108,711.
-- Whether this version also reaches 58 MHz is not known until it is built.
 
-In a 48x48x48 multiply the engine takes 8,178 cycles, all data movement included, against
-381,277 in C on Athena. More sizes, and the plan to schedule work across processor and
+In simulation, a 48x48x48 multiply with the engine takes 8,178 cycles, all data
+movement included, against 381,277 in C on Athena. More sizes, and the plan to schedule work across processor and
 accelerator, are in [docs/gchill_plan.md](docs/gchill_plan.md).
 
-### Single matrix multiplies
+### Single matrix multiplies (simulation)
 
 Here the program packs all its data at run time, so this is the cost of one
 isolated multiply:
@@ -248,5 +256,6 @@ LeNet above, the same layer is 5.9x faster.
 1. Matrix multiply through AXI4-Lite, in simulation. Done.
 2. Full LeNet-5 in simulation. Done.
 3. Both together on the PolarFire SoC Icicle Kit. Done.
-4. LeNet-5 fed by `tpu_dma`. Done in simulation; next is the kit
-   ([docs/system1_plan.md](docs/system1_plan.md)).
+4. LeNet-5 fed by `tpu_dma`, on the kit. Done ([docs/system1_plan.md](docs/system1_plan.md)).
+5. The kit's Linux cores schedule work across processor and accelerator. Next
+   ([docs/gchill_plan.md](docs/gchill_plan.md)).

@@ -11,13 +11,13 @@ every output byte is correct, and both cycle counts are in the README.
 | Part | State |
 | --- | --- |
 | Build A, without `tpu_dma` | **runs on the kit at 58 MHz**: 180,069 cycles per digit, 10.2 times as fast as Athena alone, no wrong bytes |
-| Build B, with `tpu_dma` (branch `gchill`) | LeNet uses the engine; everything passes in simulation; not in Libero yet |
+| Build B, with `tpu_dma` (branch `gchill`) | **runs on the kit at 58 MHz**: 72,544 cycles per digit, 54,985 with digits overlapped, no wrong bytes |
 
-| LeNet, cycles per digit, memory as on the kit | Cycles |
-| --- | --- |
-| Build A, on the kit | 180,069 |
-| Build B, one digit at a time, simulation | 72,528 |
-| Build B, digits overlapped, simulation | 54,987 |
+| LeNet, cycles per digit | On the kit | Board simulation |
+| --- | --- | --- |
+| Build A | 180,069 | 180,069 |
+| Build B, one digit at a time | 72,544 | 72,530 |
+| Build B, digits overlapped | 54,985 | 54,984 |
 
 ## Steps
 
@@ -27,12 +27,12 @@ every output byte is correct, and both cycle counts are in the README.
 | 2 | LeNet with `tpu_dma` | Mac agent | **done** | all bytes correct on 4 digits; cycles per layer measured |
 | 3 | Overlap the work | Mac agent | **done** | Athena pools one digit while the engine runs the next; measured |
 | 4 | Full test of build B | Mac agent | **done** | `make test` passes, with the board design and the real loading script |
-| 5 | Build B in Libero | Windows agent | next | timing met at a named clock, bitstream made |
-| 6 | Build B on the board | Long, Windows agent | needs step 5 | PASS; cycles compared with simulation and with build A |
-| 7 | Write it up | Mac agent | README and drawing ready but for the board numbers | merge to `main` |
+| 5 | Build B in Libero | Windows agent | **done** | timing met at a named clock, bitstream made |
+| 6 | Build B on the board | Long, Windows agent | **done** | PASS; cycles compared with simulation and with build A |
+| 7 | Write it up | Mac agent | README has the board numbers; the merge waits for Long's yes | merge to `main` |
 
-The three Libero runs of the board design so far
-took about one to two and a quarter hours each.
+The first three Libero runs of the board design took about one to two and a quarter hours
+each, the one of build B about one hour.
 
 ### 1. Build A on the board (done)
 
@@ -73,27 +73,33 @@ It raises digits per second, not the speed of one digit.
   The test fails, as it should, when the memory port is reset in the middle of a transfer.
 - Everything that passed before still passes.
 
-### 5. Build B in Libero
+### 5. Build B in Libero (done)
 
 - Instructions: section 9 of `board/icicle/WINDOWS_AGENT.md`. The build is called
   `dma_58MHz`. Athena comes from its branch `gchill`.
-- Start at 58 MHz. **Risk:** build A had 0.823 ns to spare there, its slowest paths start in Athena's
-  store buffer and depend on whether memory accepts a store, and `mem_arb` now sits on that port. If 58 is
-  not met, go to 55, then 50, or add a register stage in `mem_arb`.
-- Compare designs in cycles and in time: a slower clock can eat part of the gain.
+- 58 MHz met at the first try, 1.881 ns to spare. Build A had 0.823 ns.
+- The fear was that `mem_arb` would slow the port of Athena's store buffer. None of the five
+  worst paths goes through `mem_arb` or `tpu_dma`; all are inside Athena.
+- Cost: 1,682 LUTs, 1,019 flip-flops, 6 uSRAM.
 
-### 6. Build B on the board
+### 6. Build B on the board (done)
 
-- `lenet_dma`, `lenet`, `zybo_lenet`, and `dma` as a stress test.
-- Memory is on the FPGA and shares the clock, so cycles should equal simulation
-  to about 0.1% (they depend a little on the random state at power-up). If they differ
-  more, find out why before writing any number down.
+`lenet_dma`, `lenet`, `zybo_lenet` and `dma` pass. Cycles had to equal simulation to about
+0.1%. Two did not, and both are explained and reproduced in simulation:
+
+- **`dma`, 4,871,340 cycles against 3,623,940.** The count includes most of the printing.
+  A bit on the serial port takes 503 clocks on the board and 8 in simulation, and the
+  program waits for 252 characters of 10 bits: 252 x 10 x 495 = 1,247,400, the whole
+  difference. Everything else it prints is equal.
+- **`lenet` in C, 1,824,893 cycles against 1,831,329.** Athena's branch direction table is
+  not cleared by a restart, so the count depends on the program before. After `lenet_dma`
+  the simulation gives 1,825,886, and with the table cleared 1,831,308.
 
 ### 7. Write it up
 
-- README: replace "simulation only" by the board's numbers.
+- README with the board's numbers: done.
 - Merge into `main` in both repositories, with Long's yes.
-- Resume line, with board numbers only after step 6.
+- Resume line, with the board's numbers.
 
 ## Not part of System 1
 

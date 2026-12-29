@@ -22,7 +22,7 @@ is the baseline.
 | --- | --- |
 | Athena with FreeRTOS | runs in RTL simulation (FreeRTOS + CoreMark, athena-core) |
 | chilliTPU | done, unchanged |
-| `tpu_dma` (moves chilliTPU's data) | done in simulation; its registers must move from Athena's bus to an AXI4-Lite port for the U54 cores, and its memory port must reach LPDDR4 |
+| `tpu_dma` (moves chilliTPU's data) | runs on the kit with Athena; its registers must move from Athena's bus to an AXI4-Lite port for the U54 cores, and its memory port must reach LPDDR4 |
 | `mem_arb`, Athena's cache clear | not needed here: Athena no longer shares chilliTPU's memory |
 | Processor subsystem in the Libero design | new: clocks, LPDDR4, the ports between the hard cores and the FPGA, interrupts |
 | Clock crossings | new: Athena stays at 58 MHz; chilliTPU met 121 MHz on its own, so it can have its own clock |
