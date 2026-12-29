@@ -2,6 +2,9 @@
 
 Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGENT.md).
 
+**Running:** the second build, `dma_58MHz` (with `tpu_dma` and `mem_arb`), since 2026-12-28 17:16.
+The kit still holds `board_58MHz`; the rest of this section is about that first build.
+
 **Now: LeNet-5 runs on the kit.** `icicle_top` (Athena + chilliTPU) is programmed at **58 MHz**
 on Long's kit, chip `MPFS250T_ES`, and both programs **PASS**:
 
@@ -31,7 +34,7 @@ contents.
 | Libero version | 2026.1 (2026.1.0.17) |
 | Synplify version | Y-2026.03M, build 112R |
 | License accepts `MPFS250T` | yes: synthesis, place and route and timing ran on it |
-| Athena revision | W1: `c147adb`; W3: `5636539`; board build: `8da2126` (branch `ext-mem`) |
+| Athena revision | W1: `c147adb`; W3: `5636539`; `board_*` builds: `8da2126` (branch `ext-mem`); `dma_58MHz`: `1940747` (branch `gchill`) |
 | chilliTPU revision | `e7b14b5`; `gen_regs.py` has been run |
 
 ## Results after place and route
@@ -101,6 +104,9 @@ contents.
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-28 17:16: Started `dma_58MHz`: athena-tpu `57c6245`, Athena `1940747` (`gchill`), chilliTPU
+  `e7b14b5`. The renamed `build_board.tcl` ran in Libero as far as synthesis, with the PLL at 58 MHz.
+  `board_58MHz.job` is unchanged, and a second copy is kept outside the build folder.
 - 2026-12-28: `lenet` and `zybo_lenet` **PASS** on the kit at 58 MHz, over the first port of J11, one
   run each. Loading took 10.8 s and 7.9 s, and the memory held what was sent.
 - 2026-12-28 16:46: Programmed the kit with `board_58MHz.job`: `PROGRAM PASSED`, 1 min 34 s. Read
