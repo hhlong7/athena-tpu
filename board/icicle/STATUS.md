@@ -3,15 +3,15 @@
 Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGENT.md).
 
 **Now: the second build runs on the kit.** `dma_58MHz` (with `tpu_dma` and `mem_arb`) met 58 MHz
-with 1.881 ns of setup slack and is programmed on Long's kit. Three of the four programs of section
-9.3 **PASS**; the fourth, `dma`, has **not run**, because its program file is not in the repository.
+with 1.881 ns of setup slack and is programmed on Long's kit. All four programs of section
+9.3 **PASS**, so everything in section 9.4 is done.
 
 | Program | Result on `dma_58MHz` | Output |
 | --- | --- | --- |
 | `lenet_dma` | **PASS**, 4 of 4 digits, 0 wrong bytes. 72,544 cycles (1.251 ms) a digit, 54,985 (0.948 ms) overlapped: 2.48 and 3.27 times as fast as the first bitstream | [lenet_dma.txt](results/dma_58MHz/lenet_dma.txt) |
 | `lenet` | **PASS**, 0 wrong bytes. 179,995 cycles with chilliTPU, 1,824,893 in C (see the log for the C count) | [lenet.txt](results/dma_58MHz/lenet.txt) |
 | `zybo_lenet` | **PASS**, 1306 of 1306 result lines equal the Zybo's | [zybo_lenet.txt](results/dma_58MHz/zybo_lenet.txt) |
-| `dma` | **not run**: `ERROR: no program 'dma' in board/icicle/programs` | |
+| `dma` | **PASS**, errors 0: 48 random jobs (180,825 MACs) and 40 copies (12,654 words) while Athena used the same memory. Athena waited 16,396 of 4,871,340 cycles | [dma.txt](results/dma_58MHz/dma.txt) |
 
 ### The first build, `board_58MHz`
 
@@ -32,13 +32,9 @@ section 8 of the instructions is done.
 
 ### Open
 
-**Blocked on:** the program file for `dma`.
+**Blocked on:** nothing.
 
-**Needs from the Mac:** `board/icicle/programs/dma.bin` and `dma.xbin`. Section 9.3 asks for
-`icicle_run.py dma`, but `Makefile` line 65 (`icicle-programs`) builds only `lenet`, `lenet_dma` and
-`zybo_lenet`. The source, `sw/dma.c`, is there; this computer has no RISC-V compiler on its path.
-
-Both changes in Athena `5636539` also work in the full
+**Needs from the Mac:** nothing. Both changes in Athena `5636539` also work in the full
 synthesis of W3: `REG_FILE.sv` compiles, and all 64 LSRAM of the instruction memory have
 contents.
 
@@ -129,6 +125,9 @@ contents.
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-28: `dma` **PASS** on `dma_58MHz`, errors 0, with the program from `804c8e6`. One run that
+  reached the board; the tries before it got no answer because the kit had no power.
+  - The kit's first port is now COM14 on this computer. It was COM4.
 - 2026-12-28 18:26: On `dma_58MHz`, `lenet_dma`, `lenet` and `zybo_lenet` **PASS**; `dma` stopped with
   `ERROR: no program 'dma'`. The saved files are the first run of each program.
   - `lenet` in C took 1,824,893 cycles, 0.35% fewer than the 1,831,329 of the first bitstream, which is

@@ -1,0 +1,9 @@
+Icicle Kit, clock 58 MHz, program dma
+
+dma: 48 jobs (24 polled, 12 by interrupt, 12 by a waiting read), 180825 MACs, errors 0
+with one input byte per row changed, wrong bytes: 105
+copies: 40, 12654 words
+words: engine read 26073 wrote 15864, Athena read 45328 wrote 75721; Athena waited 16396 of 4871340 cycles
+
+
+PASS: dma at 58 MHz
