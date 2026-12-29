@@ -2,8 +2,9 @@
 
 Written by the Windows agent only. Instructions: [WINDOWS_AGENT.md](WINDOWS_AGENT.md).
 
-**Running:** the second build, `dma_58MHz` (with `tpu_dma` and `mem_arb`), since 2026-12-28 17:16.
-The kit still holds `board_58MHz`; the rest of this section is about that first build.
+**Second build:** `dma_58MHz` (with `tpu_dma` and `mem_arb`) **met 58 MHz** with 1.881 ns of setup
+slack, and its bitstream is made. It is not on the kit yet: waiting for Long's yes. The kit still
+holds `board_58MHz`; the rest of this section is about that first build.
 
 **Now: LeNet-5 runs on the kit.** `icicle_top` (Athena + chilliTPU) is programmed at **58 MHz**
 on Long's kit, chip `MPFS250T_ES`, and both programs **PASS**:
@@ -39,11 +40,12 @@ contents.
 
 ## Results after place and route
 
-`board` is for `MPFS250T_ES`, W1 to W3 are for `MPFS250T`. The timing report for
+`board` and `dma` are for `MPFS250T_ES`, W1 to W3 are for `MPFS250T`. The timing report for
 `MPFS250T_ES` names the data source "Production".
 
 | Build | Target | Met? | Setup slack | Hold slack | 4LUT | Flip-flops | LSRAM | uSRAM | Math | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| dma | 58 MHz (17.241 ns) | **met** | 1.881 ns | 0.033 ns | 115668 (45.50%) | 60349 (23.74%) | 388 (47.78%) | 288 (12.24%) | 176 (22.45%) | [dma_58MHz](reports/dma_58MHz/summary.txt) |
 | board | 58 MHz (17.241 ns) | **met** | 0.823 ns | 0.058 ns | 113986 (44.84%) | 59330 (23.34%) | 388 (47.78%) | 282 (11.99%) | 176 (22.45%) | [board_58MHz](reports/board_58MHz/summary.txt) |
 | board | 60 MHz (16.667 ns) | **not met** | -0.424 ns | 0.028 ns | 114019 (44.85%) | 59332 (23.34%) | 388 (47.78%) | 282 (11.99%) | 176 (22.45%) | [board_60MHz](reports/board_60MHz/summary.txt) |
 | board | 65 MHz (15.385 ns) | **not met** | -1.673 ns | 0.033 ns | 113962 (44.83%) | 59332 (23.34%) | 388 (47.78%) | 282 (11.99%) | 176 (22.45%) | [board_65MHz](reports/board_65MHz/summary.txt) |
@@ -73,6 +75,12 @@ contents.
   pointer (`OTTER_ROB/head_rep[0]`) to `OTTER_LSU/out_q.value[1]`: 16.205 ns, of which 4.799
   logic and 11.406 routing. At 60 MHz (not met) it is the same kind of path as at 65 MHz: 16.714 ns,
   of which 5.961 logic and 10.753 routing, and the 20 worst all end in `g_plru.tree`.
+- What did `tpu_dma` and `mem_arb` cost? `dma_58MHz` against `board_58MHz`: +1682 4LUT, +1019
+  flip-flops, +6 uSRAM, the same LSRAM and Math.
+- Did they become the slowest path? No. The five worst paths of `dma_58MHz` go from the reorder
+  buffer's head pointer (`OTTER_ROB/head_rep[0]`) to the reset or load pins of the `OTTER_LSU/ld`
+  register: 15.062 ns, of which 4.374 logic and 10.688 routing. None goes through `ARBITER`, `DMA`
+  or `dma_sel`.
 - Does Libero keep `$readmemh` contents? **Yes since Athena `5636539`**: in the netlist of W3
   all 64 LSRAM of the instruction memory and all 32 of the data memory have `INIT` values.
   With `c147adb` **only partly**, going by the netlist from synthesis (`fit_athena.vm`) of
@@ -104,6 +112,13 @@ contents.
 
 Newest first: date and time, what was run, what happened.
 
+- 2026-12-28 18:14: `dma_58MHz` **met** timing at the first try: setup slack 1.881 ns, hold slack
+  0.033 ns, no violations. Bitstream made (`dma_58MHz.job`, kept out of this repository). It
+  programs the fabric and sNVM, like the first one.
+  - Synthesis 7 min, place and route 32 min, timing reports 17 min.
+  - All 7 pins are as in `icicle.pdc`. No latches, undriven nets or combinational loops were
+    reported.
+  - `board_58MHz.job` still has the same SHA-256 as before.
 - 2026-12-28 17:16: Started `dma_58MHz`: athena-tpu `57c6245`, Athena `1940747` (`gchill`), chilliTPU
   `e7b14b5`. The renamed `build_board.tcl` ran in Libero as far as synthesis, with the PLL at 58 MHz.
   `board_58MHz.job` is unchanged, and a second copy is kept outside the build folder.

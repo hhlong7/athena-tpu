@@ -1,0 +1,7 @@
+Timing Report Max Delay Analysis
+Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)
+Date: Mon Dec 28 17:55:05 2026
+
+
+This report was not generated
+Configure the 'Verify Timing' tool to select the timing reports you wish to generate

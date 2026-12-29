@@ -1,0 +1,208 @@
+Compile Report
+Microchip Technology Inc. - Microchip Libero Software Release 2026.1 (Version 2026.1.0.17)
+Date: Mon Dec 28 17:22:24 2026
+
+Device Selection
++------------------------+--------------+
+| Family                 | PolarFireSoC |
+| Device                 | MPFS250T_ES  |
+| Package                | FCVG484      |
+| Speed Grade            | STD          |
+| Core Voltage           | 1.05V        |
+| Part Range             | EXT          |
+| Default I/O technology | LVCMOS 1.8V  |
++------------------------+--------------+
+
+Source Files
++---------+-------------------------------------------------+
+| Topcell | icicle_top                                      |
+| Format  | Verilog                                         |
+| Source  | C:\fpga\build\dma_58MHz\synthesis\icicle_top.vm |
++---------+-------------------------------------------------+
+
+Options
++----------------------------------------------------+----+
+| Limit the number of high fanout nets to display to | 10 |
++----------------------------------------------------+----+
+
+Resource Usage
++-----------------------------+--------+--------+------------+
+| Type                        | Used   | Total  | Percentage |
++-----------------------------+--------+--------+------------+
+| 4LUT                        | 115668 | 254196 | 45.50      |
+| DFF                         | 60349  | 254196 | 23.74      |
+| User I/O                    | 7      | 144    | 4.86       |
+| -- Single-ended I/O         | 7      | 144    | 4.86       |
+| -- Differential I/O Pairs   | 0      | 72     | 0.00       |
+| -- I/Os using I/O Registers | 0      | 144    | 0.00       |
+| I/O Register Flip-Flops     | 0      | 432    | 0.00       |
+| -- Input  I/O Flip-Flops    | 0      | 144    | 0.00       |
+| -- Output I/O Flip-Flops    | 0      | 144    | 0.00       |
+| -- Enable I/O Flip-Flops    | 0      | 144    | 0.00       |
+| uSRAM                       | 288    | 2352   | 12.24      |
+| LSRAM                       | 388    | 812    | 47.78      |
+| Math                        | 176    | 784    | 22.45      |
+| H-Chip Global               | 3      | 48     | 6.25       |
+| PLL                         | 1      | 8      | 12.50      |
+| DLL                         | 0      | 8      | 0.00       |
+| BANKCTRL                    | 1      | 6      | 16.67      |
+| CRN_INT                     | 1      | 24     | 4.17       |
+| INIT                        | 1      | 1      | 100.00     |
+| Transceiver Lanes           | 0      | 4      | 0.00       |
+| Transceiver PCIe            | 0      | 2      | 0.00       |
+| ICB_CLKINT                  | 1      | 72     | 1.39       |
+| MSS                         | 0      | 1      | 0.00       |
++-----------------------------+--------+--------+------------+
+
+Detailed Logic Resource Usage
++-----------------------+--------+-------+
+| Type                  | 4LUT   | DFF   |
++-----------------------+--------+-------+
+| Fabric Logic          | 91908  | 36589 |
+| uSRAM Interface Logic | 3456   | 3456  |
+| LSRAM Interface Logic | 13968  | 13968 |
+| Math Interface Logic  | 6336   | 6336  |
+| Total Used            | 115668 | 60349 |
++-----------------------+--------+-------+
+
+Detailed Carry Chains Resource Usage
++--------+------+
+| Length | Used |
+| 5      | 1    |
+| 6      | 2    |
+| 8      | 22   |
+| 9      | 16   |
+| 10     | 35   |
+| 11     | 10   |
+| 12     | 29   |
+| 13     | 11   |
+| 14     | 2    |
+| 15     | 88   |
+| 16     | 15   |
+| 17     | 46   |
+| 18     | 12   |
+| 19     | 9    |
+| 20     | 7    |
+| 21     | 3    |
+| 22     | 1    |
+| 26     | 2    |
+| 27     | 2    |
+| 28     | 2    |
+| 30     | 4    |
+| 31     | 10   |
+| 32     | 100  |
+| 33     | 47   |
+| 34     | 2    |
+| 35     | 2    |
+| 36     | 1    |
+| 50     | 12   |
+| 56     | 1    |
+| 64     | 4    |
+| 65     | 15   |
+| Total  | 513  |
++--------+------+
+
+Detailed 4LUT Groups Resource Usage
++--------+------+
+| Length | Used |
+| 2      | 1899 |
+| 5      | 1178 |
+| 10     | 148  |
+| 22     | 416  |
+| 46     | 35   |
+| Total  | 3676 |
++--------+------+
+
+Detailed Math Chains Resource Usage
++--------+------+
+| Length | Used |
+| 1      | 144  |
+| 2      | 12   |
+| 4      | 2    |
+| Total  | 158  |
++--------+------+
+
+I/O Function
++-------------------------------+--------------+-------------+-----------------+
+| Type                          | w/o register | w/ register | w/ DDR register |
++-------------------------------+--------------+-------------+-----------------+
+| Input I/O                     | 2            | 0           | 0               |
+| Output I/O                    | 5            | 0           | 0               |
+| Bidirectional I/O             | 0            | 0           | 0               |
+| Differential Input I/O Pairs  | 0            | 0           | 0               |
+| Differential Output I/O Pairs | 0            | 0           | 0               |
++-------------------------------+--------------+-------------+-----------------+
+
+Nets assigned to chip global resources
++--------+---------+-------------------------------------------+
+| Fanout | Type    | Name                                      |
++--------+---------+-------------------------------------------+
+| 38445  | INT_NET | Net   : clk                               |
+|        |         | Driver: PLL/icicle_pll_0/clkint_0/U0_RGB1 |
+|        |         | Source: NETLIST                           |
+| 14158  | INT_NET | Net   : SOC/run_rst_0                     |
+|        |         | Driver: SOC/run_rst_RNI015T/U0_RGB1       |
+|        |         | Source: NETLIST                           |
+| 1      | INT_NET | Net   : ref_clk                           |
+|        |         | Driver: REF_BUFFER/U0_RGB1                |
+|        |         | Source: NETLIST                           |
++--------+---------+-------------------------------------------+
+
+Nets assigned to row global resources
++--------+------+------+
+| Fanout | Type | Name |
++--------+------+------+
++--------+------+------+
+
+High fanout nets
++--------+---------+--------------------------------------------------------------------------+
+| Fanout | Type    | Name                                                                     |
++--------+---------+--------------------------------------------------------------------------+
+| 3877   | INT_NET | Net   : SOC/CPU/RS_ALU_slots_0__src22_fc                                 |
+|        |         | Driver: SOC/CPU/RS_BR/slots[0].src22                                     |
+| 3505   | INT_NET | Net   : SOC/CPU/pc_out_Z[3]                                              |
+|        |         | Driver: SOC/CPU/pc_out[3]                                                |
+| 2323   | INT_NET | Net   : SOC/CPU/pc_out_Z[4]                                              |
+|        |         | Driver: SOC/CPU/pc_out[4]                                                |
+| 2057   | INT_NET | Net   : SOC/CPU/OTTER_LSU/sb_drain_addr[3]                               |
+|        |         | Driver: SOC/CPU/OTTER_LSU/STORE_BUFFER/addr_q_addr_q_0_0/RAM64x12_PHYS_0 |
+| 2053   | INT_NET | Net   : SOC/CPU/OTTER_LSU/ld.addr_Z[3]                                   |
+|        |         | Driver: SOC/CPU/OTTER_LSU/ld.addr[3]                                     |
+| 1582   | INT_NET | Net   : SOC/TPU/g_mt.u_core/advance_or                                   |
+|        |         | Driver: SOC/TPU/g_mt.u_core/g_out[2].u_slice/u_deskew/advance_or         |
+| 1554   | INT_NET | Net   : SOC/TPU/g_mt.u_core/advance_or_2                                 |
+|        |         | Driver: SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/advance_or         |
+| 1553   | INT_NET | Net   : SOC/TPU/g_mt.u_core/advance_or_1                                 |
+|        |         | Driver: SOC/TPU/g_mt.u_core/g_out[0].u_slice/u_deskew/advance_or         |
+| 1291   | INT_NET | Net   : SOC/TPU/g_mt.u_core/advance_or_0                                 |
+|        |         | Driver: SOC/TPU/g_mt.u_core/g_out[3].u_slice/u_deskew/advance_or         |
+| 1230   | INT_NET | Net   : SOC/CPU/OTTER_ROB/head8_Z                                        |
+|        |         | Driver: SOC/CPU/OTTER_ROB/head8                                          |
++--------+---------+--------------------------------------------------------------------------+
+
+High fanout nets (through buffer trees)
++--------+---------+--------------------------------------------------------------------------+
+| Fanout | Type    | Name                                                                     |
++--------+---------+--------------------------------------------------------------------------+
+| 3877   | INT_NET | Net   : SOC/CPU/RS_ALU_slots_0__src22_fc                                 |
+|        |         | Driver: SOC/CPU/RS_BR/slots[0].src22                                     |
+| 3505   | INT_NET | Net   : SOC/CPU/pc_out_Z[3]                                              |
+|        |         | Driver: SOC/CPU/pc_out[3]                                                |
+| 2323   | INT_NET | Net   : SOC/CPU/pc_out_Z[4]                                              |
+|        |         | Driver: SOC/CPU/pc_out[4]                                                |
+| 2057   | INT_NET | Net   : SOC/CPU/OTTER_LSU/sb_drain_addr[3]                               |
+|        |         | Driver: SOC/CPU/OTTER_LSU/STORE_BUFFER/addr_q_addr_q_0_0/RAM64x12_PHYS_0 |
+| 2053   | INT_NET | Net   : SOC/CPU/OTTER_LSU/ld.addr_Z[3]                                   |
+|        |         | Driver: SOC/CPU/OTTER_LSU/ld.addr[3]                                     |
+| 1582   | INT_NET | Net   : SOC/TPU/g_mt.u_core/advance_or                                   |
+|        |         | Driver: SOC/TPU/g_mt.u_core/g_out[2].u_slice/u_deskew/advance_or         |
+| 1554   | INT_NET | Net   : SOC/TPU/g_mt.u_core/advance_or_2                                 |
+|        |         | Driver: SOC/TPU/g_mt.u_core/g_out[1].u_slice/u_deskew/advance_or         |
+| 1553   | INT_NET | Net   : SOC/TPU/g_mt.u_core/advance_or_1                                 |
+|        |         | Driver: SOC/TPU/g_mt.u_core/g_out[0].u_slice/u_deskew/advance_or         |
+| 1291   | INT_NET | Net   : SOC/TPU/g_mt.u_core/advance_or_0                                 |
+|        |         | Driver: SOC/TPU/g_mt.u_core/g_out[3].u_slice/u_deskew/advance_or         |
+| 1230   | INT_NET | Net   : SOC/CPU/OTTER_ROB/head8_Z                                        |
+|        |         | Driver: SOC/CPU/OTTER_ROB/head8                                          |
++--------+---------+--------------------------------------------------------------------------+
+
