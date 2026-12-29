@@ -17,7 +17,7 @@ RTL        := $(ATHENA_RTL) $(TPU_RTL) $(SOC_RTL)
 TB         := tb/axil_delay.sv tb/axi_ram.sv tb/tb_soc.sv
 VFLAGS     := --binary --timing -O3 -j 4 -Wno-fatal -Wno-lint -Wno-style --quiet --x-initial unique
 
-.PHONY: all test bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet lenet-delay memory memory-delay matmul ordering ordering-delay matmul-delay matmul-m2 matmul-paper dma dma-delay dma-sram kernels lenet-dma lenet-dma-delay lenet-dma-sram zybo-lenet zybo-lenet-m2 zybo-lenet-paper icicle icicle-ram icicle-xram icicle-control icicle-lenet icicle-zybo_lenet icicle-programs lint clean
+.PHONY: all test bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet lenet-delay memory memory-delay matmul ordering ordering-delay matmul-delay matmul-m2 matmul-paper dma dma-delay dma-sram kernels lenet-dma lenet-dma-delay lenet-dma-sram zybo-lenet zybo-lenet-m2 zybo-lenet-paper icicle icicle-ram icicle-xram icicle-control icicle-reload icicle-lenet icicle-lenet_dma icicle-zybo_lenet icicle-programs lint clean
 all: test
 test: dma dma-delay dma-sram kernels lenet-dma lenet-dma-delay lenet-dma-sram bridge memory-port memory-port-sram sram lenet-sram memory-sram lenet memory lenet-delay memory-delay matmul ordering matmul-delay ordering-delay matmul-m2 matmul-paper zybo-lenet zybo-lenet-m2 zybo-lenet-paper icicle
 
@@ -54,14 +54,15 @@ ICICLE_RTL := $(ATHENA)/board/uart.sv board/icicle/icicle_clock_pkg.sv rtl/soc_l
 $(BUILD)/icicle/sim: $(RTL) $(ICICLE_RTL) tb/tb_icicle.sv tb/uart_pty.cpp
 	@mkdir -p $(@D)
 	verilator $(VFLAGS) +define+SYNTHESIS +define+OTTER_ASIC_SYNTH +define+OTTER_NO_MEM_INIT --top-module tb_icicle -Mdir $(@D) $(abspath $^) -o sim > $(@D)/build.log 2>&1 || { tail -30 $(@D)/build.log; exit 1; }
-icicle: icicle-ram icicle-xram icicle-control icicle-lenet icicle-zybo_lenet
-icicle-ram icicle-xram icicle-control: icicle-%: $(BUILD)/icicle/sim
+icicle: icicle-ram icicle-xram icicle-control icicle-reload icicle-lenet icicle-lenet_dma icicle-zybo_lenet
+icicle-reload: board/icicle/programs/lenet_dma.bin
+icicle-ram icicle-xram icicle-control icicle-reload: icicle-%: $(BUILD)/icicle/sim
 	@python3 tb/test_icicle.py $< $*
-icicle-lenet icicle-zybo_lenet: icicle-%: $(BUILD)/icicle/sim board/icicle/programs/%.bin
+icicle-lenet icicle-lenet_dma icicle-zybo_lenet: icicle-%: $(BUILD)/icicle/sim board/icicle/programs/%.bin
 	@python3 tb/test_icicle.py $< $*
 # What scripts/icicle_run.py loads. Kept in the repository, so that the computer at
 # the board needs no compiler.
-icicle-programs: board/icicle/programs/lenet.bin board/icicle/programs/zybo_lenet.bin
+icicle-programs: board/icicle/programs/lenet.bin board/icicle/programs/lenet_dma.bin board/icicle/programs/zybo_lenet.bin
 board/icicle/programs/%.bin: $(BUILD)/%.mem
 	@mkdir -p $(@D)
 	cp $(BUILD)/$*.bin $@ && cp $(BUILD)/$*.xbin $(@D)/$*.xbin && chmod 644 $@ $(@D)/$*.xbin

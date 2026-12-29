@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests of the simulated Icicle Kit board (tb/tb_icicle.sv) with the real loading script.
 
-    python3 tb/test_icicle.py build/icicle/sim ram|xram|control|lenet|zybo_lenet
+    python3 tb/test_icicle.py build/icicle/sim ram|xram|control|reload|lenet|lenet_dma|zybo_lenet
 """
 import os
 import random
@@ -100,6 +100,33 @@ def control(sim):
     check(leds[-1] == ("1", "1", "0") and ("1", "0", "1") in leds, "the LEDs show pass and fail")
 
 
+def reload(sim, rounds=16):
+    """Stops LeNet at random moments, most of them inside an engine job, and loads again."""
+    rng = random.Random(SEED)
+    b = connect(sim)
+    code, data = host.program("lenet_dma")
+    b.load(host.RAM, code, host.RAM_BYTES)
+    b.load(host.XRAM, data, host.XRAM_BYTES)
+    spare = host.XRAM + host.XRAM_BYTES - 4096         # the program does not use it
+    for _ in range(rounds):
+        b.port.write(b"G")
+        time.sleep(rng.uniform(0.2, 2.5))
+        b.hold()
+        image = rng.randbytes(1024)
+        b.write(spare, image)
+        if b.crc(spare, len(image)) != zlib.crc32(image):
+            check(False, "memory holds what is loaded after a job was cut off")
+        b.load(host.RAM, code, host.RAM_BYTES)
+    held = re.findall(r"HELD engine busy=(\d) state=(\w+)\s+memory busy=(\d)", sim.text())
+    states = sorted({s for busy, s, _ in held if busy == "1"})
+    n = sum(busy == "1" for busy, _, _ in held)
+    check(n >= rounds // 4, f"stopped {rounds} times, {n} inside an engine job, {sum(h[2] == '1' for h in held)} "
+                            f"with a memory transfer under way, in states {', '.join(states)}")
+    b.load(host.XRAM, data, host.XRAM_BYTES)
+    passed, text = b.run(limit=300)
+    check(passed and "wrong bytes, both ways 0 0 0 0 0" in text, "then LeNet runs from start to end without a wrong byte")
+
+
 def script(sim, name):
     """The script exactly as a user runs it, with patience for the slow simulation."""
     out = ROOT / "build" / "icicle" / f"{name}.txt"
@@ -120,6 +147,8 @@ if __name__ == "__main__":
             memory(s, host.XRAM, host.XRAM_BYTES, "external")
         elif what == "control":
             control(s)
+        elif what == "reload":
+            reload(s)
         else:
             script(s, what)
         check("TB FAIL" not in s.text(), "every byte from the board was well formed")

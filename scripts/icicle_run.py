@@ -2,6 +2,7 @@
 """Load a program into the Icicle Kit over its USB serial port, run it, and compare.
 
     python scripts/icicle_run.py lenet --port COM5         LeNet-5 with chilliTPU and in C on Athena
+    python scripts/icicle_run.py lenet_dma --port COM5     LeNet-5 with chilliTPU fed by tpu_dma
     python scripts/icicle_run.py zybo_lenet --port COM5    chilliTPU's Zybo program
     python scripts/icicle_run.py                           list the serial ports
 
@@ -21,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROGRAMS = ROOT / "board" / "icicle" / "programs"
 ZYBO_LOG = ROOT.parent / "chilliTPU" / "results" / "board" / "ours.log"
+BEFORE = ROOT / "board" / "icicle" / "results" / "lenet.txt"     # the bitstream without tpu_dma
 ZYBO_MHZ = 50.0                 # chilliTPU's clock on the Zybo
 RAM, RAM_BYTES = 0x0000_0000, 64 * 1024
 XRAM, XRAM_BYTES = 0x8000_0000, 256 * 1024
@@ -170,6 +172,27 @@ def compare_lenet(text, mhz):
     return "\n".join(out) + "\n"
 
 
+def compare_dma(text, mhz):
+    """LeNet-5 fed by tpu_dma, against the saved run in which Athena moves every word."""
+    one, over = re.search(r"total one at a time (\d+)", text), re.search(r"cycles, per digit (\d+)", text)
+    if not one or not over:
+        return "The program did not print its totals.\n"
+    one, over = int(one[1]), int(over[1])
+    saved = BEFORE.read_text() if BEFORE.is_file() else ""
+    old = re.search(r"clock (\d+) MHz.*total with TPU (\d+), in C (\d+)", saved, re.S)
+    rows = [("Athena + chilliTPU + tpu_dma", one, mhz), ("  the same, digits overlapped", over, mhz)]
+    if old:
+        rows = [("Athena alone, in C *", int(old[3]), int(old[1])),
+                ("Athena + chilliTPU *", int(old[2]), int(old[1]))] + rows
+    out = ["LeNet-5, one digit", "", f"{'':34}{'cycles':>12}{'time':>13}{'digits/s':>11}"]
+    out += [f"{n:34}{c:>12,}{c / f / 1000:>10.3f} ms{f * 1e6 / c:>11.0f}" for n, c, f in rows]
+    if old:
+        c, f = int(old[2]), int(old[1])
+        out += ["", f"tpu_dma makes LeNet-5 {c / f / (one / mhz):.2f} times as fast, and {c / f / (over / mhz):.2f} times with digits overlapped.",
+                f"* measured before, on the bitstream without tpu_dma at {f} MHz (board/icicle/results/lenet.txt)"]
+    return "\n".join(out) + "\n"
+
+
 def compare_zybo(text, mhz, log):
     """chilliTPU's own program: this board against the Zybo."""
     def lines(s):
@@ -230,6 +253,8 @@ def main():
     report, same = "", True
     if a.program == "lenet":
         report = compare_lenet(text, mhz)
+    elif a.program == "lenet_dma":
+        report = compare_dma(text, mhz)
     elif a.program == "zybo_lenet":
         report, same = compare_zybo(text, mhz, a.zybo_log)
     end = f"\n{report}\n{'PASS' if passed and same else 'FAIL'}: {a.program} at {mhz:g} MHz\n"

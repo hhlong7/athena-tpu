@@ -11,7 +11,7 @@ here = Path(__file__).resolve().parent
 run = sys.argv[1]
 rep = here / "reports" / run
 build = run.split("_")[0]
-top = "icicle_top" if build == "board" else f"fit_{build}"
+top = "icicle_top" if build in ("board", "dma") else f"fit_{build}"
 CORNERS = ("slow_lv_ht", "slow_lv_lt", "fast_hv_lt")
 
 

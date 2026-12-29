@@ -61,6 +61,7 @@ module tb_icicle;
     end
 
     logic [2:0] leds = 0;
+    logic held = 1;
     longint cycle = 0, max_cycles = 200_000_000;
     initial begin
         void'($value$plusargs("MAX_CYCLES=%d", max_cycles));
@@ -72,6 +73,12 @@ module tb_icicle;
         if (cycle > 200 && leds != {LED3, LED2, LED1}) begin
             $display("LEDS run=%b pass=%b fail=%b cycle %0d", LED1, LED2, LED3, cycle);
             $fflush;            // the test reads this while the simulation runs
+        end
+        // For the test that stops a program in the middle of an engine job.
+        held <= board.hold;
+        if (board.hold && !held && cycle > 200) begin
+            $display("HELD engine busy=%b state=%s memory busy=%b", board.SOC.dma_busy, board.SOC.DMA.state.name(), !board.SOC.s_idle);
+            $fflush;
         end
         if (cycle > max_cycles) begin $display("TB FAIL timeout"); $finish; end
     end

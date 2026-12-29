@@ -4,10 +4,8 @@ You are a coding agent on Long's Windows laptop. Another agent, on Long's Mac,
 owns the RTL and the simulations. You own everything that needs Libero SoC. The two
 of you talk only through this repository, so **what is not pushed did not happen**.
 
-**Your goal now:** LeNet-5 running on the PolarFire SoC Icicle Kit, on Athena and
-chilliTPU together. Long has the kit. The trial builds (sections 3 to 5) find how fast
-each part runs; the board build (section 6) makes the bitstream and runs LeNet-5. Let
-the W3 run you have started finish, then do section 6.
+**Your goal now: section 9**, the second bitstream, with `tpu_dma`. Sections 3 to 8 are
+done: LeNet-5 has run on the PolarFire SoC Icicle Kit at 58 MHz since 2026-12-28.
 
 Read first: this file, the [project README](../../README.md), then
 [STATUS.md](STATUS.md) and [MAC_NOTES.md](MAC_NOTES.md) for where things stand.
@@ -227,12 +225,10 @@ of the trial builds; extend it.
 Ask Long first (rule 7). The kit's chip is `MPFS250T_ES`, which Long read from its
 label. `build_board.tcl` builds for it.
 
-- Jumpers J9 and J24 closed (embedded FlashPro6). Micro-USB to **J33** for programming
-  and to **J11** for the serial ports, then power.
-
-```powershell
-libero SCRIPT:build_board.tcl "SCRIPT_ARGS:program" LOGFILE:program_board.log
-```
+- J9 has no cap on this kit, so the embedded FlashPro6 (J33) does not reach the FPGA.
+  Use the external FlashPro5 on **J23** and FlashPro Express with the exported `.job`
+  file. `build_board.tcl program` has never been tried on the kit.
+- Micro-USB to **J11** for the serial ports.
 
 LED0 then blinks. Microchip's design can be put back with the `BASE_DESIGN_ES` job file
 from the releases of its icicle-kit-reference-design. Use the `ES` one.
@@ -294,3 +290,75 @@ with the error text, and carry on with another build if you can.
   `board/icicle/results/`.
 - `STATUS.md` says which revisions were built, the clock, the area, and the results.
 - Everything needed to repeat it is pushed.
+
+## 9. The second build, with tpu_dma
+
+Two blocks are new in the SoC. `tpu_dma` moves data between memory and chilliTPU, so
+that Athena does not have to, and `mem_arb` lets the two share the memory port. The
+first bitstream is the "before" number and the way back.
+
+### 9.1 Before you start
+
+- Keep `build/jobs/board_58MHz.job`, `reports/board_58MHz` and the two files directly in
+  `results/`. The `.job` file is the way back: the old Libero project links to the
+  source files, so it no longer matches its bitstream after you pull.
+- No Libero run is going on. Then:
+
+```powershell
+cd C:\fpga\athena-tpu
+git pull --rebase
+cd ..\RV32IMACZ
+git fetch
+git checkout gchill
+git pull
+git grep XMEM_INVAL_READY -- rtl/core/otter_mcu_ooo.sv
+```
+
+  The last command must print lines. Athena has to be `1940747` or later on `gchill`;
+  `ext-mem` does not have the ports that `tpu_dma` needs. chilliTPU stays at `e7b14b5`.
+- Switch off sleep on the computer, and check that the disk has room for another project.
+
+### 9.2 Build
+
+`CLK_MHZ` stays 58. Build as in section 6.2. The project, the report folder and the
+`.job` file are now called `dma_58MHz`, from `version` in `build_board.tcl`. The script
+stops if one of them exists already.
+
+**Timing is the risk.** The worst paths of the first build run from Athena's store
+buffer to the data cache's replacement bits (`g_plru.tree`), through the logic that
+decides whether a store is accepted. `mem_arb` and the engine's address decoding add to
+that logic, and the first build had 0.823 ns to spare. If 58 MHz is not met:
+
+1. Push the reports and the five worst setup paths, and say in `STATUS.md` whether they
+   go through `ARBITER`, `DMA` or `dma_sel`.
+2. Try 55, then 50. Do not wait for the Mac: a lower clock still gives a valid result.
+
+Say in `STATUS.md` how the area changed against `board_58MHz`. The engine's FIFO (16
+words) and command registers may become uRAM or flip-flops; either is fine.
+
+### 9.3 Run
+
+Ask Long before programming. Then, with the clock you built in place of 58:
+
+```powershell
+python scripts/icicle_run.py lenet_dma --port COM5 --save board/icicle/results/dma_58MHz/lenet_dma.txt
+python scripts/icicle_run.py lenet --port COM5 --save board/icicle/results/dma_58MHz/lenet.txt
+python scripts/icicle_run.py zybo_lenet --port COM5 --save board/icicle/results/dma_58MHz/zybo_lenet.txt
+python scripts/icicle_run.py dma --port COM5 --save board/icicle/results/dma_58MHz/dma.txt
+```
+
+| Program | What it shows | In simulation |
+| --- | --- | --- |
+| `lenet_dma` | LeNet-5 with `tpu_dma`; the script compares it with the first bitstream | about 72,530 cycles a digit, 54,980 with digits overlapped |
+| `lenet` | the old program, which must be as fast as before | about 180,000 |
+| `zybo_lenet` | chilliTPU still equals the Zybo | 1,306 of 1,306 lines |
+| `dma` | random jobs while Athena uses the same memory | ends with PASS |
+
+Cycle counts may differ from these by about 0.1%: they depend a little on the random
+state of the flip-flops at power-up. A larger difference, or any wrong byte, needs a
+look before anything else.
+
+### 9.4 Done when
+
+The four outputs are pushed, all with PASS, and `STATUS.md` names the clock, the area,
+the slack and the revisions. Or, if something fails, its output and reports are pushed.
